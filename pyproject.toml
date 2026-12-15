@@ -1,0 +1,35 @@
+[project]
+name = "telecom-triage"
+version = "1.0.0"
+description = "Telecom support triage: classification, NER, KB retrieval, grounded drafts with refusal"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "polars==2.2.0",
+    "numpy==2.4.6",
+    "scikit-learn==1.9.1",
+    "pyyaml",
+    "joblib",
+    "torch==2.15.0",
+    "transformers==5.22.2",
+    "tokenizers==0.23.3",
+    "gliner==0.2.30",
+    "protobuf",
+    "gradio==6.33.1",
+]
+
+[dependency-groups]
+dev = ["pytest", "ipykernel", "matplotlib"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

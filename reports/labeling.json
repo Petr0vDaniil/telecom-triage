@@ -1,0 +1,826 @@
+{
+ "annotator_cost_200": [
+  {
+   "model": "deepseek-v4-flash",
+   "n": 200.0,
+   "valid": 1.0,
+   "retry": 0.0,
+   "cost_usd": 0.089,
+   "prompt_tok": 8657.0,
+   "cached_tok": 4969.0,
+   "out_tok": 67.0,
+   "reasoning_tok": 0.0,
+   "latency_p50": 1.305,
+   "latency_p95": 2.54
+  },
+  {
+   "model": "gemini-2.5-flash-lite",
+   "n": 200.0,
+   "valid": 1.0,
+   "retry": 0.0,
+   "cost_usd": 0.044,
+   "prompt_tok": 7829.0,
+   "cached_tok": 6568.0,
+   "out_tok": 71.0,
+   "reasoning_tok": 100.0,
+   "latency_p50": 0.92,
+   "latency_p95": 1.12
+  }
+ ],
+ "schema_iteration_1": [
+  {
+   "field": "intent",
+   "agree_before": 0.899,
+   "agree_after": 0.89,
+   "kappa_before": 0.888,
+   "kappa_after": 0.878
+  },
+  {
+   "field": "sub_intent",
+   "agree_before": 0.829,
+   "agree_after": 0.86,
+   "kappa_before": 0.821,
+   "kappa_after": 0.853
+  },
+  {
+   "field": "symptom",
+   "agree_before": 0.809,
+   "agree_after": 0.83,
+   "kappa_before": 0.753,
+   "kappa_after": 0.778
+  },
+  {
+   "field": "cancel_reason",
+   "agree_before": 0.995,
+   "agree_after": 0.995,
+   "kappa_before": 0.955,
+   "kappa_after": 0.955
+  },
+  {
+   "field": "urgency",
+   "agree_before": 0.598,
+   "agree_after": 0.88,
+   "kappa_before": 0.374,
+   "kappa_after": 0.789
+  },
+  {
+   "field": "sentiment",
+   "agree_before": 0.879,
+   "agree_after": 0.83,
+   "kappa_before": 0.711,
+   "kappa_after": 0.62
+  },
+  {
+   "field": "outcome",
+   "agree_before": 0.93,
+   "agree_after": 0.94,
+   "kappa_before": 0.831,
+   "kappa_after": 0.858
+  }
+ ],
+ "schema_iteration_2_sentiment": [
+  {
+   "field": "intent",
+   "agree_before": 0.89,
+   "agree_after": 0.895,
+   "kappa_before": 0.878,
+   "kappa_after": 0.884,
+   "n": 200.0,
+   "критерий": "согласие не ниже итерации 1",
+   "выполнен": "да"
+  },
+  {
+   "field": "sub_intent",
+   "agree_before": 0.86,
+   "agree_after": 0.87,
+   "kappa_before": 0.853,
+   "kappa_after": 0.864,
+   "n": 200.0,
+   "критерий": "согласие не ниже итерации 1",
+   "выполнен": "да"
+  },
+  {
+   "field": "symptom",
+   "agree_before": 0.83,
+   "agree_after": 0.82,
+   "kappa_before": 0.778,
+   "kappa_after": 0.767,
+   "n": 200.0,
+   "критерий": "согласие не ниже итерации 1",
+   "выполнен": "НЕТ"
+  },
+  {
+   "field": "cancel_reason",
+   "agree_before": 0.995,
+   "agree_after": 0.995,
+   "kappa_before": 0.955,
+   "kappa_after": 0.955,
+   "n": 200.0,
+   "критерий": "согласие не ниже итерации 1",
+   "выполнен": "да"
+  },
+  {
+   "field": "urgency",
+   "agree_before": 0.88,
+   "agree_after": 0.875,
+   "kappa_before": 0.789,
+   "kappa_after": 0.783,
+   "n": 200.0,
+   "критерий": "согласие не ниже итерации 1",
+   "выполнен": "НЕТ"
+  },
+  {
+   "field": "sentiment",
+   "agree_before": 0.83,
+   "agree_after": 0.855,
+   "kappa_before": 0.62,
+   "kappa_after": 0.645,
+   "n": 200.0,
+   "критерий": "κ ≥ 0.7",
+   "выполнен": "НЕТ"
+  },
+  {
+   "field": "outcome",
+   "agree_before": 0.94,
+   "agree_after": 0.895,
+   "kappa_before": 0.858,
+   "kappa_after": 0.771,
+   "n": 200.0,
+   "критерий": "согласие не ниже итерации 1",
+   "выполнен": "НЕТ"
+  }
+ ],
+ "sentiment_distribution": [
+  {
+   "sentiment": "negative",
+   "gemini-2.5-flash-lite до": 0.27,
+   "gemini-2.5-flash-lite после": 0.295,
+   "deepseek-v4-flash": 0.195
+  },
+  {
+   "sentiment": "neutral",
+   "gemini-2.5-flash-lite до": 0.635,
+   "gemini-2.5-flash-lite после": 0.68,
+   "deepseek-v4-flash": 0.785
+  },
+  {
+   "sentiment": "positive",
+   "gemini-2.5-flash-lite до": 0.095,
+   "gemini-2.5-flash-lite после": 0.025,
+   "deepseek-v4-flash": 0.02
+  }
+ ],
+ "silver_cost_6800": [
+  {
+   "model": "gemini-2.5-flash-lite",
+   "prompt_tokens": 7840.0,
+   "cache_hit": 0.839,
+   "usd_no_cache": 5.524,
+   "usd_estimate": 1.498,
+   "usd_cache_warm": 1.039,
+   "usd_by_200_cost": 1.496
+  },
+  {
+   "model": "deepseek-v4-flash",
+   "prompt_tokens": 8668.0,
+   "cache_hit": 0.574,
+   "usd_no_cache": 5.387,
+   "usd_estimate": 2.951,
+   "usd_cache_warm": 1.515,
+   "usd_by_200_cost": 3.021
+  }
+ ],
+ "reference_llm_agreement": [
+  {
+   "field": "intent",
+   "gemini-2.5-flash-lite × deepseek-v4-flash": 0.857,
+   "gemini-2.5-flash-lite × claude-haiku-5.5": 0.843,
+   "deepseek-v4-flash × claude-haiku-5.5": 0.83,
+   "κ gemini × deepseek": 0.842,
+   "no_majority": 0.023
+  },
+  {
+   "field": "sub_intent",
+   "gemini-2.5-flash-lite × deepseek-v4-flash": 0.823,
+   "gemini-2.5-flash-lite × claude-haiku-5.5": 0.81,
+   "deepseek-v4-flash × claude-haiku-5.5": 0.79,
+   "κ gemini × deepseek": 0.816,
+   "no_majority": 0.023
+  },
+  {
+   "field": "symptom",
+   "gemini-2.5-flash-lite × deepseek-v4-flash": 0.817,
+   "gemini-2.5-flash-lite × claude-haiku-5.5": 0.793,
+   "deepseek-v4-flash × claude-haiku-5.5": 0.853,
+   "κ gemini × deepseek": 0.759,
+   "no_majority": 0.037
+  },
+  {
+   "field": "cancel_reason",
+   "gemini-2.5-flash-lite × deepseek-v4-flash": 0.997,
+   "gemini-2.5-flash-lite × claude-haiku-5.5": 1.0,
+   "deepseek-v4-flash × claude-haiku-5.5": 0.997,
+   "κ gemini × deepseek": 0.957,
+   "no_majority": 0.0
+  },
+  {
+   "field": "urgency",
+   "gemini-2.5-flash-lite × deepseek-v4-flash": 0.887,
+   "gemini-2.5-flash-lite × claude-haiku-5.5": 0.86,
+   "deepseek-v4-flash × claude-haiku-5.5": 0.93,
+   "κ gemini × deepseek": 0.788,
+   "no_majority": 0.003
+  },
+  {
+   "field": "sentiment",
+   "gemini-2.5-flash-lite × deepseek-v4-flash": 0.93,
+   "gemini-2.5-flash-lite × claude-haiku-5.5": 0.717,
+   "deepseek-v4-flash × claude-haiku-5.5": 0.747,
+   "κ gemini × deepseek": 0.839,
+   "no_majority": 0.0
+  },
+  {
+   "field": "outcome",
+   "gemini-2.5-flash-lite × deepseek-v4-flash": 0.92,
+   "gemini-2.5-flash-lite × claude-haiku-5.5": 0.927,
+   "deepseek-v4-flash × claude-haiku-5.5": 0.92,
+   "κ gemini × deepseek": 0.832,
+   "no_majority": 0.0
+  }
+ ],
+ "dataset_sizes": [
+  {
+   "набор": "train",
+   "диалогов": 5744.0,
+   "из них обогащение": 794.0,
+   "назначение": "обучение"
+  },
+  {
+   "набор": "val",
+   "диалогов": 1014.0,
+   "из них обогащение": 0.0,
+   "назначение": "подбор гиперпараметров и порогов; только random-часть, стратификация по sub_intent"
+  },
+  {
+   "набор": "reference",
+   "диалогов": 300.0,
+   "из них обогащение": "—",
+   "назначение": "эталон: gold-резерв, большинство 2 из 3 LLM; итоговые метрики"
+  }
+ ],
+ "dataset_dropped": [
+  {
+   "причина": "невалидный ответ разметчика",
+   "диалогов": 22.0,
+   "пояснение": "JSON не прошёл схему после ретраев"
+  },
+  {
+   "причина": "пустое обращение",
+   "диалогов": 0.0,
+   "пояснение": "в первых 4 репликах клиента нет содержательной"
+  },
+  {
+   "причина": "диалог или кластер MinHash из gold-резерва",
+   "диалогов": 0.0,
+   "пояснение": "изоляция эталона"
+  },
+  {
+   "причина": "request_orig совпадает с обращением gold-резерва",
+   "диалогов": 7.0,
+   "пояснение": "нормализованный текст"
+  },
+  {
+   "причина": "дубль request_orig с разными sub_intent",
+   "диалогов": 0.0,
+   "пояснение": "0 групп, отброшены целиком"
+  },
+  {
+   "причина": "дубль request_orig с тем же sub_intent",
+   "диалогов": 13.0,
+   "пояснение": "оставлен один, random в приоритете"
+  },
+  {
+   "причина": "второй диалог в кластере MinHash",
+   "диалогов": 0.0,
+   "пояснение": "почти-дубль по репликам клиента"
+  }
+ ],
+ "dataset_checks": [
+  {
+   "проверка": "train ∩ val, диалоги",
+   "пересечений": 0.0
+  },
+  {
+   "проверка": "silver ∩ gold-резерв, диалоги",
+   "пересечений": 0.0
+  },
+  {
+   "проверка": "silver ∩ gold-резерв, кластеры MinHash",
+   "пересечений": 0.0
+  },
+  {
+   "проверка": "silver ∩ эталон, кластеры MinHash",
+   "пересечений": 0.0
+  },
+  {
+   "проверка": "silver ∩ gold-резерв, нормализованный request_orig",
+   "пересечений": 0.0
+  },
+  {
+   "проверка": "train ∩ val, нормализованный request_orig",
+   "пересечений": 0.0
+  },
+  {
+   "проверка": "обогащение в val",
+   "пересечений": 0.0
+  }
+ ],
+ "inputs": [
+  {
+   "вход": "request_orig",
+   "что это": "context_1 [SEP] context_2 сокомандника (context_2 в 26% после действия агента)",
+   "слов, медиана train": 47.0,
+   "пустых train": 0.0
+  },
+  {
+   "вход": "request_c1",
+   "что это": "первая содержательная реплика клиента",
+   "слов, медиана train": 23.0,
+   "пустых train": 0.0
+  },
+  {
+   "вход": "request_pre_agent",
+   "что это": "context_1 + реплики клиента до первого действия / диагноза агента",
+   "слов, медиана train": 49.0,
+   "пустых train": 0.0
+  },
+  {
+   "вход": "client_all",
+   "что это": "все реплики клиента до реального конца диалога (только sentiment / urgency)",
+   "слов, медиана train": 98.0,
+   "пустых train": 0.0
+  }
+ ],
+ "distribution": {
+  "intent": [
+   {
+    "intent": "digital_services",
+    "train n": 824.0,
+    "val n": 169.0,
+    "reference n": 36.0,
+    "train %": 14.3,
+    "val %": 16.7,
+    "reference %": 12.0
+   },
+   {
+    "intent": "network_issue",
+    "train n": 789.0,
+    "val n": 109.0,
+    "reference n": 29.0,
+    "train %": 13.7,
+    "val %": 10.7,
+    "reference %": 9.7
+   },
+   {
+    "intent": "roaming",
+    "train n": 693.0,
+    "val n": 95.0,
+    "reference n": 29.0,
+    "train %": 12.1,
+    "val %": 9.4,
+    "reference %": 9.7
+   },
+   {
+    "intent": "account_security",
+    "train n": 631.0,
+    "val n": 90.0,
+    "reference n": 28.0,
+    "train %": 11.0,
+    "val %": 8.9,
+    "reference %": 9.3
+   },
+   {
+    "intent": "plan_change",
+    "train n": 603.0,
+    "val n": 121.0,
+    "reference n": 30.0,
+    "train %": 10.5,
+    "val %": 11.9,
+    "reference %": 10.0
+   },
+   {
+    "intent": "iot_business",
+    "train n": 541.0,
+    "val n": 109.0,
+    "reference n": 33.0,
+    "train %": 9.4,
+    "val %": 10.7,
+    "reference %": 11.0
+   },
+   {
+    "intent": "accessories_wearables",
+    "train n": 477.0,
+    "val n": 94.0,
+    "reference n": 22.0,
+    "train %": 8.3,
+    "val %": 9.3,
+    "reference %": 7.3
+   },
+   {
+    "intent": "billing",
+    "train n": 394.0,
+    "val n": 75.0,
+    "reference n": 30.0,
+    "train %": 6.9,
+    "val %": 7.4,
+    "reference %": 10.0
+   },
+   {
+    "intent": "device_protection",
+    "train n": 302.0,
+    "val n": 54.0,
+    "reference n": 22.0,
+    "train %": 5.3,
+    "val %": 5.3,
+    "reference %": 7.3
+   },
+   {
+    "intent": "device_support",
+    "train n": 272.0,
+    "val n": 54.0,
+    "reference n": 23.0,
+    "train %": 4.7,
+    "val %": 5.3,
+    "reference %": 7.7
+   },
+   {
+    "intent": "cancellation",
+    "train n": 196.0,
+    "val n": 39.0,
+    "reference n": 12.0,
+    "train %": 3.4,
+    "val %": 3.8,
+    "reference %": 4.0
+   },
+   {
+    "intent": "other",
+    "train n": 22.0,
+    "val n": 5.0,
+    "reference n": 6.0,
+    "train %": 0.4,
+    "val %": 0.5,
+    "reference %": 2.0
+   }
+  ],
+  "sub_intent": [
+   {
+    "sub_intent": "plans_packages",
+    "train n": 414.0,
+    "val n": 70.0,
+    "reference n": 21.0,
+    "train %": 7.2,
+    "val %": 6.9,
+    "reference %": 7.0
+   },
+   {
+    "sub_intent": "accessories",
+    "train n": 364.0,
+    "val n": 71.0,
+    "reference n": 18.0,
+    "train %": 6.3,
+    "val %": 7.0,
+    "reference %": 6.0
+   },
+   {
+    "sub_intent": "iot_devices_connectivity",
+    "train n": 348.0,
+    "val n": 70.0,
+    "reference n": 24.0,
+    "train %": 6.1,
+    "val %": 6.9,
+    "reference %": 8.0
+   },
+   {
+    "sub_intent": "apps_messaging_location",
+    "train n": 317.0,
+    "val n": 65.0,
+    "reference n": 12.0,
+    "train %": 5.5,
+    "val %": 6.4,
+    "reference %": 4.0
+   },
+   {
+    "sub_intent": "no_signal_or_calls",
+    "train n": 314.0,
+    "val n": 20.0,
+    "reference n": 6.0,
+    "train %": 5.5,
+    "val %": 2.0,
+    "reference %": 2.0
+   },
+   {
+    "sub_intent": "change_plan",
+    "train n": 296.0,
+    "val n": 60.0,
+    "reference n": 13.0,
+    "train %": 5.2,
+    "val %": 5.9,
+    "reference %": 4.3
+   },
+   {
+    "sub_intent": "mobile_data_hotspot",
+    "train n": 267.0,
+    "val n": 47.0,
+    "reference n": 14.0,
+    "train %": 4.6,
+    "val %": 4.6,
+    "reference %": 4.7
+   },
+   {
+    "sub_intent": "security_privacy",
+    "train n": 256.0,
+    "val n": 52.0,
+    "reference n": 17.0,
+    "train %": 4.5,
+    "val %": 5.1,
+    "reference %": 5.7
+   },
+   {
+    "sub_intent": "sim_number_lost_stolen",
+    "train n": 228.0,
+    "val n": 8.0,
+    "reference n": 3.0,
+    "train %": 4.0,
+    "val %": 0.8,
+    "reference %": 1.0
+   },
+   {
+    "sub_intent": "streaming_gaming",
+    "train n": 210.0,
+    "val n": 43.0,
+    "reference n": 9.0,
+    "train %": 3.7,
+    "val %": 4.2,
+    "reference %": 3.0
+   },
+   {
+    "sub_intent": "calling_features",
+    "train n": 208.0,
+    "val n": 42.0,
+    "reference n": 9.0,
+    "train %": 3.6,
+    "val %": 4.1,
+    "reference %": 3.0
+   },
+   {
+    "sub_intent": "charges_dispute_refund",
+    "train n": 200.0,
+    "val n": 36.0,
+    "reference n": 17.0,
+    "train %": 3.5,
+    "val %": 3.6,
+    "reference %": 5.7
+   },
+   {
+    "sub_intent": "cancel_service",
+    "train n": 196.0,
+    "val n": 39.0,
+    "reference n": 12.0,
+    "train %": 3.4,
+    "val %": 3.8,
+    "reference %": 4.0
+   },
+   {
+    "sub_intent": "cloud_storage_sync",
+    "train n": 195.0,
+    "val n": 40.0,
+    "reference n": 9.0,
+    "train %": 3.4,
+    "val %": 3.9,
+    "reference %": 3.0
+   },
+   {
+    "sub_intent": "payments",
+    "train n": 194.0,
+    "val n": 39.0,
+    "reference n": 13.0,
+    "train %": 3.4,
+    "val %": 3.8,
+    "reference %": 4.3
+   },
+   {
+    "sub_intent": "iot_platforms_plans",
+    "train n": 193.0,
+    "val n": 39.0,
+    "reference n": 9.0,
+    "train %": 3.4,
+    "val %": 3.8,
+    "reference %": 3.0
+   },
+   {
+    "sub_intent": "usage_and_limits",
+    "train n": 191.0,
+    "val n": 38.0,
+    "reference n": 13.0,
+    "train %": 3.3,
+    "val %": 3.7,
+    "reference %": 4.3
+   },
+   {
+    "sub_intent": "roaming_charges",
+    "train n": 157.0,
+    "val n": 8.0,
+    "reference n": 4.0,
+    "train %": 2.7,
+    "val %": 0.8,
+    "reference %": 1.3
+   },
+   {
+    "sub_intent": "damage_repair_claim",
+    "train n": 156.0,
+    "val n": 25.0,
+    "reference n": 10.0,
+    "train %": 2.7,
+    "val %": 2.5,
+    "reference %": 3.3
+   },
+   {
+    "sub_intent": "account_access",
+    "train n": 147.0,
+    "val n": 30.0,
+    "reference n": 8.0,
+    "train %": 2.6,
+    "val %": 3.0,
+    "reference %": 2.7
+   },
+   {
+    "sub_intent": "software_setup",
+    "train n": 142.0,
+    "val n": 29.0,
+    "reference n": 12.0,
+    "train %": 2.5,
+    "val %": 2.9,
+    "reference %": 4.0
+   },
+   {
+    "sub_intent": "hardware_malfunction",
+    "train n": 130.0,
+    "val n": 25.0,
+    "reference n": 11.0,
+    "train %": 2.3,
+    "val %": 2.5,
+    "reference %": 3.7
+   },
+   {
+    "sub_intent": "no_service_abroad",
+    "train n": 122.0,
+    "val n": 17.0,
+    "reference n": 4.0,
+    "train %": 2.1,
+    "val %": 1.7,
+    "reference %": 1.3
+   },
+   {
+    "sub_intent": "plan_info_offers",
+    "train n": 116.0,
+    "val n": 23.0,
+    "reference n": 4.0,
+    "train %": 2.0,
+    "val %": 2.3,
+    "reference %": 1.3
+   },
+   {
+    "sub_intent": "wearables_xr",
+    "train n": 113.0,
+    "val n": 23.0,
+    "reference n": 4.0,
+    "train %": 2.0,
+    "val %": 2.3,
+    "reference %": 1.3
+   },
+   {
+    "sub_intent": "vpn_privacy",
+    "train n": 102.0,
+    "val n": 21.0,
+    "reference n": 6.0,
+    "train %": 1.8,
+    "val %": 2.1,
+    "reference %": 2.0
+   },
+   {
+    "sub_intent": "coverage_warranty",
+    "train n": 74.0,
+    "val n": 15.0,
+    "reference n": 6.0,
+    "train %": 1.3,
+    "val %": 1.5,
+    "reference %": 2.0
+   },
+   {
+    "sub_intent": "upgrade_trade_in",
+    "train n": 72.0,
+    "val n": 14.0,
+    "reference n": 6.0,
+    "train %": 1.3,
+    "val %": 1.4,
+    "reference %": 2.0
+   },
+   {
+    "sub_intent": "other",
+    "train n": 22.0,
+    "val n": 5.0,
+    "reference n": 6.0,
+    "train %": 0.4,
+    "val %": 0.5,
+    "reference %": 2.0
+   }
+  ],
+  "urgency": [
+   {
+    "urgency": "medium",
+    "train n": 3216.0,
+    "val n": 581.0,
+    "reference n": 175.0,
+    "train %": 56.0,
+    "val %": 57.3,
+    "reference %": 58.3
+   },
+   {
+    "urgency": "low",
+    "train n": 1798.0,
+    "val n": 361.0,
+    "reference n": 115.0,
+    "train %": 31.3,
+    "val %": 35.6,
+    "reference %": 38.3
+   },
+   {
+    "urgency": "high",
+    "train n": 730.0,
+    "val n": 72.0,
+    "reference n": 10.0,
+    "train %": 12.7,
+    "val %": 7.1,
+    "reference %": 3.3
+   }
+  ],
+  "sentiment": [
+   {
+    "sentiment": "neutral",
+    "train n": 3896.0,
+    "val n": 701.0,
+    "reference n": 213.0,
+    "train %": 67.8,
+    "val %": 69.1,
+    "reference %": 71.0
+   },
+   {
+    "sentiment": "negative",
+    "train n": 1778.0,
+    "val n": 293.0,
+    "reference n": 80.0,
+    "train %": 31.0,
+    "val %": 28.9,
+    "reference %": 26.7
+   },
+   {
+    "sentiment": "positive",
+    "train n": 70.0,
+    "val n": 20.0,
+    "reference n": 7.0,
+    "train %": 1.2,
+    "val %": 2.0,
+    "reference %": 2.3
+   }
+  ],
+  "outcome": [
+   {
+    "outcome": "resolved",
+    "train n": 3716.0,
+    "val n": 666.0,
+    "reference n": 197.0,
+    "train %": 64.7,
+    "val %": 65.7,
+    "reference %": 65.7
+   },
+   {
+    "outcome": "escalated",
+    "train n": 1790.0,
+    "val n": 306.0,
+    "reference n": 88.0,
+    "train %": 31.2,
+    "val %": 30.2,
+    "reference %": 29.3
+   },
+   {
+    "outcome": "unresolved",
+    "train n": 238.0,
+    "val n": 42.0,
+    "reference n": 15.0,
+    "train %": 4.1,
+    "val %": 4.1,
+    "reference %": 5.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "clustering": {
+  "n_clusters": 98,
+  "noise_share": 0.1881
+ },
+ "draft": {
+  "n_intents": 14,
+  "n_sub_intents": 50,
+  "mixed_clusters_share": 0.0561
+ },
+ "audit": {
+  "verdict": {
+   "однородный": [
+    70,
+    0.5783
+   ],
+   "смешанный": [
+    27,
+    0.2252
+   ],
+   "мусор": [
+    1,
+    0.0104
+   ]
+  },
+  "foreign_share_weighted": 0.195
+ },
+ "final": {
+  "n_intents": 12,
+  "n_sub_intents": 29,
+  "intent_share": {
+   "digital_services": 0.1391,
+   "plan_change": 0.125,
+   "accessories_wearables": 0.1128,
+   "roaming": 0.1013,
+   "iot_business": 0.0969,
+   "account_security": 0.078,
+   "network_issue": 0.0759,
+   "billing": 0.0661,
+   "device_protection": 0.0579,
+   "device_support": 0.0569,
+   "other": 0.0465,
+   "cancellation": 0.0435
+  },
+  "sub_share": {
+   "accessories_wearables/accessories": 0.0642,
+   "accessories_wearables/wearables_xr": 0.0486,
+   "account_security/security_privacy": 0.0502,
+   "account_security/account_access": 0.017,
+   "account_security/sim_number_lost_stolen": 0.0108,
+   "billing/payments": 0.0404,
+   "billing/charges_dispute_refund": 0.0257,
+   "cancellation/cancel_service": 0.0435,
+   "device_protection/damage_repair_claim": 0.0229,
+   "device_protection/coverage_warranty": 0.0199,
+   "device_protection/upgrade_trade_in": 0.0152,
+   "device_support/hardware_malfunction": 0.0304,
+   "device_support/software_setup": 0.0265,
+   "digital_services/apps_messaging_location": 0.045,
+   "digital_services/cloud_storage_sync": 0.0382,
+   "digital_services/streaming_gaming": 0.0365,
+   "digital_services/vpn_privacy": 0.0195,
+   "iot_business/iot_devices_connectivity": 0.0571,
+   "iot_business/iot_platforms_plans": 0.0398,
+   "network_issue/mobile_data_hotspot": 0.0334,
+   "network_issue/calling_features": 0.029,
+   "network_issue/no_signal_or_calls": 0.0135,
+   "other/other": 0.0465,
+   "plan_change/change_plan": 0.0454,
+   "plan_change/usage_and_limits": 0.0428,
+   "plan_change/plan_info_offers": 0.0367,
+   "roaming/plans_packages": 0.0524,
+   "roaming/no_service_abroad": 0.0344,
+   "roaming/roaming_charges": 0.0146
+  },
+  "other_share": 0.0465
+ },
+ "symptom": {
+  "problem_share": 0.6153,
+  "within_problem": {
+   "none": 0.4671,
+   "connect_sync": 0.1757,
+   "access_login": 0.1261,
+   "setup_howto": 0.0724,
+   "not_working": 0.07,
+   "performance": 0.0539,
+   "damage_repair": 0.0347
+  },
+  "nmi_symptom_vs_domain": 0.1025
+ }
+}

@@ -1,0 +1,755 @@
+# Схема меток: 11 intent + other, 29 sub_intent (intent выводится из sub_intent), поля urgency / sentiment / symptom / outcome.
+# definition / examples — для разметчика (prompts/labeling.txt); description_en / examples_en — прототипы классов каскада.
+rules:
+- Размечай основную проблему — ту, с которой клиент позвонил. Вторая тема после «anything else?» на intent, sub_intent, symptom,
+  urgency и outcome не влияет.
+- 'Метка — по сути обращения, а не по продукту из шаблона «I''m calling about my X»: если дальше клиент называет другую проблему,
+  метка по ней («calling about my student plan… data usage» → plan_change/usage_and_limits).'
+- Мета-нарратив — «got disconnected», «was promised it would be resolved», «called before but didn't get help» — темой не
+  является. Тема — то, о чём этот звонок; ищи её в следующих репликах клиента.
+- Реплики агента помогают понять суть и исход, но тема — то, что нужно клиенту. Перевод в другой отдел тему не меняет.
+- Ремарки в скобках и звёздочках — «(sighs)», «(frustrated)», «*angry*» — сами по себе не основание для sentiment и urgency.
+  Основание — слова клиента.
+- Имена, PIN, номера счетов, адреса и плейсхолдеры «[insert …]» игнорируй.
+- Выбирай только значения из списков ниже. Новых значений не создавай.
+selection_rules:
+- Сломан или не подключается аксессуар — чехол, зарядка, кабель, наушники, колонка, игровой контроллер, крепление, проектор,
+  охлаждающая подставка → accessories_wearables/accessories. Сам телефон или планшет → device_support/hardware_malfunction.
+- Физическое IoT-устройство (датчик, камера, термостат, машина с SIM) или его связь — не подключается, теряет сеть, медленно
+  передаёт данные, совместимо ли с сетью → iot_business/iot_devices_connectivity. Платформа, аналитика, удалённый мониторинг,
+  инструменты разработчика, подписка, тариф, интеграция без проблемы со связью устройства → iot_business/iot_platforms_plans.
+- Звонки работают или не упоминаются, а не работает или медленный мобильный интернет либо hotspot → network_issue/mobile_data_hotspot.
+  Нет сети («no signal», «no service») или не проходят звонки / SMS → network_issue/no_signal_or_calls.
+- Приложение или сервис для платежей — мобильный кошелёк, P2P-переводы, QR-оплата, подарочные карты, кэшбэк за платежи → billing/payments,
+  а не digital_services/apps_messaging_location.
+intents:
+  network_issue:
+    definition: Связь оператора не работает или работает плохо — звонки, сигнал, мобильный интернет, hotspot — и голосовые
+      функции линии.
+    not_to_confuse: нет связи за границей → roaming; медленный стриминг или игры при нормальной сети → digital_services; отмена
+      из-за покрытия → cancellation.
+    sub_intents:
+      no_signal_or_calls:
+        definition: Нет или слабый сигнал, обрывы звонков, нельзя позвонить или принять звонок, отправить SMS.
+        examples:
+        - I'm having some issues with my network coverage. I live in a rural area, and it's been really spotty lately.
+        - I'm having some issues with my phone service. I'm not able to make or receive calls, and I've tried restarting my
+          phone and checking my signal.
+        not_to_confuse: звонки работают или не упоминаются, проблема с мобильным интернетом или hotspot → mobile_data_hotspot;
+          нет сети за границей → roaming/no_service_abroad; отмена из-за покрытия → cancellation; обрыв звонка С ПОДДЕРЖКОЙ
+          («we got disconnected») — мета-нарратив, не тема.
+        description_en: No or weak signal, dropped calls, cannot make or receive calls or send SMS. Problems abroad belong
+          to roaming.
+        examples_en:
+        - I'm having some issues with my network coverage. I live in a rural area, and it's been really spotty lately.
+        - I'm having some issues with my phone service. I'm not able to make or receive calls, and I've tried restarting my
+          phone and checking my signal.
+        - Hi, I'm having some issues with my service. I've been experiencing dropped calls and poor reception.
+      mobile_data_hotspot:
+        definition: Мобильный интернет не подключается или медленный, не работает раздача (hotspot, tethering, мобильный роутер).
+        examples:
+        - I'm having some issues with my mobile data connection. It's been really slow lately, and I'm not sure what's causing
+          it.
+        - I'm having some trouble with my mobile hotspot. It's not connecting properly, and I need it for work.
+        not_to_confuse: нет сети («no signal», «no service») или не проходят звонки / SMS → no_signal_or_calls; медленный
+          стриминг или лаги в играх без жалобы на сеть в целом → digital_services/streaming_gaming; смена тарифа hotspot →
+          plan_change/change_plan; Wi-Fi умного дома → iot_business; расход и лимит трафика → plan_change/usage_and_limits.
+        description_en: Mobile data does not connect or is slow, or the hotspot / tethering does not work, while calls are
+          fine or not mentioned.
+        examples_en:
+        - I'm having some issues with my mobile data connection. It's been really slow lately, and I'm not sure what's causing
+          it.
+        - I'm having some trouble with my mobile hotspot. It's not connecting properly, and I need it for work.
+        - Yes, I'm having some issues with my data usage and connectivity. I've been trying to access the internet on my phone,
+          but it's not working properly.
+      calling_features:
+        definition: Функции линии — голосовая почта, переадресация, конференц-связь, запись и журнал звонков, блокировка номеров.
+        examples:
+        - I'm having some trouble with my voicemail. I've tried calling the number multiple times, but it just keeps saying
+          "Welcome to Union Mobile" and then hangs up on me.
+        - I'm calling about my call forwarding service. Calls aren not being forwarded correctly and I've already tried troubleshooting
+          the issue on my own.
+        not_to_confuse: спам и мошеннические звонки как угроза безопасности → account_security/security_privacy; пересылка
+          сообщений в мессенджере → digital_services/apps_messaging_location.
+        description_en: Line calling features such as voicemail, call forwarding, conference calls, call recording, call history
+          and number blocking.
+        examples_en:
+        - I'm having some trouble with my voicemail. I've tried calling the number multiple times, but it just keeps saying
+          "Welcome to Union Mobile" and then hangs up on me.
+        - I'm calling about my call forwarding service. Calls aren not being forwarded correctly and I've already tried troubleshooting
+          the issue on my own.
+        - Hi, I'm calling about conference calling. I need help setting it up on my phone.
+  roaming:
+    definition: Поездка за границу и международная связь — пакеты, работа связи за рубежом, начисления за роуминг.
+    not_to_confuse: начисления не за роуминг → billing; смена внутреннего тарифа → plan_change.
+    sub_intents:
+      plans_packages:
+        definition: Подбор, подключение, отключение и условия международных пакетов, роуминга, international calling — перед
+          поездкой или для звонков за рубеж.
+        examples:
+        - I'm calling about my international roaming plan. I'm planning a trip abroad and I have some questions about the
+          rates and coverage.
+        - I'm calling because I need to activate an international data plan for my upcoming trip.
+        not_to_confuse: смена внутреннего тарифа → plan_change/change_plan; уже за границей и не работает → no_service_abroad.
+        description_en: Choosing, activating, cancelling or asking about international roaming packages and international
+          calling, usually before a trip.
+        examples_en:
+        - I'm calling about my international roaming plan. I'm planning a trip abroad and I have some questions about the
+          rates and coverage.
+        - I'm calling because I need to activate an international data plan for my upcoming trip.
+        - Hi, I'm calling about my international data roaming packs. I'm planning to travel abroad soon, and I want to make
+          sure I have the right plan for
+      no_service_abroad:
+        definition: За границей не работает связь, интернет, Global SIM или международные функции.
+        examples:
+        - I've been trying to use it while traveling abroad, but I'm not getting any service.
+        - I'm calling about my mobile service. I'm having trouble with my international coverage. It's saying that it's limited
+          or not available in certain areas.
+        not_to_confuse: нет сигнала дома → network_issue/no_signal_or_calls.
+        description_en: While abroad, the phone has no service, mobile data or Global SIM does not work, or international
+          coverage is limited.
+        examples_en:
+        - I've been trying to use it while traveling abroad, but I'm not getting any service.
+        - I'm calling about my mobile service. I'm having trouble with my international coverage. It's saying that it's limited
+          or not available in certain areas.
+        - Yeah, hi. I'm calling because I'm having some issues with my international data plan. I'm trying to use my phone
+          abroad, but it's not working properly.
+      roaming_charges:
+        definition: Вопросы и споры по начислениям за роуминг и международные звонки.
+        examples:
+        - I'm calling about my international data plan. I was charged for data usage while I was abroad, but I didn't use
+          any data. I'd like to request a refund.
+        - I was calling about my international data-only plan. I'm concerned about potential roaming charges and I want to
+          understand how I can avoid them.
+        not_to_confuse: начисления не за роуминг → billing/charges_dispute_refund.
+        description_en: Questions and disputes about roaming or international call charges, or how to avoid them.
+        examples_en:
+        - I'm calling about my international data plan. I was charged for data usage while I was abroad, but I didn't use
+          any data. I'd like to request a refund.
+        - I was calling about my international data-only plan. I'm concerned about potential roaming charges and I want to
+          understand how I can avoid them.
+        - Hi, I'm calling about some incorrect international roaming charges on my bill. I was charged $200 for data usage
+          while I was abroad, but I didn't even use my phone during that time.
+  billing:
+    definition: Счёт и деньги — начисления, возвраты, кредиты, оплата и платёжные инструменты, включая мобильный кошелёк,
+      P2P и подарочные карты.
+    not_to_confuse: расход трафика без спора о сумме → plan_change/usage_and_limits; начисления за роуминг → roaming/roaming_charges;
+      цена нового тарифа → plan_change/plan_info_offers.
+    sub_intents:
+      charges_dispute_refund:
+        definition: Непонятные или ошибочные начисления в счёте, спор, возврат, не применённый кредит или бонус.
+        examples:
+        - I'm calling about my mobile bill. I need to dispute a charge on my latest bill.
+        - I'm calling about my bill credits. I was supposed to receive a credit for my last month's bill, but it's not showing
+          up on my statement.
+        not_to_confuse: расход трафика и превышение лимита без спора о начислении → plan_change/usage_and_limits; роуминг
+          → roaming/roaming_charges.
+        description_en: Unexpected or wrong charges on the bill, disputing a charge, asking for a refund, or a missing credit
+          or bonus.
+        examples_en:
+        - I'm calling about my mobile bill. I need to dispute a charge on my latest bill.
+        - I'm calling about my bill credits. I was supposed to receive a credit for my last month's bill, but it's not showing
+          up on my statement.
+        - Hi, I'm calling to dispute a charge on my bill. I was charged for a service that I didn't receive.
+      payments:
+        definition: Оплата счёта и платёжные инструменты — способ оплаты, автоплатёж, мобильный кошелёк, P2P-переводы, подарочные
+          карты.
+        examples:
+        - I'm having some trouble accessing my mobile wallet. It keeps saying "technical issue" when I try to log in.
+        - I'm calling about my P2P payments. I've been trying to send money to my friend, but the transaction keeps getting.
+        not_to_confuse: приложение для платежей (кошелёк, P2P, QR-оплата) — это payments, а не digital_services/apps_messaging_location;
+          не войти в личный кабинет, чтобы оплатить → account_security/account_access; чехол со встроенной картой → accessories_wearables/accessories.
+        description_en: Paying the bill and payment tools — payment method, autopay, mobile wallet, P2P transfers, QR payments,
+          gift cards.
+        examples_en:
+        - I'm having some trouble accessing my mobile wallet. It keeps saying "technical issue" when I try to log in.
+        - I'm calling about my P2P payments. I've been trying to send money to my friend, but the transaction keeps getting.
+        - Hi, I'm having some trouble with my mobile payment account. I'm currently abroad and I'm unable to use it.
+  plan_change:
+    definition: Тариф и пакеты — смена, подбор, условия, акции, расход и лимиты.
+    not_to_confuse: отказ от всех услуг → cancellation; международные пакеты → roaming; IoT-тарифы → iot_business; страховые
+      планы → device_protection.
+    sub_intents:
+      change_plan:
+        definition: Сменить, повысить, понизить тариф, добавить или убрать линию, add-on, подписку.
+        examples:
+        - I'm calling because I want to change my mobile plan. Can you help me with that?
+        - I'm currently on the 5GB plan, but I think I need to upgrade to the 10GB plan. My business has been growing and
+          we need more data to stay connected on the go.
+        not_to_confuse: только вопросы, без решения менять → plan_info_offers; отказ от услуг целиком → cancellation; международный
+          пакет → roaming/plans_packages.
+        description_en: Changing, upgrading or downgrading the mobile plan, adding or removing a line, add-on or subscription.
+        examples_en:
+        - I'm calling because I want to change my mobile plan. Can you help me with that?
+        - I'm currently on the 5GB plan, but I think I need to upgrade to the 10GB plan. My business has been growing and
+          we need more data to stay connected on the go.
+        - Hi, I'm calling because I need a new plan that My current plan doesn't have enough data and minutes. Can you help
+          me with that?
+      plan_info_offers:
+        definition: Вопросы об условиях тарифа и пакетов, сравнение, акции, скидки, персональные предложения.
+        examples:
+        - I'm calling about my Data Rollover Plan. I'm not sure how it works and I have a few questions.
+        - I'm calling to inquire about any data plan discounts or promotions that you may be offering.
+        not_to_confuse: IoT-тарифы для бизнеса → iot_business/iot_platforms_plans; страховые планы → device_protection/coverage_warranty.
+        description_en: Questions about plan terms, comparing plans, promotions, discounts and personalised offers, without
+          a decision to change yet.
+        examples_en:
+        - I'm calling about my Data Rollover Plan. I'm not sure how it works and I have a few questions.
+        - I'm calling to inquire about any data plan discounts or promotions that you may be offering.
+        - Hi, I'm calling to inquire about available discounts or promotions for my voice and data plan.
+      usage_and_limits:
+        definition: Расход трафика и минут, превышение и отслеживание лимита, data cap, rollover-остаток, троттлинг.
+        examples:
+        - I'm calling to check my data usage and make sure I'm not going over my limit.
+        - I'm calling about my usage tracking. I'm trying to understand why my data usage has been so high lately. Can you
+          help me with that?
+        not_to_confuse: спор о сумме в счёте → billing/charges_dispute_refund; медленный интернет без упоминания лимита →
+          network_issue/mobile_data_hotspot.
+        description_en: Data and minutes usage, going over the limit, tracking usage, data caps, rollover data and throttling.
+        examples_en:
+        - I'm calling to check my data usage and make sure I'm not going over my limit.
+        - I'm calling about my usage tracking. I'm trying to understand why my data usage has been so high lately. Can you
+          help me with that?
+        - Hey, I'm calling about my data plan. I'm running out of data too quickly and I'm getting charged for it. Can you
+          help me with that?
+  cancellation:
+    definition: Клиент хочет расторгнуть договор, отказаться от услуг оператора или уйти к другому оператору. Причина — поле
+      cancel_reason.
+    not_to_confuse: отмена отдельной подписки или add-on → plan_change/change_plan; отмена страховки → device_protection/coverage_warranty;
+      отмена платежа → billing/payments.
+    sub_intents:
+      cancel_service:
+        definition: Отмена услуги или договора, переход к конкуренту — независимо от того, удалось ли агенту удержать клиента.
+        examples:
+        - I'm calling to cancel my mobile service. I'm fed up with the poor coverage in my area.
+        - I'm calling to cancel my mobile service. I received a better offer from Mint Mobile, and I want to switch to them.
+        not_to_confuse: отмена отдельной подписки или add-on → plan_change/change_plan; отмена платежа → billing/payments.
+        description_en: The customer wants to cancel the mobile service or contract or switch to another carrier, whether
+          or not the agent retains them.
+        examples_en:
+        - I'm calling to cancel my mobile service. I'm fed up with the poor coverage in my area.
+        - I'm calling to cancel my mobile service. I received a better offer from Mint Mobile, and I want to switch to them.
+        - Hi, I'm calling to cancel my mobile service. I'm not happy with the quality of the service.
+  account_security:
+    definition: Доступ к аккаунту оператора, безопасность и приватность, родительский контроль, SIM и номер, утеря или кража
+      устройства.
+    not_to_confuse: логин в конкретный сервис (облако, стриминг, VPN) → digital_services; блокировка номеров как функция линии
+      → network_issue/calling_features.
+    sub_intents:
+      account_access:
+        definition: Не войти в аккаунт, личный кабинет или портал оператора, сброс пароля, ошибка авторизации.
+        examples:
+        - I'm having trouble logging into my account. Every time I try to sign in, it says that username or password is incorrect.
+        - I'm trying to access my online account management portal, but I'm having some trouble. Can you help me?
+        not_to_confuse: логин в конкретный сервис (облако, стриминг, VPN) → соответствующий sub-intent digital_services; логин
+          в мобильный кошелёк → billing/payments.
+        description_en: Cannot log in to the carrier account, online portal or self-service, password reset, authorization
+          errors.
+        examples_en:
+        - I'm having trouble logging into my account. Every time I try to sign in, it says that username or password is incorrect.
+        - I'm trying to access my online account management portal, but I'm having some trouble. Can you help me?
+        - Hi, I'm calling about my online account management. I'm having some trouble logging in and my account.
+      security_privacy:
+        definition: Подозрение на взлом, мошенничество, фишинг, утечку данных; защита устройств и данных; родительский контроль
+          и фильтрация контента.
+        examples:
+        - I got an email that claims to be from Union Mobile, but it looks really fishy. It's asking me to click on a link
+          and enter my personal information. I'm pretty sure it's a phishing scam.
+        - I'm calling because I'm concerned about the security of my IoT devices. Can you tell me what measures you have in
+          place to protect them?
+        not_to_confuse: блокировка конкретных номеров как функция → network_issue/calling_features; страхование от кибератак
+          → device_protection/coverage_warranty; защита в публичном Wi-Fi как сервис → digital_services/vpn_privacy.
+        description_en: Suspected hacking, fraud, phishing, data leaks or spam threats; protecting devices and personal data;
+          parental controls and content filtering.
+        examples_en:
+        - I got an email that claims to be from Union Mobile, but it looks really fishy. It's asking me to click on a link
+          and enter my personal information. I'm pretty sure it's a phishing scam.
+        - I'm calling because I'm concerned about the security of my IoT devices. Can you tell me what measures you have in
+          place to protect them?
+        - Hi, I'm calling about my device security services. I'm concerned that my phone might be compromised.
+      sim_number_lost_stolen:
+        definition: Утерян или украден телефон, заблокировать линию; замена SIM; новый номер или смена номера.
+        examples:
+        - I'm here to report a lost or stolen device. I can't seem to find my phone anywhere, and I'm pretty sure it was stolen
+          when I was at the mall yesterday.
+        - I need a replacement SIM card. My old one is damaged and I can't seem to get it to work properly.
+        not_to_confuse: Global SIM за границей → roaming; страховое возмещение за украденный телефон → device_protection/damage_repair_claim.
+        description_en: Lost or stolen phone and blocking the line, SIM card replacement, a new phone number or changing the
+          number.
+        examples_en:
+        - I'm here to report a lost or stolen device. I can't seem to find my phone anywhere, and I'm pretty sure it was stolen
+          when I was at the mall yesterday.
+        - I need a replacement SIM card. My old one is damaged and I can't seem to get it to work properly.
+        - Hi, I'm calling to report my phone device as lost or stolen.
+  device_support:
+    definition: Неисправности и настройка самого телефона или планшета.
+    not_to_confuse: физическое повреждение и ремонт → device_protection; аксессуары → accessories_wearables; сервисы оператора
+      → digital_services.
+    sub_intents:
+      hardware_malfunction:
+        definition: Аппаратные неисправности — батарея, перегрев, кнопки, экран не реагирует, камера, самопроизвольные перезагрузки.
+        examples:
+        - I'm having some trouble with my device's battery life. It's draining really quickly, and I'm not sure why.
+        - I'm having some trouble with my phone's camera. Every time I try to take a picture, it says "camera failed."
+        not_to_confuse: сломан аксессуар (чехол, зарядка, кабель, наушники, колонка, контроллер, крепление) → accessories_wearables/accessories,
+          даже если клиент говорит о телефоне; физическое повреждение (трещина, вода) и ремонт → device_protection/damage_repair_claim.
+        description_en: Hardware problems with the phone or tablet itself — battery drain, overheating, buttons, unresponsive
+          screen, camera, random restarts.
+        examples_en:
+        - I'm having some trouble with my device's battery life. It's draining really quickly, and I'm not sure why.
+        - I'm having some trouble with my phone's camera. Every time I try to take a picture, it says "camera failed."
+        - Yeah, hi. I'm having some problems with my phone. It's been acting up and I'm not sure what's going on.
+      software_setup:
+        definition: ПО и настройка — обновления, приложения не открываются или падают, первичная настройка, перенос данных,
+          активация.
+        examples:
+        - I'm having some trouble with my device's software update. It keeps saying it's unable to install and I'm not sure
+          what to do.
+        - I'm having some trouble setting up my new device. Can you help me with that?
+        not_to_confuse: конкретный сервис оператора (облако, ТВ, VPN) → digital_services; корпоративное управление устройствами
+          (MDM) → iot_business/iot_platforms_plans.
+        description_en: Phone software and setup — updates, apps not opening or crashing, setting up a new device, transferring
+          data, activation.
+        examples_en:
+        - I'm having some trouble with my device's software update. It keeps saying it's unable to install and I'm not sure
+          what to do.
+        - I'm having some trouble setting up my new device. Can you help me with that?
+        - Hi, I'm calling about my software updates. I've been trying to update my phone for weeks and it's still not working.
+  device_protection:
+    definition: Страховка, гарантия, ремонт и обмен устройства.
+    not_to_confuse: неисправность без повреждения и без вопроса о покрытии → device_support; заблокировать линию после кражи
+      → account_security/sim_number_lost_stolen.
+    sub_intents:
+      damage_repair_claim:
+        definition: Устройство повреждено (трещина, вода), нужен ремонт или замена, страховой случай, статус ремонта.
+        examples:
+        - I'm calling about my mobile device insurance. I'm having some issues with my phone and I wanted to file a claim.
+        - I'm calling about my mobile device repair. I was told that it would be ready today, but I still haven't received
+          any updates.
+        not_to_confuse: неисправность без повреждения → device_support/hardware_malfunction; вопрос «покрывает ли полис» без
+          случая → coverage_warranty.
+        description_en: The device is physically damaged (cracked screen, water) and needs repair or replacement, an insurance
+          claim, or repair status.
+        examples_en:
+        - I'm calling about my mobile device insurance. I'm having some issues with my phone and I wanted to file a claim.
+        - I'm calling about my mobile device repair. I was told that it would be ready today, but I still haven't received
+          any updates.
+        - Hi, I'm calling about my phone. It's been having some issues and I need to get it repaired.
+      coverage_warranty:
+        definition: Условия, подключение, изменение, отмена страховки, гарантии, защиты устройства, кибер-страховки.
+        examples:
+        - I'm calling about my protection plan. I wanted to know if it includes a warranty for my device.
+        - I'm calling about my extended warranty. I have some questions about the claims process and how it works.
+        not_to_confuse: уже случилось повреждение → damage_repair_claim.
+        description_en: Terms, enrolment, changes or cancellation of device insurance, warranty, protection plans or cyber
+          insurance, with no damage yet.
+        examples_en:
+        - I'm calling about my protection plan. I wanted to know if it includes a warranty for my device.
+        - I'm calling about my extended warranty. I have some questions about the claims process and how it works.
+        - Hi, I'm calling because I want to purchase a protection plan for my mobile device.
+      upgrade_trade_in:
+        definition: Новый телефон взамен старого — апгрейд по программе, trade-in, покупка устройства.
+        examples:
+        - I'm calling because I'm interested in trading in my old device for a new one. Can you help me with that?
+        - I'm calling about my device trade-in. I've already gone through the steps you provided, but I'm still having issues.
+        not_to_confuse: смена тарифа (upgrade plan) → plan_change/change_plan; перенос данных на новый телефон → device_support/software_setup.
+        description_en: Getting a new phone to replace the old one — device upgrade programs, trade-in, buying a device.
+        examples_en:
+        - I'm calling because I'm interested in trading in my old device for a new one. Can you help me with that?
+        - I'm calling about my device trade-in. I've already gone through the steps you provided, but I'm still having issues.
+        - Hi, I'm calling about my device upgrade program. I want to upgrade my phone but I'm not sure what my options are.
+  accessories_wearables:
+    definition: Аксессуары и носимые устройства — часы, трекеры, VR/AR, наушники, колонки, чехлы, крепления, зарядки.
+    not_to_confuse: сам телефон → device_support; умный дом → iot_business; страховка носимого устройства → device_protection.
+    sub_intents:
+      wearables_xr:
+        definition: Смарт-часы, фитнес- и health-трекеры, VR-шлемы и AR-очки — сопряжение, синхронизация, неисправности.
+        examples:
+        - I'm calling about my fitness tracker. It's not sync properly and I'm getting really frustrated.
+        - I'm having some trouble connecting my VR headset to my phone. I've tried everything, but it just won't connect.
+        not_to_confuse: страховка носимого устройства → device_protection; Bluetooth-сопряжение самого телефона с авто → device_support/software_setup.
+        description_en: Smartwatches, fitness and health trackers, VR headsets and AR glasses — pairing, syncing and malfunctions.
+        examples_en:
+        - I'm calling about my fitness tracker. It's not sync properly and I'm getting really frustrated.
+        - I'm having some trouble connecting my VR headset to my phone. I've tried everything, but it just won't connect.
+        - Hey, I'm having some issues with my smartwatch. It's not connecting to my phone properly.
+      accessories:
+        definition: Наушники, колонки, чехлы, защитные стёкла, держатели, зарядки и кабели, беспроводные зарядки, игровые
+          контроллеры — неисправность, совместимость, доставка, замена.
+        examples:
+        - I'm having some issues with my wireless earbuds. I'm not sure what's going on, but they're not connecting properly.
+        - I'm having some issues with my car mount. It's not holding my phone properly, and I'm worried it might fall off
+          while I'm driving.
+        not_to_confuse: неисправен сам телефон или планшет → device_support/hardware_malfunction; колонки, контроллеры и проекторы
+          — accessories, а не wearables_xr; умная колонка в сценариях умного дома → iot_business/iot_devices_connectivity.
+        description_en: Earbuds, headphones, speakers, cases, screen protectors, mounts, chargers and cables, game controllers
+          — faults, compatibility, delivery, replacement.
+        examples_en:
+        - I'm having some issues with my wireless earbuds. I'm not sure what's going on, but they're not connecting properly.
+        - I'm having some issues with my car mount. It's not holding my phone properly, and I'm worried it might fall off
+          while I'm driving.
+        - Hi, I'm having some issues with my gaming accessories. I'm trying to connect them to my phone, but it's not working
+          properly.
+  iot_business:
+    definition: IoT, умный дом и бизнес-решения — подключение устройств, платформы, данные, интеграции, IoT-тарифы.
+    not_to_confuse: обычный бизнес-тариф на связь → plan_change; безопасность IoT → account_security/security_privacy; облачный
+      бэкап → digital_services/cloud_storage_sync.
+    sub_intents:
+      iot_devices_connectivity:
+        definition: IoT-устройства и умный дом не подключаются к сети или к телефону, теряют связь, VPN для IoT.
+        examples:
+        - I'm calling some issues with my IoT devices. They're not connecting properly and I'm getting frustrated. Can you
+          help me resolve this issue?
+        - I'm having some issues with my smart thermostat. It's not connecting to my phone and I'm not sure what to do.
+        not_to_confuse: платформа, аналитика, удалённый мониторинг, подписка или тариф без проблемы со связью устройства →
+          iot_platforms_plans; безопасность IoT → account_security/security_privacy; облачный бэкап → digital_services/cloud_storage_sync.
+        description_en: IoT and smart home devices (sensors, cameras, thermostats, connected cars) do not connect to the network
+          or the phone or lose connection.
+        examples_en:
+        - I'm calling some issues with my IoT devices. They're not connecting properly and I'm getting frustrated. Can you
+          help me resolve this issue?
+        - I'm having some issues with my smart thermostat. It's not connecting to my phone and I'm not sure what to do.
+        - Hi, I'm having some issues with my IoT devices. They're not connecting properly and I'm getting frustrated.
+      iot_platforms_plans:
+        definition: IoT-платформы, данные и аналитика, MDM/MAM, интеграция мобильной связи с бизнес-системами, подбор IoT-тарифов
+          и решений.
+        examples:
+        - I'm having trouble accessing my IoT data storage account. I've tried several times, but I keep getting an error
+          message.
+        - I'm calling because I'm interested in requesting a customized IoT plan that better suits my specific needs.
+        not_to_confuse: физическое устройство не подключается, теряет связь или медленно передаёт данные — даже по IoT-тарифу
+          → iot_devices_connectivity; обычный бизнес-тариф на связь → plan_change.
+        description_en: IoT platforms, data and analytics, remote monitoring, MDM, business integrations and choosing IoT
+          plans, without a device connectivity problem.
+        examples_en:
+        - I'm having trouble accessing my IoT data storage account. I've tried several times, but I keep getting an error
+          message.
+        - I'm calling because I'm interested in requesting a customized IoT plan that better suits my specific needs.
+        - Hi, I'm calling because I have a question about my IoT data processing. Do you offer any specific technical support
+          or resources for IoT services?
+  digital_services:
+    definition: Цифровые сервисы оператора и приложения — стриминг, игры, облако, VPN, геолокация, мессенджеры.
+    not_to_confuse: медленный интернет вообще → network_issue; логин в аккаунт оператора → account_security/account_access;
+      родительский контроль → account_security/security_privacy.
+    sub_intents:
+      streaming_gaming:
+        definition: Видео-, музыкальный и ТВ-стриминг, Cloud DVR, облачный и онлайн-гейминг — буферизация, нет каналов, ошибки,
+          лаги.
+        examples:
+        - I'm having some issues with my video streaming services. The videos keep buffering and lagging, it's really frustrating.
+        - I'm having some issues with my game streaming on my mobile device. It keeps buffering and lagging.
+        not_to_confuse: медленный интернет вообще → network_issue/mobile_data_hotspot; игровой телефон греется → device_support/hardware_malfunction;
+          streaming-тариф → plan_change.
+        description_en: Video, music and TV streaming, cloud DVR and cloud or online gaming — buffering, missing channels,
+          errors, lag.
+        examples_en:
+        - I'm having some issues with my video streaming services. The videos keep buffering and lagging, it's really frustrating.
+        - I'm having some issues with my game streaming on my mobile device. It keeps buffering and lagging.
+        - Hi, I'm having some issues with my mobile game streaming. It's been really slow and glitchy lately.
+      cloud_storage_sync:
+        definition: Облачное хранилище, бэкап и восстановление, обмен файлами, синхронизация почты и календаря.
+        examples:
+        - I'm having some trouble accessing my Cloud Photo Storage. Every time I try to access my photos, I get an error message.
+        - I'm calling about my data backup and restore. I'm not sure how to do it and I don't want to lose all my important
+          files.
+        not_to_confuse: перенос данных со старого телефона на новый → device_support/software_setup.
+        description_en: Cloud storage, backup and restore, file sharing, email and calendar sync.
+        examples_en:
+        - I'm having some trouble accessing my Cloud Photo Storage. Every time I try to access my photos, I get an error message.
+        - I'm calling about my data backup and restore. I'm not sure how to do it and I don't want to lose all my important
+          files.
+        - Hi, I'm having some issues with my cloud services. I'm unable to access my files and I'm getting an error message.
+      vpn_privacy:
+        definition: Мобильный VPN и защита в публичном Wi-Fi — не подключается, функции, совместимость.
+        examples:
+        - I'm having some trouble with my Mobile VPN. I keep getting error messages when I try to connect.
+        - I'm calling about my public Wi-Fi protection. I'm having some issues with it.
+        not_to_confuse: общая тревога о безопасности и взломе → account_security/security_privacy; VPN для IoT → iot_business.
+        description_en: The carrier's mobile VPN and public Wi-Fi protection service — connection errors, features, compatibility.
+        examples_en:
+        - I'm having some trouble with my Mobile VPN. I keep getting error messages when I try to connect.
+        - I'm calling about my public Wi-Fi protection. I'm having some issues with it.
+        - Hi, I'm having some issues with my VPN for personal use. I you help me resolve this?
+      apps_messaging_location:
+        definition: Мессенджеры, соцсети и форумы, геолокация, навигация, трекинг устройства, location-based сервисы, электронные
+          книги.
+        examples:
+        - I'm having some trouble with group messaging. I'm unable to send or receive messages in group chats.
+        - I'm having some issues with my device's GPS. It's not working correctly and I'm getting really frustrated.
+        not_to_confuse: приложение для платежей (кошелёк, P2P, QR-оплата) → billing/payments; поиск украденного телефона →
+          account_security/sim_number_lost_stolen; приложения телефона вообще → device_support/software_setup.
+        description_en: Messaging apps, group chats, social media, GPS, navigation, device tracking, location-based services
+          and e-books.
+        examples_en:
+        - I'm having some trouble with group messaging. I'm unable to send or receive messages in group chats.
+        - I'm having some issues with my device's GPS. It's not working correctly and I'm getting really frustrated.
+        - Hi, I'm calling about my international messaging app. It's not working properly.
+  other:
+    definition: Запрос вне каталога ИЛИ в репликах клиента нет сути.
+    not_to_confuse: если тема из каталога названа хоть где-то в репликах клиента — метка по ней, а не other.
+    sub_intents:
+      other:
+        definition: 'Вне каталога: общие вопросы о компании, экология, партнёрства, реклама. Без сути: во всём диалоге клиент
+          не называет проблему — только благодарность, мета-нарратив, ответы на вопросы агента.'
+        examples:
+        - I'm calling because I'm interested in learning more about potential partnerships or sponsorships with eSports organizations.
+          Can you help me with that?
+        - I'm calling because I saw an inappropriate ad on my VR headset. It was really offensive, and I wanted to report
+          it.
+        not_to_confuse: мета-нарратив + тема дальше в диалоге → по теме; «issues with my X» без деталей → sub-intent продукта
+          X, не other.
+        description_en: A request outside the telecom catalog (company questions, partnerships, advertising, environment),
+          or the customer never states an actual problem.
+        examples_en:
+        - I'm calling because I'm interested in learning more about potential partnerships or sponsorships with eSports organizations.
+          Can you help me with that?
+        - I'm calling because I saw an inappropriate ad on my VR headset. It was really offensive, and I wanted to report
+          it.
+        - Hello, I'm calling about my power bank. I'm concerned about the environmental impact of it and how to dispose of
+          it properly.
+fields:
+  sentiment:
+    definition: Эмоция клиента по его словам до реального конца диалога. Иди по шагам дерева решений сверху вниз; первый подошедший
+      шаг даёт метку.
+    decision_tree:
+    - 1. negative — клиент явно выразил недовольство, раздражение или разочарование хотя бы раз до реального конца, даже если
+      потом успокоился и поблагодарил.
+    - 2. Иначе positive — явный восторг или облегчение сверх вежливости.
+    - 3. Иначе neutral — нейтральное описание проблемы, вежливость, благодарность, «you've been really helpful».
+    - 'Не считаются недовольством (→ neutral, если других слов нет): тревога — «worried», «concerned», «anxious»; тяжесть
+      самой проблемы (потеря телефона, взлом, мошенничество); ремарки в скобках и звёздочках без жалобы клиента словами.'
+    values:
+      negative:
+        definition: 'Шаг 1: явное недовольство, раздражение, разочарование хотя бы раз — «frustrating», «ridiculous», «fed
+          up», «unacceptable», сарказм, угроза уйти.'
+        examples:
+        - This is ridiculous. I can't believe I have to go through this just to get my VPN working.
+        - It keeps dropping every few minutes and I'm getting frustrated.
+        not_to_confuse: описание проблемы само по себе («it's not working») — neutral; нерешённая проблема без слов недовольства
+          — neutral; тревога («worried», «concerned», «anxious») — neutral; тяжесть проблемы (потеря, кража, взлом) без жалобы
+          — neutral; ремарка «(sighs)» без слов — neutral.
+      positive:
+        definition: 'Шаг 2: явный восторг или облегчение сверх вежливой формулы, и негатива не было.'
+        examples:
+        - Wow, thank you so much, Darron! That's amazing customer service.
+        - Really? You'd do that? That's amazing! Thank you so much, Royce.
+        not_to_confuse: благодарность, «That's great», «You've been really helpful», согласие на предложение → neutral; был
+          негатив → negative.
+      neutral:
+        definition: 'Шаг 3: нет явной эмоции — деловое описание проблемы, вопросы, вежливость, благодарность и прощание.'
+        examples:
+        - I'm having some issues with my smartwatch. It's not connecting to my phone and I'm not sure what's going on.
+        - That's great! Thank you so much, Ashleigh. You've been really helpful.
+        not_to_confuse: «Thank you so much», «That's great», «You've been really helpful» — вежливость, не positive.
+    boundary_examples:
+    - between: negative/neutral
+      label: negative
+      example: It's been happening for a few days now, and I'm getting a bit frustrated.
+      why: раздражение выражено словами один раз — этого достаточно, даже если в конце клиент благодарит
+    - between: negative/neutral
+      label: neutral
+      example: No, that's okay. Thank you for trying to help, Rosemary. Have a good day.
+      why: проблема не решена, но недовольство словами не выражено
+    - between: negative/neutral
+      label: neutral
+      example: Hi Pearl, thank you for picking up my call. I've been receiving a lot of spam and phishing messages on my phone
+        and I'm worried about the security of my device.
+      why: тревога, не недовольство
+    - between: negative/neutral
+      label: neutral
+      example: Hi, I'm calling to report my phone as lost or stolen. I've had called once before about this issue, but I didn't
+        get what I needed, so I'm calling back.
+      why: потеря телефона и повторный звонок без жалобы словами — тяжесть проблемы не negative
+    - between: positive/neutral
+      label: neutral
+      example: Oh, great! Thank you so much, Julianne. You've been a huge help.
+      why: благодарность и похвала агенту — вежливость
+    - between: positive/neutral
+      label: neutral
+      example: Really? That's very kind of you, thank you! Yes, I would love to accept the offer.
+      why: согласие на предложение с благодарностью — вежливость, не восторг
+  symptom:
+    definition: Как проявляется проблема, по словам клиента во всём диалоге. Атрибут для поиска по БЗ. Если симптомов несколько
+      — первый по порядку списка.
+    values:
+      damage_repair:
+        definition: Физическое повреждение — трещина, вода, падение; нужен ремонт или замена.
+        examples:
+        - Well, I accidentally dropped my phone, and the screen cracked. It's still turning on, but it's not functioning properly.
+        not_to_confuse: не работает без повреждения → not_working; вопрос о покрытии страховки без случая → none.
+      access_login:
+        definition: Нет доступа — не войти, пароль, ошибка авторизации, блокировка, «unable to access» к аккаунту, файлам,
+          функциям.
+        examples:
+        - I'm having some issues with my backup and restore service. I'm not sure what's going on, but I'm unable to access
+          my backed-up data.
+        not_to_confuse: нет доступа к интернету из-за сети → connect_sync.
+      connect_sync:
+        definition: Не подключается, не сопрягается, не синхронизируется — сеть, Wi-Fi, Bluetooth, устройство к телефону.
+        examples:
+        - I'm having some issues with my Bluetooth speakers. They're not connecting properly and I'm not sure what.
+        not_to_confuse: подключается, но медленно или обрывается → performance.
+      setup_howto:
+        definition: Не знает, как настроить, установить, активировать; нужна инструкция.
+        examples:
+        - I just got a new phone and I'm not sure how to set it up.
+        not_to_confuse: настроил, но не работает → по проявлению (connect_sync, not_working …).
+      performance:
+        definition: Работает, но плохо — медленно, буферизация, лаги, обрывы, быстрый разряд батареи, перегрев, зависания.
+        examples:
+        - I'm having about my video streaming service. It's been really slow and buffering a lot lately.
+        not_to_confuse: не работает совсем → not_working; не подключается → connect_sync.
+      not_working:
+        definition: Не работает или перестал работать, ошибка без уточнения проявления.
+        examples:
+        - It's a video streaming app. I was able to use it fine before, but now it's not working at all.
+        not_to_confuse: проявление названо — выбери конкретное значение.
+      none:
+        definition: Симптома нет — вопрос, изменение, отмена, спор по счёту, оплата; или проблема названа без проявления («issues
+          with it»).
+        examples:
+        - I'm calling to inquire about family or business plans. Can you help me with that?
+        not_to_confuse: проявление названо в любой реплике клиента → конкретное значение.
+  cancel_reason:
+    definition: Причина отказа от услуг. Только при intent = cancellation, иначе null. При нескольких причинах — названная
+      первой.
+    values:
+      too_expensive:
+        definition: Дорого, не по карману, нужен более дешёвый вариант — без конкретного предложения конкурента.
+        examples:
+        - I'm calling to cancel my mobile service. It's just too expensive for me.
+        not_to_confuse: названо предложение другого оператора → competitor_offer.
+      competitor_offer:
+        definition: Предложение другого оператора или решение перейти к нему, в том числе ради цены.
+        examples:
+        - I'm calling to cancel my mobile service. I received a better offer from Mint Mobile and I want to switch to
+        not_to_confuse: просто дорого, без конкурента → too_expensive.
+      poor_coverage:
+        definition: Плохое покрытие, сигнал, качество связи.
+        examples:
+        - I'm calling to cancel my mobile service. I'm not getting good coverage in my area and I'm fed up with it.
+        not_to_confuse: недовольство поддержкой или нерешённой проблемой без жалобы на связь → other.
+      other:
+        definition: Другая причина или причина не названа — переезд, больше не нужно, недовольство обслуживанием.
+        examples:
+        - Yes, I'd like to cancel my service entirely. I'm moving abroad for work and won't be using my phone anymore.
+        not_to_confuse: любая из трёх причин выше названа → она.
+  urgency:
+    definition: Насколько срочно нужна реакция. Иди по шагам дерева решений сверху вниз; первый подошедший шаг даёт метку.
+    decision_tree:
+    - 1. high — взлом, мошенничество, несанкционированные списания; потеря или кража устройства / SIM; полностью нет связи
+      (ни звонков, ни данных); бизнес теряет деньги или клиентов прямо сейчас.
+    - '2. Иначе medium — то, чем клиент пользуется сейчас, не работает или работает неправильно: неисправность, ошибка, деградация,
+      неверное начисление.'
+    - 3. Иначе low — вопрос, смена тарифа, покупка, настройка нового, отмена, trade-in.
+    values:
+      high:
+        definition: 'Шаг 1: взлом, мошенничество, несанкционированные списания; потеря или кража устройства / SIM; полностью
+          нет связи — ни звонков, ни данных; бизнес теряет деньги или клиентов прямо сейчас.'
+        examples:
+        - Hi, I'm calling because my phone has been stolen. I need to report it and get my account locked or suspended so
+          prevent unauthorized access.
+        - Yeah, I'm not getting any service at all. I can't make or receive calls or texts.
+        - It's really frustrating because I need to use this platform for my business. I'm losing money because of it.
+        not_to_confuse: связь есть частично (обрывы, медленно) → medium; ошибочное начисление без мошенничества → medium;
+          «affecting my business» без потерь денег или клиентов → medium; гипотетическая тревога о безопасности без инцидента
+          → low.
+      medium:
+        definition: 'Шаг 2: то, чем клиент пользуется сейчас, не работает или работает неправильно — неисправность, ошибка,
+          деградация, неверное начисление. Сюда же жалоба «issues with my X» без деталей.'
+        examples:
+        - I'm having trouble trouble with my data connection. It's been really slow and unreliable lately.
+        - Hi, I'm calling to dispute a charge on my bill. I was charged $20 for a service I didn't receive.
+        not_to_confuse: связи нет совсем → high; ничего не сломано, клиент спрашивает, меняет, покупает или настраивает новое
+          → low.
+      low:
+        definition: 'Шаг 3: вопрос, смена тарифа, покупка, настройка нового, отмена, trade-in — ничего из используемого не
+          сломано.'
+        examples:
+        - I'm calling to inquire about family or business plans. Can you help me with that?
+        - I want to know how to remotely wipe my device in case it's lost or stolen. Can you help me with that?
+        not_to_confuse: поездка за границу и вопросы о роуминге без неполадки → low; «as soon as possible» в вопросе или изменении
+          не повышает срочность.
+    boundary_examples:
+    - between: high/medium
+      label: high
+      example: Yeah, I'm not getting any signal at all.
+      why: сигнала нет совсем — ни звонков, ни данных
+    - between: high/medium
+      label: medium
+      example: Yeah, I'm getting a lot of dropped calls and my data isn't working properly.
+      why: связь есть, но работает плохо — деградация
+    - between: medium/low
+      label: medium
+      example: I'm calling about my mobile cloud plan. I'm having some issues with it.
+      why: используемый сервис работает неправильно, хоть и без деталей
+    - between: medium/low
+      label: low
+      example: I'm calling to check if my IoT devices are compatible with your mobile service provider.
+      why: вопрос о совместимости, ничего не сломано
+  outcome:
+    definition: Чем закончилась основная проблема. Смотри развязку — реплики перед последним «anything else?» агента; если
+      его нет — последние реплики до конца диалога. Иди по шагам дерева решений сверху вниз.
+    decision_tree:
+    - '1. resolved — проблема решена в этом звонке: клиент подтвердил, что работает; агент выполнил действие (сменил тариф,
+      оформил возврат, отменил услугу, отправил SIM); агент оформил замену или ремонт и назвал срок; агент дал ответ или инструкцию,
+      и клиент принял её без возражений; клиента перевели в другой отдел, и проблема решена в этом же звонке.'
+    - '2. Иначе escalated — решение передано дальше и в звонке не получено: перевод в другой отдел, специалист или супервизор,
+      тикет, выезд техника, обещан перезвон, «contact our X department».'
+    - '3. Иначе unresolved — не решено и не передано: шаги не помогли, альтернативы нет, клиент недоволен и уходит, разговор
+      оборвался.'
+    boundary_examples:
+    - between: resolved/escalated
+      label: resolved
+      example: 'A: Great, thank you for providing that information, Moses. I''ve get ahead and process the replacement request.
+        You should receive an email with the shipping details shortly. Is there anything else I can assist you with today?'
+      why: агент сам оформил замену и сообщил, когда ждать
+    - between: resolved/escalated
+      label: resolved
+      example: 'A: The repair time will vary depending on the complexity of the issue and the availability of parts. However,
+        we strive to complete most repairs within 24-48 hours. We''ll be you updated throughout the process and let you know
+        as soon as your phone is ready for pickup.'
+      why: ремонт оформлен, срок назван
+    - between: resolved/unresolved
+      label: resolved
+      example: Okay, I'll try that too. Thank for your help, Raynard.
+      why: инструкция принята без возражений
+    - between: resolved/escalated
+      label: resolved
+      example: Yes, they were able to fix the problem. Thank you for checking in.
+      why: перевели в техподдержку, и проблема решена в этом же звонке
+    - between: resolved/escalated
+      label: escalated
+      example: 'A: Thank you, Susanna. I''ve been able to verify your identity. However, I''m afraid I won''t be able to assist
+        you with your issue. You''ll need to call our specialized team at 1-800-123-4567 for assistance with network coverage.'
+      why: клиента направили в другой отдел, решения в звонке нет
+    - between: resolved/escalated
+      label: escalated
+      example: 'A: Thank you, Margarett. I''ve located your account and I looks like there''s an issue with the modem. I''d
+        like to send a technician to your location to replace it. Would that work for you?'
+      why: выезд техника — решение вне звонка
+    values:
+      resolved:
+        definition: 'Решено в этом звонке: клиент подтвердил, что работает; агент выполнил действие (сменил тариф, оформил
+          возврат, отменил услугу, отправил SIM); дал ответ или инструкцию, и клиент принял её без возражений.'
+        examples:
+        - 'C: Yes, it''s working now! Thank you so much, John.'
+        - 'C: Oh, great! That worked, thank you so much Susan!'
+        not_to_confuse: проблема передана другим людям и в звонке не решена → escalated; перевод, после которого проблема
+          решена в этом же звонке, → resolved; клиент возразил, что не помогло, и альтернативы нет → unresolved.
+      escalated:
+        definition: 'Решение передано дальше: перевод в другой отдел, к специалисту или супервизору, тикет, выезд техника,
+          обещан перезвон, клиента направили звонить в другой отдел.'
+        examples:
+        - 'A: Let me escalate this issue to our technical support team. They''ll be able to take a closer look at your account
+          and resolve the issue for you.'
+        - 'A: However, I''m unable to modify your account settings or add features that were not previously selected. You''ll
+          need to contact our sales department to discuss your options.'
+        not_to_confuse: агент сам оформил возврат, замену или ремонт и назвал срок → resolved; перевод и решение в этом же
+          звонке → resolved; клиент сам решил уйти без передачи → unresolved.
+      unresolved:
+        definition: 'Не решено и не передано: шаги не помогли, агент не может помочь и не предлагает альтернативу, клиент
+          недоволен и уходит, разговор оборвался.'
+        examples:
+        - 'C: Fine. I guess I''ll have to use a different VPN provider then.'
+        not_to_confuse: «I guess I'll have to call them then» после того, как агент направил в другой отдел → escalated.

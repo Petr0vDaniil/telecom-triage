@@ -1,0 +1,3483 @@
+[
+ {
+  "id": "KB-001",
+  "intent": "network_issue",
+  "sub_intent": "no_signal_or_calls",
+  "symptom": null,
+  "title": "Troubleshoot weak signal and dropped calls",
+  "symptoms": [
+   "Weak signal",
+   "Dropped calls",
+   "Slow data speeds",
+   "Cannot make or receive calls"
+  ],
+  "steps": [
+   "Ask the customer to restart their device and test the connection.",
+   "Ask the customer to check for software updates on their phone.",
+   "Ask the customer to reset network settings on their device.",
+   "Ask the customer to check if Wi-Fi calling is enabled.",
+   "Ask the customer to check their mobile network settings and ensure it is set to the correct network.",
+   "Offer to send a signal booster to the customer's address."
+  ],
+  "step_evidence": [
+   [
+    "Can you please turn your device off and on again, and then try to make a call or send a text message?"
+   ],
+   [
+    "Can you check to see if you have the latest software update installed on your phone?",
+    "Go to 'Settings,' then 'About Phone,' and look for the 'Software Update' option.",
+    "Another thing you can try is checking for software updates.",
+    "Make sure your phone is running the latest version of its operating system.",
+    "Can you please check your settings to see if there are any updates pending?"
+   ],
+   [
+    "To do this, go to your device's settings, select 'Network & Internet,' then choose 'Mobile Network,' and finally, select 'Reset Network Settings.'"
+   ],
+   [
+    "To switch to Wi-Fi calling, go to your phone, select \"Phone,\" then \"Wi-Fi Calling,\" and toggle it on.",
+    "First, go to your phone's settings and then select \"Phone,\" then \"Wi-Fi Calling,\" and toggle the switch to \"On.\" This will allow you to make and receive calls over Wi-Fi instead of cell cellular network."
+   ],
+   [
+    "Go to your phone's settings, then select \"Connections,\" and then \"Mobile Networks.\" From there, you should see able to see which network your phone is currently connected to.",
+    "If it's not set to the correct network, you can select it from the list."
+   ],
+   [
+    "The network extender is a small device that you can place in your home or office to improve the signal strength.",
+    "I'll go ahead and send the signal booster to your address on file."
+   ]
+  ],
+  "escalate_if": "If the issue persists after trying these steps, we can look into scheduling a technician visit.",
+  "sources": [
+   "9621789409c84647a436bec287d1f18d",
+   "c06c196ed9d44f9db2dd3d14e3dfaf24",
+   "cd3a030ddc8b4b74abe2a5b2483ce6b3",
+   "34e0e833c6a14e2391dfe4ceb8d3a64f",
+   "333a1112ad9c4c03ad5b40fcde3849bb",
+   "9130dbc4673048a99a1bd46aeeff7fa2",
+   "b0dccb495a3e45ec9ff752f52b1f25dd",
+   "29d7ed20b5974212a9c5f5a10f2bc1e0",
+   "acd37cdfe1d34204a2947e250f9c91e3",
+   "19d76fbdc52a42218ba6400bd14116a6"
+  ],
+  "n_dialogs": 133,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-002",
+  "intent": "network_issue",
+  "sub_intent": "no_signal_or_calls",
+  "symptom": "connect_sync",
+  "title": "Troubleshoot No Service or Network Connection",
+  "symptoms": [
+   "No service reported",
+   "Unable to connect to network",
+   "Cannot connect to internet",
+   "Weak or no signal"
+  ],
+  "steps": [
+   "Ask the customer to restart their device.",
+   "Ask the customer to reset network settings.",
+   "Advise the customer to check for software updates.",
+   "Guide the customer to check their mobile network settings.",
+   "Suggest trying a different network or Wi-Fi calling."
+  ],
+  "step_evidence": [
+   [
+    "Can you please turn your device off and on again, and then try to make a call or send a text message?",
+    "In the meantime, I recommend that you try turning your device off and back on again to see if that helps improve your signal strength.",
+    "Once the update is installed, try restarting your phone off and then back on.",
+    "Firstly, have can try turninging your device to see if that refresh refresh the connection."
+   ],
+   [
+    "To do this, go to your device's settings, select 'Network & Internet,' then choose 'Mobile Network,' and finally, select 'Reset Network Settings.'",
+    "Alright, I've initiated the network reset."
+   ],
+   [
+    "Go to 'Settings,' then 'About Phone,' and look for the 'Software Update' option.",
+    "Installing the update should help resolve the issue."
+   ],
+   [
+    "Another thing you can try is checking to see if your device is set up correctly for our 4G LTE network.",
+    "Go to your phone's settings, then select \"Connections,\" and then \"Mobile Networks.\" From there, you should see able to see which network your phone is currently connected to.",
+    "If it's not set to the correct network, you can select it from the list."
+   ],
+   [
+    "First, go to your phone's settings and select \"Phone.\" Then, scroll down and toggle the switch next to \"Wi-Fi Calling\" to the \"On\" position.",
+    "To enable Wi-Fi calling on your Samsung Galaxy S21, go to Settings > Connections > Wi-Fi Calling and toggle the switch to \"On\".",
+    "You'll also need to make sure that your phone is connected to a Wi-Fi network.",
+    "In the meantime, you can also try using a different network to see if that improves your service.",
+    "You can try using a signal booster or switching to a different frequency band.",
+    "Additionally, you can try switching between different networks, such as switching from 4G to LTE or vice versa.",
+    "Our network extender is a small device that you't need to install, and it will help improve your indoor coverage."
+   ]
+  ],
+  "escalate_if": "If the issue persists after troubleshooting, offer to schedule a technician visit.",
+  "sources": [
+   "9621789409c84647a436bec287d1f18d",
+   "ddceada4f41048a0ad86600e7dca0697",
+   "44d11d34245c4628890b531c327bec8a",
+   "cd3a030ddc8b4b74abe2a5b2483ce6b3",
+   "82bfaeec0f2246c794a8dcff18710a22",
+   "9a9be167c8414939b8dbbd533ee46a6a",
+   "0f857c9acc71423baafd8a5140540c15",
+   "2e2dce712c93469793294ec4a9542872",
+   "8ed4c0535b814a4cbeb4717148c95737",
+   "938a1bce157d4b3083793b8f23bc7213"
+  ],
+  "n_dialogs": 25,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-003",
+  "intent": "network_issue",
+  "sub_intent": "no_signal_or_calls",
+  "symptom": "not_working",
+  "title": "Troubleshoot No Service or Dropped Calls",
+  "symptoms": [
+   "Cannot make or receive calls",
+   "Messages not sending",
+   "Data not working",
+   "No service displayed",
+   "Dropped calls",
+   "Poor coverage"
+  ],
+  "steps": [
+   "Ask the customer to restart their device.",
+   "Ask the customer to install any available software updates and restart their device again.",
+   "Suggest trying to restart the device or switching to a different network mode.",
+   "Offer to send a link to a network extender.",
+   "Offer to process an order for a new SIM card.",
+   "Inform the customer that the issue is resolved and service should be restored."
+  ],
+  "step_evidence": [
+   [
+    "Okay, let's try restarting your device first."
+   ],
+   [
+    "Go ahead and install the update. and then let's try restarting your device again."
+   ],
+   [
+    "In the meantime, you might try restarting your device or switching to a different network mode to see if that helps."
+   ],
+   [
+    "You, I'll go ahead and send you a link to our network extender, just in case you want to try that out as well."
+   ],
+   [
+    "I'll go ahead and process the order for a new SIM card."
+   ],
+   [
+    "I've gone ahead and resolved the issue, so you should be able to use your phone normally now."
+   ]
+  ],
+  "escalate_if": "If the issue persists after troubleshooting, offer to transfer the customer to customer service.",
+  "sources": [
+   "0f087910f3a0404e81185aac69972f17",
+   "8004224d275e454fa35fc59566668ee5",
+   "e3502367857e43f59384a93f98371d17",
+   "1dec18af618c4b6da7d3a0993bc7203c",
+   "fc7072a1c3674cc4a964ffb51acceadd",
+   "61948d4957e44a459fb8572be5b8e07c",
+   "8e4ce74e678e4d41b99ec141e2b80de5",
+   "31a0e7c468ea485fbf9e9ccaaa0d13b1"
+  ],
+  "n_dialogs": 59,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-004",
+  "intent": "network_issue",
+  "sub_intent": "no_signal_or_calls",
+  "symptom": "performance",
+  "title": "Improve Poor Reception and Dropped Calls",
+  "symptoms": [
+   "Dropped calls",
+   "Slow data speeds",
+   "Poor coverage",
+   "Network issues"
+  ],
+  "steps": [
+   "Ask the customer to turn their phone off and then back on again.",
+   "Ask the customer to check if their phone's operating system is up to date.",
+   "Instruct the customer to test their connection after installing any pending updates.",
+   "Offer to send the customer a text message with tips to improve signal strength.",
+   "Suggest the customer try switching between 4G and LTE to see if it improves their service.",
+   "Advise the customer to try moving to a different location to see if coverage improves."
+  ],
+  "step_evidence": [
+   [
+    "Would you be willing to try turning your phone off and back on again?",
+    "Have you try turning your phone off and on again?"
+   ],
+   [
+    "Another thing you can try is checking for software updates.",
+    "Make sure your phone is running the latest version of its operating system.",
+    "Can you check to see if you have the latest software update installed on your phone?",
+    "Can you please check your settings to see if there are any updates pending?"
+   ],
+   [
+    "Once the update is installed, try's test your connection again."
+   ],
+   [
+    "I'll also send you a text message with some tips andoting steps you can try to improve your signal strength."
+   ],
+   [
+    "You can try switching between 4G and LTE to see if that makes a difference."
+   ],
+   [
+    "You can also try moving to a different location to see if the coverage improves."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "d73ebcc2830a4beeb4469624c0c9890c",
+   "c06c196ed9d44f9db2dd3d14e3dfaf24",
+   "333a1112ad9c4c03ad5b40fcde3849bb",
+   "3dbb108818624ad4b2be0b22b2c77a74",
+   "34e0e833c6a14e2391dfe4ceb8d3a64f",
+   "bf375fb3c5204e2fb1dde3bded01b715",
+   "377b002d91324725a22de341d51d4abc"
+  ],
+  "n_dialogs": 45,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-005",
+  "intent": "network_issue",
+  "sub_intent": "mobile_data_hotspot",
+  "symptom": null,
+  "title": "Reset Network Settings for Mobile Data Issues",
+  "symptoms": [
+   "Mobile data not connecting",
+   "Slow data speeds",
+   "Hotspot not working",
+   "Tethering issues"
+  ],
+  "steps": [
+   "Ask the customer to restart their device.",
+   "Ask the customer to check if airplane mode is off.",
+   "Ask the customer to check if mobile data is turned on.",
+   "Guide the customer to reset network settings by navigating to Settings > Network & Internet > Mobile Networks > Reset Network Settings.",
+   "Ask the customer to restart their phone after resetting network settings."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try turning your device off and on again?",
+    "In that case, I'd recommend to suggest that you try turning your phone off and then back on again."
+   ],
+   [
+    "Can you please turn off airplane mode and try accessing the internet again?"
+   ],
+   [
+    "First, go to your phone's settings and select \"Cellular\" or \"Mobile Data\".",
+    "Then, make sure that the switch for mobile data is turned on."
+   ],
+   [
+    "To reset your network settings, go to your phone's settings menu, select \"Network & Internet,\" then choose \"Mobile Networks,\" and finally, select \"Reset Network Settings.\" Follow the prompts to complete the process.",
+    "To to your phone's settings, select 'Network & Internet', then select 'Mobile Networks and finally, select 'Reset Network Settings'.",
+    "To do that, go to your phone's settings, select \"Network & Internet\", then \"Mobile Networks\", and finally \"Network Operators\".",
+    "To do that, go to your phone's settings, select \"W & Internet\", then \"Mobile Network\", and finally \"Network Operators\"."
+   ],
+   [
+    "Finally, try restarting your phone one more time and see if that helps."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "b7b4920167c8496bb03b9d55ee1821cd",
+   "74d35c49c9de45d28c0839c2af2ead39",
+   "e78d71ee07a04c6eab90454768a69c0d",
+   "102e01d3cd54450eb5122f63c1c6cf09",
+   "a4f2b38346f24907a53d050099c4a9f8",
+   "cc00f6340a2246999de21a2c4e392131",
+   "221eb926c4374feca725fe0624db3280",
+   "7dace81b5e52486499979f6c317ad1ef"
+  ],
+  "n_dialogs": 136,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-006",
+  "intent": "network_issue",
+  "sub_intent": "mobile_data_hotspot",
+  "symptom": "connect_sync",
+  "title": "Troubleshoot Mobile Hotspot Connection Issues",
+  "symptoms": [
+   "Hotspot not connecting",
+   "Tethering issues",
+   "Device won't pair or sync",
+   "Mobile data not working"
+  ],
+  "steps": [
+   "Ask the customer to restart their phone and the hotspot device.",
+   "Check if mobile data is enabled on the customer's phone.",
+   "Guide the customer to reset their network settings. The path may vary by device: Settings > Mobile Networks > Reset Network Settings; Settings > Network & Internet > Mobile Network > Reset Network Settings; Settings > Connections > Mobile Networks > Network Operators > Reset Network Settings; Settings > System > Reset options > Reset network settings; Settings > Cellular > Cellular Data Options > Reset Network Settings.",
+   "Ask the customer to check and correct the APN settings. Ensure the APN field is set to 'union-mobile' and the MMSC field is set to 'http://mms.union-mobile.com'.",
+   "Ask the customer to reset their mobile hotspot settings.",
+   "Ask the customer to try connecting their devices again."
+  ],
+  "step_evidence": [
+   [
+    "Alright, in's try restarting your hotspot.",
+    "Finally, try restarting your phone one more time and see if that helps."
+   ],
+   [
+    "Can you go to your settings and make sure that mobile data is enabled?"
+   ],
+   [
+    "To do this, go to your phone's settings, select \"Network & Internet,\" then \"Mobile Network,\" and finally \"Reset Network Settings.\"",
+    "Alright, next let's try resetting your network settings.",
+    "To to your phone's settings, select 'Network & Internet', then select 'Mobile Networks and finally, select 'Reset Network Settings'.",
+    "To do this, go to Settings > Connections > Mobile Networks > Network Operators > Reset Network Settings.",
+    "Okay, next let's try resetting your network settings.",
+    "Go to your device's settings, then select \"System,\" then \"Reset options,\" and finally \"Reset network settings.\" Follow the prompts to complete the process.",
+    "To do this, go to your settings, select select \"Network & Internet,\" then finally, chooseReset Network Settings.\"",
+    "Now, try's try resetting your network settings.",
+    "From there, select \"Reset Network Settings\".",
+    "Alright, let's try resetting your network settings."
+   ],
+   [
+    "You can do this by going to your phone's settings, then selecting \"Mobile Networks\" and looking for the APN settings.",
+    "Then, select \"APN\" and select \" \"Edit\" option.",
+    "Make sure that they match the ones listed on our website.",
+    "Now, select \"Mobile networks\" and then \"Access Point Names\".",
+    "Now, can you please check if the APN settings are correct up correctly?",
+    "Make sure that the \"APN\" field is set to \"union-mobile\" and the \"MMSC\" field is set to \"http://mms.union-mobile.com\"."
+   ],
+   [
+    "Another that case, let's try resetting your mobile hotspot settings.",
+    "To do this, go to your phone's settings app select \"More,\" then \"Network,\" and finally \"Resetspot.\" From there, select \"Reset\" and follow the prompts.",
+    "First, please go to your mobile hotspot's settings menu..."
+   ],
+   [
+    "Once you've restarted your try connecting your laptop again.",
+    "Can you please try connecting your devices again?"
+   ]
+  ],
+  "escalate_if": "If the issue persists after troubleshooting, inform the customer that there is nothing further they can do on their end.",
+  "sources": [
+   "6b871c2bffb9414088a226c34a9d2ee7",
+   "93289e989fd74661a29b79d4ccf96c9c",
+   "a5ab1c73282c498dbf609dd7008d64af",
+   "aaf50889a86d4d5588fbf0c10c18c052",
+   "e4ffe7f5a500408fb8de8793d68e5e5e",
+   "dde86ce14b0a4a378a63bc3d84c61d11",
+   "cc00f6340a2246999de21a2c4e392131",
+   "87e7adc4303a4d2189b0deddbf266e26",
+   "7dace81b5e52486499979f6c317ad1ef",
+   "a4f2b38346f24907a53d050099c4a9f8"
+  ],
+  "n_dialogs": 47,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-007",
+  "intent": "network_issue",
+  "sub_intent": "mobile_data_hotspot",
+  "symptom": "performance",
+  "title": "Troubleshoot Slow Mobile Data Speeds",
+  "symptoms": [
+   "Slow data speeds",
+   "Buffering",
+   "Lag",
+   "Drops"
+  ],
+  "steps": [
+   "Ask the customer to check for software updates for their device and install any available updates.",
+   "Ask the customer to restart their device.",
+   "Ask the customer to reset their network settings.",
+   "Ask the customer to check their phone's settings to ensure mobile data is turned on and they are connected to the correct network.",
+   "Ask the customer to turn off Wi-Fi and try connecting via the 5G network manually."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try if there are any software updates available for your device?",
+    "Can you please check for updates in your device's settings app?",
+    "If there's an update available, it will prompt you to download and install it.",
+    "Can you please check your settings to see if there are any updates pending?",
+    "Go ahead and install the update."
+   ],
+   [
+    "Now, select \"Save\" and then restart your phone.",
+    "Once you've turned off Wi-Fi assist, try restarting your device again and see if that improves your data speeds.",
+    "In that case, I'd recommend to suggest that you try turning your phone off and then back on again.",
+    "Once the update is installed, can you please try restart a video again to see if the buffering has improved?",
+    "First, let's try restarting your device to see if that clears up any connectivity issues.",
+    "Finally, I'd like you to try turning your device off and back on again to see if that resolves the call drop issue.",
+    "Can you please try restarting your device and see if that helps?",
+    "Once that's done, try restarting your device and see if that improves your service.",
+    "Have you try turning your phone off and back on again to see if that helps improve your service?",
+    "In that case, I'd like to suggest that you try turning your device off and then back on again."
+   ],
+   [
+    "To reset your network settings, go to your phone's settings menu, select \"Network & Internet,\" then choose \"Mobile Networks,\" and finally, select \"Reset Network Settings.\" Follow the prompts to complete the process.",
+    "If that doesn't work, we can also try resetting your network settings.",
+    "To reset your network settings, go to your device's settings app, then select \"Cellular\" or \"Wi-Fi\" depending on the type of connection you're using.",
+    "From there, select the \"Reset Network Settings\" option.",
+    "To do that, go to Settings, then General, then Reset, then Reset Network Settings."
+   ],
+   [
+    "First, go to your phone's settings and select \"Cellular\" or \"Mobile Data\".",
+    "Then, make sure that the switch for mobile data is turned on.",
+    "Then, I'd like you to check your settings to make sure that your data is turned on and that you're connected to the correct network."
+   ],
+   [
+    "Can you turn off your Wi-Fi and try connecting via the 5G network manually",
+    "Now, let's try connecting your device to the 5G network again."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "71855673dad14077bb27c90aa9b27f03",
+   "4d657ff0d9e54e83bb3398ea7803da5a",
+   "74d35c49c9de45d28c0839c2af2ead39",
+   "b7b4920167c8496bb03b9d55ee1821cd",
+   "f715a8768a0e4f63b004a82e857d6e24",
+   "fca92f0724014467a8bd90a7c37ea905",
+   "83065ea469704834abfbf84f5e8e0792",
+   "ba7aea2a86e74e3c885b7575673cf16a",
+   "2f77c5231aed41adabc0e845d3b5441b",
+   "3d047777d8514174b1d8309f7661af64"
+  ],
+  "n_dialogs": 78,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-008",
+  "intent": "network_issue",
+  "sub_intent": "calling_features",
+  "symptom": null,
+  "title": "Troubleshoot Voicemail and Calling Features",
+  "symptoms": [
+   "Voicemail setup issues",
+   "Three-way calling disconnected",
+   "Caller ID issues",
+   "Call blocking not working",
+   "Wi-Fi calling problems",
+   "Calling circles issues"
+  ],
+  "steps": [
+   "Ask the customer to restart their phone.",
+   "Check if voicemail password reset is needed and offer to reset it.",
+   "Check if call blocking is enabled and offer to enable it.",
+   "Ask the customer to check their phone's settings for Call Blocking and add numbers.",
+   "Offer to add a number to the customer's calling circle.",
+   "Ask the customer to check for software updates."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try turning your phone off and then back on again?",
+    "Can you try restarting your phone again and see if that resolves the issue?",
+    "Can you please try restarting your phone and then try accessing your voicemail again?"
+   ],
+   [
+    "Now, let's try resetting your voicemail password.",
+    "I've reset it for you and you should be able to access it now."
+   ],
+   [
+    "I've enabled the Call Block feature on your account.",
+    "First, go to your phone's settings and and select \"Call Blocking\".",
+    "From there, you can add numbers that you want to block.",
+    "You can also choose to block unknown numbers or numbers that don't have a valid caller ID."
+   ],
+   [
+    "You can now add numbers to the block list by going to your phone's settings and selecting \"Call Block\". and then \"Add Number\".",
+    "First, go to your phone's settings and and select \"Call Blocking\".",
+    "From there, you can add numbers that you want to block."
+   ],
+   [
+    "Alright, I've added that number to your calling circle."
+   ],
+   [
+    "First, have you checked to see if your phone has the latest software update installed?",
+    "Lastly, you can also check if there are any software updates available for your device.",
+    "First, go to Settings, then select Software Update, and finally, select Download and Install.",
+    "First, go to your phone's settings and select \"Software Update.\" Then, follow the prompts to download and install the latest software version."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "99e7e892bce941c390c4c493e3309d72",
+   "e817d70f56374874a40731b0e6c4dc50",
+   "1b06578449cd4a1b92edca9f7824d306",
+   "5e6b6ac493b248498e9b4b333ab4c8c0",
+   "789666c367c846078e39f5fc55c92c44",
+   "24b3b56a9a4844bea1bf1b80c66a0f79",
+   "f9b5ff07bfdc4eaba2c6bc6ddf3aa1e3",
+   "2f89905df57a4f4a8e4a1aa3158e0117",
+   "8bdb0d3ad7e1407ab00849ffdacfb642",
+   "bc2e92312c2b4798a8071e4c5dcb6d3f"
+  ],
+  "n_dialogs": 122,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-009",
+  "intent": "network_issue",
+  "sub_intent": "calling_features",
+  "symptom": "not_working",
+  "title": "Troubleshoot Calling Features Not Working",
+  "symptoms": [
+   "Voicemail not working",
+   "Call forwarding not working",
+   "Caller ID not showing",
+   "Conference calls failing"
+  ],
+  "steps": [
+   "Ask the customer if they have checked their voicemail settings to ensure they are turned on.",
+   "Offer to reset the customer's voicemail password.",
+   "Guide the customer to call the voicemail system and select option 4 to change their password.",
+   "Ask the customer to check if their phone has the latest software update installed.",
+   "Instruct the customer to go to Settings > General > Software Update to update their software.",
+   "Guide the customer to install any available software updates and then try making a call over Wi-Fi again."
+  ],
+  "step_evidence": [
+   [
+    "First, have you checked your voicemail settings to make sure they't turned on?"
+   ],
+   [
+    "Next, let's try resetting your voicemail password."
+   ],
+   [
+    "(pause) Al, so first first step is to call the voicemail system and select option 4 to change your password."
+   ],
+   [
+    "First, have you checked to see if your phone has the latest software update installed?",
+    "Can you please check your phone's settings and see if there are any pending updates?"
+   ],
+   [
+    "You can update your software by going to Settings > General > Software Update."
+   ],
+   [
+    "Go ahead and install the update and then try to make a call over Wi-Fi again to see if that resolves the issue."
+   ]
+  ],
+  "escalate_if": "The issue is not resolved after troubleshooting.",
+  "sources": [
+   "6d154ff375e0475b9cddf7e221f6d9e8",
+   "32d46f5005374588b988be36b0d0e2bd",
+   "f9b5ff07bfdc4eaba2c6bc6ddf3aa1e3",
+   "bfe71ef9975b4cdb87e6187807ba266f",
+   "a8f03500047b4989a9bc8d09a11bf0e4"
+  ],
+  "n_dialogs": 57,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-010",
+  "intent": "network_issue",
+  "sub_intent": "calling_features",
+  "symptom": "setup_howto",
+  "title": "How to Set Up Calling Features",
+  "symptoms": [
+   "Call waiting setup",
+   "Block Numbers feature",
+   "Conference call settings",
+   "Custom greetings setup",
+   "Three-way calling initiation"
+  ],
+  "steps": [
+   "Check if your device supports the desired calling feature.",
+   "Navigate to the relevant settings on your phone. This may involve opening the settings app, selecting 'Call,' 'Advanced Features,' or 'Phone,' depending on the feature.",
+   "Enable or configure the specific calling feature, such as call waiting, call recording, or conference call settings, by toggling switches or selecting options.",
+   "For conference calls, enter participant numbers and merge calls, or use a dedicated conferencing app.",
+   "For voicemail greetings, access your voicemail box and follow prompts to record or select a greeting.",
+   "For three-way calling, initiate by pressing the 'add call' button and dialing the third person's number."
+  ],
+  "step_evidence": [
+   [
+    "First, make sure your phone and plan support three-way calling...",
+    "Firstly, you'll need to check if your device is compatible with international three-way calling."
+   ],
+   [
+    "First, open the settings app on your phone, then select \"Call,\" then \"Conference Callalls.\" From there, you should see an option to enable conference calling.",
+    "To enable call recording, go to Settings > Advanced Features > Call Recording, and toggle the switch to the right.",
+    "Let me walk you through a few steps to check if call waiting is properly set up on First, go to your phone's settings app and select \"Phone.\" Then, scroll down and tap on \"Call Waiting.\" Make sure that the switch is turned on.",
+    "First, you to your phone's settings app, then select \"Soundounds and Vibration,\" and then \"Greetings.\" From there, you should be able to set from a list of pre-recorded greetings or record your own."
+   ],
+   [
+    "First, open the settings app on your phone, then select \"Call,\" then \"Conference Callalls.\" From there, you should see an option to enable conference calling.",
+    "From there, you can select \"Conference Settings.\" and then \"Preferences.\" This is where you can enable or disable features such as recording, custom greetings, and participant options.",
+    "To enable call recording, go to Settings > Advanced Features > Call Recording, and toggle the switch to the right.",
+    "Alright, I've enabled call waiting for you.",
+    "Let me walk you through a few steps to check if call waiting is properly set up on First, go to your phone's settings app and select \"Phone.\" Then, scroll down and tap on \"Call Waiting.\" Make sure that the switch is turned on."
+   ],
+   [
+    "First, open the settings app on your phone, then select \"Call,\" then \"Conference Callalls.\" From there, you should see an option to enable conference calling.",
+    "Then, you can enter the participant's numbers and merge the calls.",
+    "First, you'll need to open the conferencing app on your phone.",
+    "Now, once you open the app, you'll see an option to create a new conference call Tap on that button, and then enter the phone numbers of the participants you want to add.",
+    "To set up a conference call, you can use our Union Mobile confer.",
+    "Have you downloaded the app yet?",
+    "You can download the app from the App Store or Google Play Store by Once you've downloaded the app, open it and sign in with your Union Mobile account credentials."
+   ],
+   [
+    "Once you're in your voicemail box, you can press 0 to hear your messages, press 1 to record a new message, or press 2 to change your greeting.",
+    "Alright, first you'll need to dial the voicemail number associated with your phone number.",
+    "You can do this by pressing the holding the \"1\" key on your phone.",
+    "To access your voicemail, you'll need to dial *86 from your device.",
+    "Once you're in your voicemail box, you can follow the prompts to set up your greeting and password.",
+    "You can record your greeting by pressing the \"Record\" button once you're in your voicemail box.",
+    "First, you to your phone's settings app, then select \"Soundounds and Vibration,\" and then \"Greetings.\" From there, you should be able to set from a list of pre-recorded greetings or record your own.",
+    "To record your own greeting, simply tap the \"Record\" button and speak into the phone.",
+    "You can record a message of up to 30 seconds."
+   ],
+   [
+    "To startate a three-way call, you'll need to follow these steps:",
+    "To add a third person to an existing call, you can simply press the \"add call\" button on your phone and then dial the number of the third person you want to add."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "301bd86cb9c54827b4d2ac3fecc0827c",
+   "1a2c6dc860084e63bfe7e89e5a5eb916",
+   "e7d4d0d0affc47f5bdc9f31b64ed64ab",
+   "f83ab173068346ecb8b1cd7ac98322e1",
+   "26e6f01aa59e41e28fafcb02f280a9e1",
+   "516d654fafff4a268f7515ef12645d72",
+   "1179aac45af64efbbefa0be5928a9cac",
+   "e92443e53af54cafbe65986137adc1db",
+   "7b94de8dd7d747c7be811ba9d3d1d1f5",
+   "d6751e282bcd4c4194fac0d6b45a87d6"
+  ],
+  "n_dialogs": 26,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-011",
+  "intent": "roaming",
+  "sub_intent": "plans_packages",
+  "symptom": null,
+  "title": "International Roaming Plan Setup",
+  "symptoms": [
+   "Inquire about international roaming packages",
+   "Understand roaming charges",
+   "Check data, voice, and text inclusions",
+   "Confirm international plan details"
+  ],
+  "steps": [
+   "Ask the customer which countries they will be visiting and for how long.",
+   "Check the specific international roaming rates and bundle options for the countries the customer will visit.",
+   "Offer to add a suitable international roaming plan or add-on to the customer's account.",
+   "Advise the customer to enable international roaming on their device.",
+   "Explain how to turn off data roaming to avoid accidental charges and suggest using Wi-Fi when available.",
+   "Inform the customer that a confirmation email with all details will be sent shortly."
+  ],
+  "step_evidence": [
+   [
+    "How long will you be abroad and which countries will you be visiting?",
+    "Can you tell me which countries you'll be visiting?",
+    "Which countries are you visiting and for how long?",
+    "Can you please tell me which countries you'll be visiting and what type of phone you have?",
+    "Can you tell me which country you'll be visiting?",
+    "Which country will you be visiting and for how long?"
+   ],
+   [
+    "Our roaming bundles vary depending on the country you're visiting.",
+    "Our international roaming rates vary depending on the country you're visiting.",
+    "Let me check on the specific rates for the countries you'll be visiting.",
+    "I cost of our international data roaming service varies depending on the country you're visiting and the amount of data you use to use."
+   ],
+   [
+    "I'll go ahead and add the Data Abroad Add-On to your account, effective immediately.",
+    "I can set up the plan for you right away.",
+    "Additionally, you can use a data package specifically designed for international use, which will give you a set amount of data to use while you're abroad.",
+    "It includes 5GB of data for $30 per month, and you can use it in over 200 countries worldwide, including Japan.",
+    "We also have a 1GB, 3GB, and 5GB plan that you can purchase for a set fee.",
+    "With this plan, you'll get 3GB of data to use as you need, and once you've used all 3GB, your data will be slowed down but but you won't be charged for any additional data usage.",
+    "Our premium plan offers a set amount of data, voice, and text that you can use without any additional charges.",
+    "Alright, I've added the premium roaming plan to your account.",
+    "With the Roam Plus bundle, you'll get 300 minutes of international calling to over 200 countries.",
+    "You can add it to either the Roam Free or Roam Plus bundle.",
+    "I've added the International Roaming Add-on to your plan, which will give you unlimited data, voice minutes, and texts while you're abroad.",
+    "With our International Roaming Plan, you can enjoy your phone just like you would at home, with worrying about surprise chargesaming fees.",
+    "If you need more data, you can add an additional 500MB for $20 per day.",
+    "Just to recize, I've added the Global Data Plan to your account and you'll be able to use your mobile hotspot internationally without any additional fees or charges."
+   ],
+   [
+    "You can enable it yourself by going to your device's settings and selecting \"Cell\" then \"Mobile Network\", and finally \"International roaming\".",
+    "From there, you can toggle the the feature and select the countries you'll be visiting.",
+    "Once you've enabled international roaming, you'll need to purchase an international data pass.",
+    "First, go to your device's settings menu and select \"Cellular\" or \"Network Settings.\" From there, look for the option that says \"International Roaming\" or \"Global Data\" and toggle sure it's turned on.",
+    "Turn it on and then try to access your international calling or data features again.",
+    "To set up your phone for international use, you'll need to go to your device settings and select \"International Roaming\" or \"Global Ready.\" From there, you can turn on data roaming and select the network you want to use.",
+    "Once you've enabled international roaming, your'll need to select the network you want to use abroad.",
+    "First, you'll need to go to your phone's settings and select \"Cellular\" or \"Mobile Settings.\" From there, look for the option that says \"International Roaming\" or \"Global Roaming\" and turn it on.",
+    "First, go to your phone's settings and select \"Cellular\" or \"Mobile Data.\" From there, select \"International Roaming\" and turn it on.",
+    "Just make sure to turn on your phone roaming settings when you arrive at your destination, and you'll be all set."
+   ],
+   [
+    "For example, you can turn off data roaming on your device to avoid accidental data usage, and use public Wi-Fi hotspots whenever possible.",
+    "Firstly, you can turn off data roaming to avoid accidental data usage.",
+    "You can also use Wi-Fi whenever available, as it won't count towards your roaming allowance.",
+    "To turn off your data, simply to your phone's settings, then select \"Cellular\" or \"Data Network,\" and toggle off the \"Data\" switch.",
+    "You can also use Wi-Fi whenever it's available to avoid using your data.",
+    "Just make sure to turn off data roaming before you leave the US to avoid any unexpected charges.",
+    "To turn off data roaming, simply go to your phone's settings, select \"Cellular\" or \"Mobile,\" and toggle off the switch for \"Data Roaming.\" This will prevent your phone from using data while you're abroad, unless you're connected to a Wi-Fi network."
+   ],
+   [
+    "You'll receive a confirmation email with all the details shortly."
+   ]
+  ],
+  "escalate_if": "If the customer needs assistance while traveling, they can contact the dedicated international support team 24/7.",
+  "sources": [
+   "670b060245b54db8a6855aae1fd0340c",
+   "5635828df74646f4850e2a02f9d819eb",
+   "93ad331deb8240c0855c19536810bf12",
+   "517a7a49d5a6457194b84f6d526f6e47",
+   "4d5f6f25052341b89209bc588b9321e7",
+   "61c84051553e409cba049b3e77e3cb6d",
+   "b9ddab01535943c78255830ca2cfd417",
+   "cbe8aad1cbed4709948faff2a06e5b90",
+   "9c23030f31044082b194fa55919269a2",
+   "4c0a2e90eaee4718b69202df4f5ee0dd"
+  ],
+  "n_dialogs": 346,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-012",
+  "intent": "roaming",
+  "sub_intent": "plans_packages",
+  "symptom": "setup_howto",
+  "title": "Set up International Roaming for Travel",
+  "symptoms": [
+   "Needs help setting up international roaming",
+   "Planning a trip abroad",
+   "Wants to use phone internationally",
+   "Needs instructions for international roaming"
+  ],
+  "steps": [
+   "Ask the customer for the countries they will be visiting and the duration of their stay.",
+   "Check if the customer's device is compatible with foreign networks.",
+   "Instruct the customer to go to their phone's settings, select 'Cellular' or 'Mobile Network', and then toggle on 'International Roaming'.",
+   "Instruct the customer to restart their device to apply the changes.",
+   "Inform the customer that they should now be able to use their phone internationally."
+  ],
+  "step_evidence": [
+   [
+    "Which countries will you be visiting and for how long?",
+    "Can you please provide me with your account information and the specific details of your trip, such as the country you'll be visiting and the duration of your stay?",
+    "Can you tell me a little bit more about your device and what specific you'll be visiting?"
+   ],
+   [
+    "Your phone is compatible, so you should be good to go.",
+    "First, you'll need to ensure that your device is compatible with the foreign network."
+   ],
+   [
+    "You can enable it yourself by going to your device's settings and selecting \"Cell\" then \"Mobile Network\", and finally \"International roaming\".",
+    "To set up international roaming on your phone, go to your settings,, then select \"Cellular,\" and finally toggle on \"International Roaming.\" You'll also need to make sure that your phone is compatible with the networks in France.",
+    "Now, scroll down and select \"Cell\" or \"Callular Settings.\"",
+    "For your device, you'll need to make sure that the \"Data Roaming\" option is turned on.",
+    "First, you'll need to go into your device's settings and select \"Wireless & networks\" or \"Connections.\" From there, you \"Mobile networks\" and make sure that the \"Data roaming\" option is turned on."
+   ],
+   [
+    "Now, you'll need to restart your device to apply the changes."
+   ],
+   [
+    "Once your device restarts, you should be able to use your phone internationally.",
+    "You should now have service in Japan."
+   ]
+  ],
+  "escalate_if": "If the customer needs assistance with international calling app or mobile hotspot setup, transfer them to the international department.",
+  "sources": [
+   "f9f16a5af16c49dca3dba529f9ef9c6d",
+   "ff1dbc7be29243709642b745606078f8",
+   "379346544def4613ace9ba8d40862152",
+   "c289108cb77045c78b31d0f368dd2a49",
+   "b27e33b601344cac8fbbe957b320e7c7",
+   "517a7a49d5a6457194b84f6d526f6e47",
+   "d77138befe2045f1ad17c7e2c8195a9f",
+   "85e3b26a094f4f07b384af2c3879cf17",
+   "e6c755b67bbd4be08d22287fc83c2e90",
+   "4e9f0132307a44d98ffc23c1f92b3dae"
+  ],
+  "n_dialogs": 32,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-013",
+  "intent": "roaming",
+  "sub_intent": "no_service_abroad",
+  "symptom": null,
+  "title": "Troubleshoot Global SIM No Service Abroad",
+  "symptoms": [
+   "No service abroad",
+   "Global SIM not working",
+   "International data issues",
+   "Slow data speeds abroad"
+  ],
+  "steps": [
+   "Ask the customer to restart their device.",
+   "Ask the customer to check if international roaming is enabled in their phone's settings.",
+   "Ask the customer to toggle their data roaming off and then back on.",
+   "Ask the customer to manually select a network operator in their phone's settings.",
+   "Offer to activate an international data pass or update the international data package.",
+   "Offer to reset network settings."
+  ],
+  "step_evidence": [
+   [
+    "Can you try turning your device off and back on again see if that resolves the issue?",
+    "Can you please try turning off your phone and then turning it back on?"
+   ],
+   [
+    "First, let's make sure that your phone is set up for international roaming.",
+    "Can you go to your phone's settings and check if the option roaming option is turned on?"
+   ],
+   [
+    "Can you please try turning data off and on again?",
+    "Now, let's try turning off your phone's data roaming feature and then turning it back on again.",
+    "Can you please try turning off your data roaming and then turning it back on again Sometimes that can help resolve connectivity issues."
+   ],
+   [
+    "To do this, go to your phone's settings, select \"Wireless & networks\", then \"Mobile networks\", and finally \"Network operators\".",
+    "To manually select a network operator, go to your device's settings, then select \"Connections\" or \"Network & Internet,\" and finally choose \"Mobile Networks\" or \"Cellular Networks.\" From there, select should see a list of available networks.",
+    "Select the one that corresponds to the local network in France, and your device should now be connected to the internet."
+   ],
+   [
+    "I'll go ahead and activate your data pass manually.",
+    "Great, I've added the data add-on to your account.",
+    "I've addedated the data pass and updated the international data package to your plan.",
+    "Additionally, I've added a temporary international data pass for you, which will give you 5GB of data to use abroad for the next week."
+   ],
+   [
+    "To do that, go to Settings > General > Reset and select \"Reset Network Settings.\" Note that this will log you out of iCloud and other online accounts, so you'll need to log back in after the reset.",
+    "If the update doesn't fix the issue, you can try resetting your network settings."
+   ]
+  ],
+  "escalate_if": "If the issue persists after trying the above steps, transfer the customer to technical support.",
+  "sources": [
+   "8c7a76f7f07e48aa9faeb6fc7108a999",
+   "9495c9540d64415f88d8ab6e49b4fc2a",
+   "0c9e0de0a0b64b2e88d16503084f3064",
+   "4d234cd0713f49cbaa60ffd71d7aa336",
+   "c27a9138c830434ea7f6e2b7ded183d3",
+   "8131454050b9466b8cb12411fd5962dd",
+   "1e476a883bf247b9924239e103a0f059",
+   "7f36b7945a004da5a069c49f92738f42",
+   "6d8f210c84174e3a867cc69b2541610d",
+   "7425078e92624a3a9b212bb3f0dc1186"
+  ],
+  "n_dialogs": 75,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-014",
+  "intent": "roaming",
+  "sub_intent": "no_service_abroad",
+  "symptom": "connect_sync",
+  "title": "Troubleshoot International Roaming Data Issues",
+  "symptoms": [
+   "No service abroad",
+   "International data not working",
+   "Unable to connect to data roaming",
+   "Global data plan issues"
+  ],
+  "steps": [
+   "Ask the customer to check if \"International Data\" is turned on in their phone's settings.",
+   "Guide the customer to navigate to Settings > Cellular or Mobile Data, turn on \"Data Roaming\", ensure \"Voice & Data\" is selected under \"Roaming\", save changes, and restart their phone.",
+   "Ask the customer to restart their phone.",
+   "Offer to enable international roaming for the customer's account.",
+   "Offer to add a temporary international data package to the customer's plan.",
+   "Ask the customer to check for software updates on their phone by going to Settings > General > Software Update."
+  ],
+  "step_evidence": [
+   [
+    "Can you please check to your phone's settings and check if the \"International Data\" option is turned on?"
+   ],
+   [
+    "First, go to your phone's settings app and select \"Cellular\" or \"Mobile Data.\" Then, turn on \"Data Roaming\" and make sure that \"Voice & Data\" is selected under \"Roaming.\" Finally, save your changes and restart your phone."
+   ],
+   [
+    "Can you please try restarting your phone again and see if your data is working now?",
+    "Can you please try restarting your device and see if that resolves the issue?",
+    "Can you try turning your device off and back on again see if that resolves the issue?",
+    "Can you try try turning your device off and then back on to see if that resolves the problem?",
+    "Can you please try turning off your phone and then turning it back on?",
+    "Can you please try turning your phone off and then back on again?"
+   ],
+   [
+    "I'll go ahead and enable that feature on your account.",
+    "Alright, I've enabled international roaming for your account.",
+    "Just to summaryap, I enabled your international roaming settings, and you should now be able to use your phone normally you're abroad."
+   ],
+   [
+    "I'll also go ahead and add a temporary international data package to your plan so you can use your data abroad without any additional charges."
+   ],
+   [
+    "Can you please check for software updates on your phone?"
+   ]
+  ],
+  "escalate_if": "If the update doesn't fix the issue, the customer can try resetting network settings. If that doesn't work, the agent can transfer the customer to technical support.",
+  "sources": [
+   "d22144288fc941019b095068f41fb488",
+   "6d056194245d4c50bd07c4678e262e1d",
+   "31b51613d5154600a923e6ced6fedace",
+   "ca6abd150fad47138ef62fa21d2143be",
+   "73749ac23e96438fb76a59def3b103bc",
+   "1e476a883bf247b9924239e103a0f059",
+   "4fbc604a0d1d48a69bf5fab79a0c255b",
+   "5f0ce1ca99b84d768316298a5e90d539",
+   "585129bfcaac4804ac087136a5353a43",
+   "39db026d130642a8ae08b845557675c4"
+  ],
+  "n_dialogs": 42,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-015",
+  "intent": "roaming",
+  "sub_intent": "no_service_abroad",
+  "symptom": "not_working",
+  "title": "Troubleshoot International Roaming Service",
+  "symptoms": [
+   "No service abroad",
+   "Cannot make/receive calls or texts",
+   "International data not working",
+   "Wi-Fi calling not working internationally"
+  ],
+  "steps": [
+   "Ask the customer for their phone type and software version, and their current location and the country they are visiting.",
+   "Check the customer's data settings to ensure they are set up correctly.",
+   "Update the customer's account settings and plan to enable international data access.",
+   "Offer a temporary international data pass if needed.",
+   "Ask the customer to try making a call, sending a text, or using data again to confirm the issue is resolved."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try me which type of phone you're using and what version of software it's running?",
+    "Additionally, can you provide me with your current location and the country you're visitaming in?"
+   ],
+   [
+    "Have you tried checking your data settings to make sure they're set up correctly?"
+   ],
+   [
+    "I've gone ahead and updated them for you, so you should be good to go now.",
+    "Great, Jed've updated your plan and you should now have access to international data.",
+    "Great, I've added the data add-on to your account.",
+    "Great, I've updated your account settings and.",
+    "I've added the International Data Plan to your account, and it will be active until the end of your trip.",
+    "I've added the add-on package to your plan."
+   ],
+   [
+    "Additionally, I've added a temporary international data pass for you, which will give you 5GB of data to use abroad for the next week.",
+    "I'll go ahead and set that up for you now.",
+    "I'll go ahead and activate your data pass manually."
+   ],
+   [
+    "Can you please try making a call or sending a text now now?",
+    "Can you please try to make a call or send a text again?",
+    "Can you please try making a call or sending a text now to see if that issue has been resolved?"
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "44221559cae34b09903b03a346f3ff52",
+   "7abd6dd7b3304a65a3303b3fc67b3180",
+   "c27a9138c830434ea7f6e2b7ded183d3",
+   "0fe089eb8c3a4bb3bbb9523411f054f1",
+   "8767639dfb8a417ba360874635e17a58",
+   "c2978a19fc83477aae4a4ca8b4aa2605",
+   "78c2e9a471944be2a084d392e9672c7a",
+   "1af4a374efc34448be07aea1285d6e43",
+   "81c020767cc34c70b7be5ce73dc39a40",
+   "5673719d2e8e49988cd3f4bfb8dec313"
+  ],
+  "n_dialogs": 26,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-016",
+  "intent": "roaming",
+  "sub_intent": "roaming_charges",
+  "symptom": null,
+  "title": "Dispute International Roaming Data Charges",
+  "symptoms": [
+   "Charged for data usage while abroad",
+   "High international roaming data charges",
+   "Data roaming issues",
+   "Unexpected international billing"
+  ],
+  "steps": [
+   "Ask the customer for the dates they were abroad and the country they visited to review charges.",
+   "Offer to turn off data roaming on the customer's device to prevent accidental usage.",
+   "Offer to reset network settings to resolve potential connectivity issues.",
+   "Offer to process a refund for any unrecognised data charges.",
+   "Inform the customer about international data plans and roaming policies.",
+   "Advise the customer to use local Wi-Fi networks when possible."
+  ],
+  "step_evidence": [
+   [
+    "Can you tell me the dates you were abroad and which country you visited?"
+   ],
+   [
+    "Additionally, you can turn off data roaming on your device to avoid accidental data usage.",
+    "To switch off data roaming on simply go to your device's settings, select \"Mobile Network,\"\" and then toggle off the \"Data Roaming\" option.",
+    "To turn off data roaming, you go to your phone's settings, then select \"Mobileular\" or \"Conne,\" and toggle off the switch next to \"Data Roaming.\" This will prevent your phone from using data when you're abroad.",
+    "Secondly, you can turn off data roaming on your device to prevent accidental data usage.",
+    "You can also turn off data roaming altogether, use local Wi-Fi networks instead."
+   ],
+   [
+    "Now, let's try resetting your network settings.",
+    "I'll go ahead and reset the settings for you."
+   ],
+   [
+    "I've processed the refund for the unused data and it will be credited back to your account within the next 5-7 business days.",
+    "I'll go ahead and process the refund for the full 500 minutes and 1GB of data.",
+    "I'll go ahead and reverse those charges from your bill right."
+   ],
+   [
+    "Firstly, you can purchase an international data plan before you travel, which will give you a set amount of data to use while abroad.",
+    "It looks like you have an international data plan, but I want to make sure you're aware of our data roaming policies.",
+    "Additionally, you can purchase an international data plan that will give you a set amount of data to use while abroad at a fixed rate.",
+    "For the upgrade, I can provide you with a list of available plans that include international data in the country you're visiting.",
+    "Great, I've added the international data plan to your account, and I've also credited your account with the data charges you incurred abroad abroad.",
+    "Just to recap, I've added an international data plan to your account and credited your account for the data charges.",
+    "However if you need more data, you can always purchase an additional data pack or upgrade to a higher tier plan that includes more data.",
+    "Firstly, you can purchase an international roaming package before you travel, which will give you a set amount of data and minutes to use while you're abroad."
+   ],
+   [
+    "Finallyly, you can also use local Wi-Fi networks instead of relying on your mobile data when traveling intern",
+    "Secondly, try to use public Wi-Fi whenever instead possible.",
+    "You can also turn off data roaming altogether, use local Wi-Fi networks instead."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "1103269bc6824fb8b312ab4c3e46a811",
+   "2a33a9f817c14a12978b79258b6c50b4",
+   "fd676b7234b94864b95da9c9dfd6dd61",
+   "b64e0ef6c23e4982be9b94723c8a02de",
+   "3ddf66b99b114e729f11331326a39150",
+   "b66b5ac30e954c25a502e0189f30be27",
+   "a266775d556a4659937cdc006242b271",
+   "379ca02fd9294161bec65abc15e0b31f",
+   "771be577ff5d4255b54fd93cc1c42bb8",
+   "77394b63220149fd870c6308b6a2cd86"
+  ],
+  "n_dialogs": 123,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-017",
+  "intent": "billing",
+  "sub_intent": "charges_dispute_refund",
+  "symptom": null,
+  "title": "Process Refund for Billing Discrepancy",
+  "symptoms": [
+   "Unexpected charges on bill",
+   "Disputing a charge",
+   "Requesting a refund",
+   "Missing bill credit"
+  ],
+  "steps": [
+   "Ask the customer to confirm the service they cancelled and the date they requested it.",
+   "Check the customer's usage history for potential reasons for the charges.",
+   "Offer to apply a credit to the account for the disputed charge.",
+   "Process the refund for the disputed charge.",
+   "Inform the customer that they will receive an email notification once the refund is processed and when to expect the credit on their account.",
+   "Document the issue and the actions taken in the customer's account."
+  ],
+  "step_evidence": [
+   [
+    "Can you please confirm the service you you cancelled and the date you requestedled it?"
+   ],
+   [
+    "Alright, I've checked your usage history and it looks like you had a few large downloads last month that pushed you over the limit."
+   ],
+   [
+    "I'll go ahead and apply that to your account as well.",
+    "Additionally, I'll credit your account for the extra charges you incurred due to the error.",
+    "I'm happy to go ahead and remove those charges for make sure everything is corrected on your account."
+   ],
+   [
+    "Now, I'll go ahead and process the refund for you.",
+    "I'll go ahead and process the refund for you.",
+    "I've processed a refund for the disputed charge and it will be credited back to your account within the next 3-5 business days.",
+    "I'll go ahead and process the refund now."
+   ],
+   [
+    "You'll receive an email notification once the refund has been processed, and the credit will be applied to your account within the next 3-5 business days.",
+    "You'll receive an email confirmation once it's been processed.",
+    "Just to summary, I've processed a refund for the unused portion of your add-on and you'll receive an email confirmation once it's completed completed.",
+    "You'll receive an email notification once it's completed.",
+    "I've processed a refund for the disputed charge and it will be credited back to your account within the next 3-5 business days.",
+    "Additionally, I'll send you a follow-up email in a few days to confirm that the refund has been processed correctly.",
+    "You'll receive an email confirmation once it's been."
+   ],
+   [
+    "I'll make sure to document this in the customer's file.",
+    "And I'll make sure to note on your account to waive any additional charges for the wrong number calls.",
+    "To prevent this from happening again, I've added a note to your account to double-check all charges before they're processed."
+   ]
+  ],
+  "escalate_if": "The agent may need to escalate the issue to a supervisor if the customer is not satisfied or if the issue cannot be resolved with the available tools.",
+  "sources": [
+   "2a2962197f5d462da787d3f6fed1decf",
+   "25ac0ac380c24aafb7eea30de8628f5a",
+   "256cf30574c54786990db74084e0538f",
+   "371b94707dc649d0b8ef0fe32485b36e",
+   "5bc32d9d27d549ff9d82d0b65db7eb77",
+   "17e0fc568b8146259b1f1fbfffcab28b",
+   "a2d3fc184e334a98814b9c8533377a52",
+   "338fdb73da0c4921baeb720df6bbab15",
+   "1e33378220f4472a870c7fff1d13efaf",
+   "01371bf2ba584730b3ccace0606902d7"
+  ],
+  "n_dialogs": 152,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-018",
+  "intent": "billing",
+  "sub_intent": "payments",
+  "symptom": null,
+  "title": "Troubleshoot Mobile Wallet Setup",
+  "symptoms": [
+   "Mobile wallet setup issues",
+   "Payment method not working",
+   "Gift card redemption problems"
+  ],
+  "steps": [
+   "Ask the customer to check if their device has the latest software update installed.",
+   "Instruct the customer to go to their device's settings, then select \"Wallet\" or \"Payment Methods.\"",
+   "Ask the customer to add their credit or debit card to their wallet.",
+   "Advise the customer to try restarting their phone and then attempting to add the card again.",
+   "Guide the customer to go to their phone's settings, select \"Apps,\" find the mobile wallet app, and select \"Clear Data\" and \"Clear Cache.\" Then, have them try adding the card again.",
+   "Ask the customer to check if their card is compatible with the mobile wallet."
+  ],
+  "step_evidence": [
+   [
+    "First, make sure your device has the latest software update installed.",
+    "Have you checked if your device has the latest software update installed?"
+   ],
+   [
+    "Next, go to your device's settings, then select \"Wallet\" or \"Payment Methods,\""
+   ],
+   [
+    "Now, you'll need to add your credit or debit card to your wallet."
+   ],
+   [
+    "Can you please try restarting your phone and then attempting to add the card again?"
+   ],
+   [
+    "To do this, go to your phone's settings, select \"Apps,\" find the mobile wallet app, and select \"Clear Data\" and \"Clear Cache.\" Then, try adding the card again."
+   ],
+   [
+    "Can you please check if your card is compatible with our mobile wallet?"
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "ba31c079736543a98a80eae3c7b05166",
+   "ee9e4b79bebb4ccea6a6eeb6fa939e48",
+   "a5f6cc6cdef14d4f8f9e3ddb89086a13"
+  ],
+  "n_dialogs": 126,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-019",
+  "intent": "billing",
+  "sub_intent": "payments",
+  "symptom": "access_login",
+  "title": "Troubleshoot Mobile Wallet Login Issues",
+  "symptoms": [
+   "Cannot log in to mobile wallet",
+   "Account access error",
+   "Username/password incorrect",
+   "Mobile wallet not accessible"
+  ],
+  "steps": [
+   "Ask the customer to try restarting their phone and then attempting to add the card again.",
+   "Guide the customer to clear the data and cache for the mobile wallet app through their phone's settings.",
+   "Ask the customer to check if their device has the latest software update installed.",
+   "Ask the customer to try using a different website or device to see if that resolves the issue.",
+   "Reset the customer's account and ask them to try logging in again."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try restarting your phone and then attempting to add the card again?"
+   ],
+   [
+    "To do this, go to your phone's settings, select \"Apps,\" find the mobile wallet app, and select \"Clear Data\" and \"Clear Cache.\" Then, try adding the card again."
+   ],
+   [
+    "Have you checked if your device has the latest software update installed?"
+   ],
+   [
+    "Can you try using a different website or device to see if that resolves the issue?"
+   ],
+   [
+    "I've gone ahead and reset your account, and you should now be able to make payments without any issues.",
+    "Would you please try again and let me know if everything is working properly?",
+    "I've gone ahead and reset your account, and you should now be able to log in successfully your original username and password."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "ee9e4b79bebb4ccea6a6eeb6fa939e48",
+   "a5f6cc6cdef14d4f8f9e3ddb89086a13",
+   "b93dc570b87e4689a5cbf1896ea4c9f2",
+   "18cdf7fd1ebd488696891726cb6afcba"
+  ],
+  "n_dialogs": 31,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-020",
+  "intent": "billing",
+  "sub_intent": "payments",
+  "symptom": "not_working",
+  "title": "QR Code Payment Not Working",
+  "symptoms": [
+   "QR code payment not working",
+   "Invalid QR code error",
+   "Payment not processing"
+  ],
+  "steps": [
+   "Ask the customer to check if the number they are trying to send the payment to is registered under Text-to-pay.",
+   "Ask the customer to try sending a test payment to your number.",
+   "Reset the QR code for the customer.",
+   "Ask the customer to try scanning the QR code again.",
+   "Ask the customer to try the payment again."
+  ],
+  "step_evidence": [
+   [
+    "Can you please check if the number you're trying to send the payment to is registered under Text-to-pay?"
+   ],
+   [
+    "Can you please try sending a test payment to my number?"
+   ],
+   [
+    "I've reset the QR code and it should work properly now."
+   ],
+   [
+    "Can you please try scanning it again and let if it works?"
+   ],
+   [
+    "Can you please try to the payment again and see if it goes through?"
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "ccd106e7c6744b249ca7923c821eeeb1",
+   "497415f168d54c5ba3c36e9ea976eaac",
+   "edb1c7f0315e46a59e66f367bc22a31a"
+  ],
+  "n_dialogs": 43,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-021",
+  "intent": "plan_change",
+  "sub_intent": "change_plan",
+  "symptom": null,
+  "title": "Change Mobile Plan and Add-ons",
+  "symptoms": [
+   "Inquire about voice and data bundles",
+   "Unsure about best mobile hotspot plan",
+   "Available add-ons and features",
+   "Mobile hotspot plan for business"
+  ],
+  "steps": [
+   "Ask the customer about their current needs and preferences for their mobile plan.",
+   "Offer available plan options and promotions that may suit the customer's needs.",
+   "Process the requested plan change or add-on.",
+   "Confirm the changes made to the customer's account and inform them about the effective date."
+  ],
+  "step_evidence": [
+   [
+    "We currently have a few different plans that you can choose from."
+   ],
+   [
+    "With our loyal Plan 500, you'll receive a 10% discount for having three lines.",
+    "Additionally, we have a promotion going on right now where you can get 1GB of data free for the first three months.",
+    "Additionally, we're currently offering a promotion where you can get the first three free.",
+    "Yes, we currently have a promotion where you can get a $200 credit towards a new phone when you upgrade.",
+    "You can choose from a variety of rate plans to fit your needs, and you can even add additional minutes to your account for a small month.",
+    "With this plan, you can choose the amount of data that works best for your business, and we'll work with you to create a customized plan that fits your needs.",
+    "I'll also make sure to apply any applicable discounts and promotions to your account."
+   ],
+   [
+    "I'll go ahead and process the change for you.",
+    "I'll go ahead and make the change now.",
+    "I'll go ahead and apply the changes to your account.",
+    "I'll go ahead and switch you to the Basic Streaming Plan."
+   ],
+   [
+    "Just to summarize, I've upgraded your plan to 20GB of data per month and gave you a one-time credit of $15.",
+    "I've updated your plan to include 1000 minute plan with unlimited texting and 1GB of free data for the first three months.",
+    "You should be able to change your plan without any further problems.",
+    "The changes will take effect immediately, and you'll be able to enjoy the NFL Sunday Ticket from this weekend onwards.",
+    "You should have 5GB of additional data available immediately.",
+    "I've applied the discount to your account, and the 5GB data add-on will be added to your plan effective immediately.",
+    "I've added the 10GB add-on to your account, and you'll receive a confirmation text with the details."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "582f3bc18d5c4e9fb0eb924af9364138",
+   "9fb37b9ef08f4eea9593984519e1bb67",
+   "4ed3dbbfed4041229dce87b285e18478",
+   "18eacd5cdf8940a8abcf165051baafa6",
+   "04efe9fd65c644fdbc2454ec982ca4e9",
+   "f0749a911d6b439fa59e8cd8266ca2d7",
+   "4964be7d05e4465f8b2c7bc5d4a5d3be",
+   "844feee1ad8a49e082f8aac7c1f50698",
+   "1dcc721e84c241e0b9b4a0c91a06a1ab",
+   "8ba1220e0ddf4748bc778aeca5bc301c"
+  ],
+  "n_dialogs": 259,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-022",
+  "intent": "plan_change",
+  "sub_intent": "change_plan",
+  "symptom": "performance",
+  "title": "Upgrade Data Plan for Slow Performance",
+  "symptoms": [
+   "Slow social media loading",
+   "Unable to download games/updates",
+   "Slow and unreliable data connection",
+   "Running out of data"
+  ],
+  "steps": [
+   "Ask the customer if they have tried restarting their phone.",
+   "Ask the customer if they are receiving any error messages or if it is just taking a long time to download.",
+   "Explain that the current plan may have restrictions on data usage for streaming or downloading large files.",
+   "Offer to upgrade the customer's plan to a higher data tier or to purchase additional data.",
+   "Process the plan upgrade and inform the customer about the new data allowance and any associated costs or promotions.",
+   "Inform the customer that the changes should take effect within a few minutes and they should start seeing the increased data allowance immediately."
+  ],
+  "step_evidence": [
+   [
+    "Have you tried restarting your phone or then trying to download again game or update again?"
+   ],
+   [
+    "Are you getting any error messages or is it just taking a long time to download?"
+   ],
+   [
+    "Our 5GB plan does have with some restrictions on data usage, especially when it comes to streaming video or downloading large files."
+   ],
+   [
+    "You can either upgrade to a higher data plan, which will give you more data to use before throttling kicks in, or you can purchase additional data to add to your current plan.",
+    "Additionally, we have data add-ons that you can purchase to add more data to your current plan.",
+    "You can either upgrade your data plan to a higher limit, which will give you more data to use without throttling, or you can purchase additional data for the current month."
+   ],
+   [
+    "Just to summarize, I've upgraded your plan to 20GB of data per month and gave you a one-time credit of $15.",
+    "You'll receive an email with instructions on how to complete the upgrade.",
+    "But, you'll get  additional 5GB of data, and the peace of mind knowing that your data won't be throttled until you've used up all of your allowance.",
+    "I'll go ahead and make the change now.",
+    "I've taken a look at your account and it looks like you can upgrade your plan to a higher data tier, which will give you more data to use each month.",
+    "The new plan would be $10 more per month than your current plan, but you'll get double the amount of data and plus the discount on the additional lines will save you $20 per month.",
+    "I can waive the upgrade fee and you, so there won't be any additional charges.",
+    "Great, I've upgraded your plan successfully.",
+    "You'll receive an email with the updated plan details and pricing.",
+    "I'll go ahead and make those changes for you.",
+    "I'm going to go ahead and upgrade your plan to our 10GB tier, which should give you plenty of data to stream and download without any issues.",
+    "And just to make sure, I'm also going to give you a one-time credit of $10 to help cover any additional costs.",
+    "I've upgraded your plan to 10GB for $50 per month.",
+    "You'll receive an email confirmation of the changes shortly.",
+    "I've upgraded your plan to the next tier, which will give you an additional 5GB of data per month.",
+    "I'll go ahead and apply the changes to your account.",
+    "Plus, we're currently offering a promotion where you canll get an additional 5GB of data free for the first three months.",
+    "Just to recap, we've upgraded your data plan to 2GB and you'll receive an additional 5GB of for the first three months.",
+    "I've added the 10GB plan to your account. and your new monthly rate will be $55.",
+    "You should have the 50GB data plan and the issues with were experiencing should be resolved.",
+    "Great, I'll switched you over to the 10GB plan.",
+    "You'll receive a confirmation email with all the details."
+   ],
+   [
+    "You should start seeing the changes take effect within the next few minutes.",
+    "You should start seeing the increased data allowance immediately."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "b2a656c5ac2d40f6aec9f1fa3f81d4fe",
+   "6441809e2f15441a965edc25f450caf1",
+   "4abd53cf0dcd4fdd99fad1d18e80eaa5",
+   "bdd1dc32a2884b17be82badd715590a8",
+   "0b0eb059791b413fb698080d55b78a8c",
+   "c588cef67e954df09f1ad734b13018c9",
+   "844feee1ad8a49e082f8aac7c1f50698",
+   "50e972472fc84338a56c61ca29e01e64",
+   "f1bb0a09fe4c44f08ad0e3552b4a57a9",
+   "44197d8eeaa3451d89c9bb4bc5996e2b"
+  ],
+  "n_dialogs": 20,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-023",
+  "intent": "plan_change",
+  "sub_intent": "plan_info_offers",
+  "symptom": null,
+  "title": "Accessing Personalized Offers and Loyalty Rewards",
+  "symptoms": [
+   "Trouble accessing personalized offers",
+   "Questions about Loyalty Rewards",
+   "Seeking plan recommendations",
+   "Inquiring about mobile Wi-Fi plan value"
+  ],
+  "steps": [
+   "Ask the customer to log in to their account online or through the mobile app and navigate to the \"Plan\" section to manage features like data rollover.",
+   "Inform the customer about available discounts based on the number of lines, such as 10% for three lines and 15% for four or more.",
+   "Explain that Loyalty Rewards points can be redeemed for discounts on accessories, devices, bill credits, or used for free access, voice minutes, or texts.",
+   "Offer a bundle option that includes all individual package content and provides a monthly saving.",
+   "Mention promotions such as 20% off the first year's subscription for an annual plan.",
+   "Offer to add features like Music Unlimited for access to millions of songs and playlists."
+  ],
+  "step_evidence": [
+   [
+    "Just log in to your account online or through our Union Mobile app, go to the \"Plan\" section, and toggle the data rollover feature on."
+   ],
+   [
+    "With three lines, you'll receive a 10% discount, and with four or more lines, you'll receive a 15% discount."
+   ],
+   [
+    "First, you can redeem your points for discounts on yourories, devices, and even bill credits.",
+    "You can also use them points to get free access, voice minutes, or texts.",
+    "However, you can use your points towards accessories, additional data, or even a new device."
+   ],
+   [
+    "With the bundle option, you'll get access to all of the sports and entertainment content included in the individual packages, plus you'll save $10 per month compared to purchasing them separately."
+   ],
+   [
+    "We currently have a promotion where you can get 20% off your first year's subscription if you sign up for our annual plan."
+   ],
+   [
+    "Would, you can add our Music Unlimited feature, which gives you access to millions of songs, playlists, and radio stations."
+   ]
+  ],
+  "escalate_if": "If the customer wants to discuss other options for reducing their mobile bill, transfer them to the customer retention department.",
+  "sources": [
+   "330baa7c987e4cb3a53836592f0e85b7",
+   "41b91bfe193849bdba2301bf89e13e97",
+   "d7726fc392014d43aa951913582aa8ae",
+   "79bff14fb2924b4e8303a89e2e0c814b",
+   "ff239a3cc43c47eca62ff03ed88076be",
+   "e5c7f07bb53149d88d9ae5c2d7456b04",
+   "abf62ef5dd2744acb28974267330b5b9"
+  ],
+  "n_dialogs": 90,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-024",
+  "intent": "plan_change",
+  "sub_intent": "usage_and_limits",
+  "symptom": null,
+  "title": "Optimize Data Usage and Avoid Overages",
+  "symptoms": [
+   "High data usage",
+   "Data cap concerns",
+   "Usage tracking issues",
+   "Data rollover questions"
+  ],
+  "steps": [
+   "Ask the customer to check their data usage by logging into their account on the website or mobile app.",
+   "Advise the customer to review their app data usage in their phone's settings and close any unused applications.",
+   "Guide the customer to disable background app refresh and turn off location services for non-essential apps in their phone's settings.",
+   "Suggest the customer use Wi-Fi whenever possible and adjust video streaming quality to a lower resolution.",
+   "Offer to set up data alerts for the customer to notify them when they are nearing their data limit."
+  ],
+  "step_evidence": [
+   [
+    "Absolutely, you can check your data usage by logging into your account online or through our mobile app.",
+    "To check your balance and usage, you can easily do so by logging into your account on our website or through our mobile app.",
+    "Can you go to your account page on our website or through our mobile app to check your data usage?",
+    "You can easily this by logging into your account online or through our mobile app.",
+    "First, you can access the data tracking tool by logging into your account online or through our mobile app.",
+    "First, you'll need to log in to your account on our website.",
+    "Once you're logged in, click on the \"My Account\" tab, then select \"Usage\" from the drop-down menu."
+   ],
+   [
+    "On your phone, go to settings, then select 'Data Usage', and from there,'ll see a list of all the apps that are using data.",
+    "You can sort them by the amount of data they're using, and you can close any apps that you're not currently using.",
+    "Well, there are a few things you can do to reduce your data usage.",
+    "You can try turning off background data for for apps that don't need it, disabling autoplay videos, and using Wi-Fi whenever possible."
+   ],
+   [
+    "For background app refresh, go to your phone's settings, then select \"Background App Refresh\" and toggle it off for any apps that you don't want running in the background.",
+    "For location services, go to your phone's settings, select \"Privacy,\" then \"Location Services,\" and toggle it off for any apps that don't require it.",
+    "You can also turn off location services for apps that don't need them.",
+    "Another thing you can do is to off background app refresh for apps that you don't need to refresh constantly.",
+    "Go to your phone's settings, then select \"Background App Refresh\" and turn it off for any apps that you don't want refreshing in the background.",
+    "You can try turning off background data for for apps that don't need it, disabling autoplay videos, and using Wi-Fi whenever possible."
+   ],
+   [
+    "You can turn off data-intensive apps when not in use, use Wi-Fi whenever available, and adjust your video streaming quality to lower resolution.",
+    "You can try using Wi-Fi instead of data when you're at home or in public places that offer free Wi-Fi.",
+    "You can also try turninging your streaming and downloading to times when you're connected to Wi-Fi.",
+    "Additionally, here are some few tips to help you reduce your data usage: try to limit your streaming, use WiFiFi whenever possible, and turn off data-intensive apps when you're not using them."
+   ],
+   [
+    "Additionally, you can set up data alerts to notify you when you're getting close to your limit.",
+    "To set up a data alert, simply log into your Union Mobile account online or through our mobile app, go to the \"Manage Plan\" section, and select \"Data Alerts\".",
+    "From there, you can choose the threshold for your data usage and the frequency of the alerts.",
+    "You can also use our data monitoring tool to monitor your usage and get alerts when you're close to going over your limit."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "6985323262af46fc8924186cb2bd9c1d",
+   "c2a736c399964da6b1c730410673e026",
+   "2c3f21df039e43f19f40a762213aaea5",
+   "145bb7145b594c4db7155f0131824089",
+   "99523bbdae2b4c349a77c1144f6dd5ef",
+   "af58303824b84f108dc8a6e00d84a7ba",
+   "56bc221a94ea466ab0f77c653ee4dfc3",
+   "d51c6b0bc901452e8b93b84e31b9a497",
+   "d370b3cb88cd416cb8ba729487292715",
+   "a1b27f68b21e481792a63ed3d5bf2066"
+  ],
+  "n_dialogs": 142,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-025",
+  "intent": "plan_change",
+  "sub_intent": "usage_and_limits",
+  "symptom": "performance",
+  "title": "Reduce Data Usage and Avoid Overages",
+  "symptoms": [
+   "High data usage",
+   "Unexpected data charges",
+   "Reached data limit",
+   "Running out of data"
+  ],
+  "steps": [
+   "Ask the customer to check their phone's settings for apps running in the background and close any they are not using.",
+   "Advise the customer to turn off background data usage for apps that do not require it.",
+   "Suggest adjusting video streaming settings to a lower resolution or turning off HD graphics.",
+   "Recommend using Wi-Fi whenever possible, especially for streaming or downloading large files.",
+   "Offer to enable data throttling on the account.",
+   "Explain how to monitor data usage by logging into their account online or through the mobile app."
+  ],
+  "step_evidence": [
+   [
+    "Can you go to your phone's settings and check if there are any apps running in the background that you're not using?",
+    "First, you can try closing background apps when you're not using them.",
+    "You can sort them by the amount of data they're using, and you can close any apps that you're not currently using.",
+    "First, go to your phone's settings and select \"Data Usage.\" From there, you can see which apps are using the most data and toggle off background data usage for any apps that don't need it.",
+    "Another thing you can try is closing other apps that might be running in the background while you're streaming.",
+    "From there, you can turn off any apps that you don't want running in the background."
+   ],
+   [
+    "You can turn off background data usage for apps that don't need it, disable autoplay videos, and use Wi-Fi whenever possible.",
+    "First, go to your phone's settings and select \"Data Usage.\" Then, toggle off the switch for \"Background Data Usage.\" This will prevent apps from using data when you're not actively using them.",
+    "First, go to your phone's settings and select \"Data Usage.\" From there, you can see which apps are using the most data and toggle off background data usage for any apps that don't need it.",
+    "For example, you can turn off background data usage for apps that don't need it, adjust your video streaming quality to use lower resolution, and use Wi-Fi whenever possible.",
+    "For background app refresh, go to your phone's settings, then select \"Background App Refresh\" and toggle it off for any apps that you don't want running in the background."
+   ],
+   [
+    "Second, you can adjust your video settings to limit the amount of data they use.",
+    "For example, you can turn off background data usage for apps that don't need it, adjust your video streaming quality to use lower resolution, and use Wi-Fi whenever possible.",
+    "You can try going into the settings and looking for an option that says \"Graphics\" or \"Resolution.\" From there, you can select the settings to use lower resolution or turn off HD graphics altogether."
+   ],
+   [
+    "You can turn off background data usage for apps that don't need it, disable autoplay videos, and use Wi-Fi whenever possible.",
+    "Here are a few tips that might help: you can turn off background data when when you're not using apps, use Wi-Fi instead of data when available, and adjust your streaming settings to use less data.",
+    "For example, you can turn off background data usage for apps that don't need it, adjust your video streaming quality to use lower resolution, and use Wi-Fi whenever possible.",
+    "Additionally, here are some few tips to help you reduce your data usage: try to limit your streaming, use WiFiFi whenever possible, and turn off data-intensive apps when you're not using them.",
+    "You can also try using Wi-Fi whenever possible, especially when streaming ories or downloading large files."
+   ],
+   [
+    "I'll go ahead and enable data throttling on your account."
+   ],
+   [
+    "You can access into to your account online or through the app, and then go to the usage section.",
+    "We have a data tracking tool that you can use to monitor your data usage.",
+    "First, you can access the data tracking tool by logging into your account online or through our mobile app.",
+    "Additionally, you can check your data usage regularly by logging into your account online or through the MyUnionMobile app.",
+    "Now, to check your data usage, you can log into your Union Mobile account online or through the mobile app.",
+    "Once you're logged in, go to the \"Account\" section and select \"Data Usage.\" This will show you your current data usage and any available Add-ons."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "2172b8db8e654a969af9953a2c946a0c",
+   "4f684eb8a0f64e4cac95cd348e1b7aae",
+   "2c3f21df039e43f19f40a762213aaea5",
+   "69b5e4927ad04d878e9e5c16d220a7db",
+   "8a9684d65c6845a8acb223fbf1943d99",
+   "a8e2a4a60e3143a6806eb7b2d7286db6",
+   "8c735dd35c8646dc8c15f8f18b6422af",
+   "cf61ae6e125647efbb7007c232302352",
+   "a7e9ddeff9c24eed8c152dd42dede951",
+   "99523bbdae2b4c349a77c1144f6dd5ef"
+  ],
+  "n_dialogs": 48,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-026",
+  "intent": "cancellation",
+  "sub_intent": "cancel_service",
+  "symptom": null,
+  "title": "Process Mobile Service Cancellation",
+  "symptoms": [
+   "Poor coverage",
+   "Not using service",
+   "Found better offer",
+   "Porting number to another carrier"
+  ],
+  "steps": [
+   "Acknowledge the customer's request to cancel service and express a desire to explore solutions first.",
+   "Offer to process the cancellation if no other solutions are viable.",
+   "Process the cancellation request.",
+   "Inform the customer that the service is cancelled effective immediately.",
+   "Advise the customer they will receive a final bill within 30 days and an email confirmation."
+  ],
+  "step_evidence": [
+   [
+    "Canceling your service is definitely an option, but before we go ahead with that, I just want to double-check a few things to make sure there aren't any other solutions we haven't explored yet.",
+    "I want to make sure I understand your concerns and see if there's anything we can do to address them.",
+    "I want to make sure I understand your concerns.",
+    "I'd like to try and help you resolve them before you cancel."
+   ],
+   [
+    "If you're not satisfied, you can always switch back to your current plan or cancel your service altogether.",
+    "I'll go ahead and cancel your service for you.",
+    "I'll go ahead and process the cancellation.",
+    "I'll go ahead and process the cancellation request for you.",
+    "However, I can go ahead and cancel your service if that's what you'd like."
+   ],
+   [
+    "I'll go ahead and process the cancellation request.",
+    "I'll go ahead and process the cancellation.",
+    "I'll go ahead and process the cancellation request for you."
+   ],
+   [
+    "I have cancelled your service effective immediately."
+   ],
+   [
+    "You will receive a final bill within the next 30 days.",
+    "You'll receive a email confirmation with the details of your cancellation."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "7798efd8f34c4ae6b4632fa475345445",
+   "4077ed43a9094f1b904f73c5014e9731",
+   "9b80fe93a23a438c8d50e7ee4f6ca0fe",
+   "e4ad12a7916648659a0f42241bfe9a2e",
+   "92aa5ee633b040d98b650b283e78cd92",
+   "dc970e93b9fa4233baf49512c1a4291a",
+   "5e7b734ae8bd41f2ace5d4c35f72eda1",
+   "8adaadcd55e74a3b93c04f6eee028470",
+   "7dc8d68a531248b8a6fbe2cd832d2f37",
+   "3ffa09689bb04800be454124803cdc2e"
+  ],
+  "n_dialogs": 166,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-027",
+  "intent": "account_security",
+  "sub_intent": "account_access",
+  "symptom": null,
+  "title": "Password Reset for Account Access Issues",
+  "symptoms": [
+   "Cannot log in to self-service portal",
+   "Mobile authentication errors",
+   "Password reset not working",
+   "Error message on login"
+  ],
+  "steps": [
+   "Ask the customer to try resetting their password using the 'forgot password' link on the website.",
+   "Ask the customer to check their email for a password reset link and follow the instructions.",
+   "Offer to reset the password for the customer.",
+   "Ask the customer to try logging in again after the password reset."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try resetting your password using the \"forgot password\" link on our website?",
+    "To reset your password, go to our website and click on \"Forgot Password\" under the login button.",
+    "First, please go to our website and click on \"Forgot Password.\" Then, enter your email address and follow the prompts to create a new password."
+   ],
+   [
+    "Please check your sp and follow the instructions to reset your password.",
+    "Just go to our website, click on \"Forgot Password,\" and follow the prompts to You'll receive an email with a link to reset your password.",
+    "Can you please check your account to see if there's a password reset link sent from our system?",
+    "Once you receive it, you'll be able to reset your password and regain access to your account.",
+    "Can you please check your email and let me know when you receive it?"
+   ],
+   [
+    "I'll go ahead and generate the temporary password reset.",
+    "But I'll go ahead and reset your password again.",
+    "Alright. let's try resetting your password.",
+    "In that case, let's try resetting your password again.",
+    "I've reset your password and you should be able to access your account now.",
+    "I'll need you a new one, and then you'll be able to log in and purchase your roaming pack.",
+    "It will simply reset your password so a new one that you can choose.",
+    "I've reset your password and sent a new one to your email address."
+   ],
+   [
+    "Can you please try again?",
+    "Can you please try logging in again while I'm on the line with you?",
+    "You should be able to log in now."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "e4ab088b736e4515a1f6805f221e64a7",
+   "613b297837cf46e297f89f0fb6af53af",
+   "06136959c7764725a75df3f3adeff554",
+   "2ef0190848894ff68e81f890d8e3a2cf",
+   "fb6d3b47955f47f6bce3a4433cf5a4d7",
+   "9fa26d42a7b84659a24774fdcab21faa",
+   "7f1a7ee19d354b08ab5e4c76a93365b8",
+   "a6af0d141fe141ce9df9e3b4694cc5d7",
+   "a7ef5e261c004188acd7dc4b9de9d69c",
+   "d9569776cfcf424992a92c9fb3420410"
+  ],
+  "n_dialogs": 70,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-028",
+  "intent": "account_security",
+  "sub_intent": "security_privacy",
+  "symptom": null,
+  "title": "Enhance Account Security with Two-Factor Authentication",
+  "symptoms": [
+   "Suspected hacking or fraud",
+   "Personal information shared without consent",
+   "Concerns about privacy",
+   "Device security issues"
+  ],
+  "steps": [
+   "Ask the customer if they are using strong passwords and advise them to avoid sharing them.",
+   "Advise the customer to ensure their devices are updated with the latest software and firmware.",
+   "Guide the customer to enable two-factor authentication by logging into their account online, navigating to the 'Account' tab, and selecting 'Security'.",
+   "Instruct the customer to download an authenticator app and scan the provided QR code to link it to their account.",
+   "Offer to enable two-factor authentication on their account."
+  ],
+  "step_evidence": [
+   [
+    "First, make sure that you're using strong passwords for all of your devices.",
+    "First, make sure you're using strong passwords and avoid them confidential.",
+    "Firstly, make sure you're using strong passwords for all of your accounts, and avoid using the same password across multiple sites."
+   ],
+   [
+    "In addition to using strong passwords, you should also make sure that your devices are updated with the latest software and firmware updates.",
+    "And lastly, make sure to keep your device and operating up- date with the latest software updates."
+   ],
+   [
+    "To enable two-factor authentication, simply log in to your account online, click on the \"Account\" tab menu, and select \"Security.\" From there, you'll see the option to enable two-factor authentication.",
+    "Additionally, you can enable two-factor authentication on your account, which will add an extra layer of security.",
+    "Additionally, you can enable two-factor authentication to add an extra layer of security to your account.",
+    "Additionally, we also offer features like two-factor authentication and biometric login to further enhance the security of your account.",
+    "To change your password, go to your device's settings menu and select \"Password & Security.\" From there, you can reset your password and set up two-factor authentication.",
+    "From there, you can enable two-factor authentication and follow the prompts to set it up.",
+    "Additionally, I'll enable two-factor authentication on your account to further protect it data.",
+    "To enable two-factor authentication, you'll need to go to your phone's settings and select the option for \"Account\" or \"Security.\" From there, look for the option to enable two-factor authentication and follow the prompts to set it up."
+   ],
+   [
+    "Once you've enabled it, you'll need to download an authenticator app, such as Google Authenticator, and scan the QR code displayed link it to your account.",
+    "Once you have the app installed, you can scan the QR code on your computer screen to link your phone to your Google Account."
+   ],
+   [
+    "Additionally, I'll enable two-factor authentication on your account to further protect it data.",
+    "Great, I've enabled the feature for you."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "211076c90ca54b71bf4757b781a1f10d",
+   "e2f9ea2cfe354a0e900ab26daa796db8",
+   "8423505761e541aaa3d62abf950de313",
+   "7b2b2c7cf19b4636aa9edbf4b2a5bd53",
+   "a508d501176f4e9e8aeea38af4d5018c",
+   "40d0888e64fb473fb7a01042dc5dd9cf",
+   "84116e1e29dd456e860d272c1087a7f0",
+   "b99dca0e739e44b7a909a1edd20eee47",
+   "e859174ae6fe41f38899af107575ceeb",
+   "e93937e1c4f24aebbfb213c381d375c1"
+  ],
+  "n_dialogs": 201,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-029",
+  "intent": "account_security",
+  "sub_intent": "security_privacy",
+  "symptom": "access_login",
+  "title": "Secure Account and Reset Password",
+  "symptoms": [
+   "Suspicious messages and emails",
+   "Blocked app access",
+   "Account compromised error",
+   "Personal information at risk"
+  ],
+  "steps": [
+   "Ask the customer to change their password to a strong and unique one, and to keep it confidential.",
+   "Guide the customer to enable two-factor authentication on their device.",
+   "Advise the customer to avoid clicking on suspicious links or downloading apps from unknown sources.",
+   "Offer to flag the customer's account for additional monitoring."
+  ],
+  "step_evidence": [
+   [
+    "Well, first, make recommend that you change your password and make sure it's strong and unique.",
+    "First, make sure you're using strong passwords and avoid them confidential.",
+    "Firstly, make sure to use strong passwords and keep them confidential.",
+    "I can offer you some advice on how to protect your device's storage and memory from Firstly, make sure to use strong passwords and keep them confidential."
+   ],
+   [
+    "After that, go to the \"Security\" section and toggle on two-factor authentication.",
+    "You should also enable two-factor authentication on your device and avoid clicking on any suspicious links or downloading apps from unknown sources.",
+    "I've enabled two-factor authentication for your account.",
+    "To enable two-factor authentication, you'll need to go to your phone's settings and select the option for \"Account\" or \"Security.\" From there, look for the option to enable two-factor authentication and follow the prompts to set it up.",
+    "To change your password, go to your device's settings menu and select \"Password & Security.\" From there, you can reset your password and set up two-factor authentication.",
+    "Additionally, I'll enable two-factor authentication on your account to further protect it data.",
+    "Additionally, you can enable two-factor authentication on your account, which will add an extra layer of security.",
+    "From there, you can reset your password and set up two-factor authentication."
+   ],
+   [
+    "You should also enable two-factor authentication on your device and avoid clicking on any suspicious links or downloading apps from unknown sources.",
+    "Additionally, please avoid clicking on suspicious links or downloading apps from unknowntrusted sources.",
+    "Let, when browsing the internet, make sure you only visit websites that have \"https\" at the beginning of the URL, and avoid clicking on suspicious links or pop attachments from unknown sources.",
+    "Secondly, avoid clicking on suspicious links or downloading attachments from unknown sources.",
+    "Secondly, avoid downloading apps from untrusted sources, as they may contain malware that could compromise your device's security."
+   ],
+   [
+    "Would, I'll go ahead and flag your account for additional monitoring to ensure that everything is secure."
+   ]
+  ],
+  "escalate_if": "If the customer's account is suspected to be compromised, escalate to the security team for investigation.",
+  "sources": [
+   "b32b45ea9725416482e0c5cd3edce1b8",
+   "e2f9ea2cfe354a0e900ab26daa796db8",
+   "85ed1523ed5f4d30b3d50f6b8bb7c085",
+   "fc85f3c89de44e3f907e01458272fd26",
+   "b6acba4a2347464bbe7aa0ca7b5014c3",
+   "f69d6539d270441b8de167861e79bcbd",
+   "e93937e1c4f24aebbfb213c381d375c1",
+   "b99dca0e739e44b7a909a1edd20eee47",
+   "a508d501176f4e9e8aeea38af4d5018c",
+   "6481e47c545e4f0780a00970c191a88d"
+  ],
+  "n_dialogs": 53,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-030",
+  "intent": "account_security",
+  "sub_intent": "security_privacy",
+  "symptom": "setup_howto",
+  "title": "Setting Up Parental Controls and Content Filtering",
+  "symptoms": [
+   "Difficulty setting up parental controls",
+   "Concerned about child's online content",
+   "Needs instructions for content filtering",
+   "Wants to set up screen time limits"
+  ],
+  "steps": [
+   "Ask the customer to log in to their Union Mobile account online.",
+   "Guide the customer to the \"Account\" tab and then to \"Parental Controls\" or \"Family Shield.\"",
+   "Instruct the customer to select the line they want to set up controls for and click \"Edit.\"",
+   "Explain that they can choose to block specific websites, apps, and content categories, as well as set time limits.",
+   "Advise the customer to use the \"Custom Filters\" option to add specific websites or apps to block or allow, or to choose from a pre-set list of categories.",
+   "Confirm that the settings will ensure age-appropriate content access for the child."
+  ],
+  "step_evidence": [
+   [
+    "To get started, you'll need to log in to your Union Mobile account online or Once you're logged in, click on the \"Account\" tab and then select \"Family Shield\" from the drop-down menu.",
+    "First, you'll need to log in to your Union Mobile account online."
+   ],
+   [
+    "To get started, you'll need to log in to your Union Mobile account online or Once you're logged in, click on the \"Account\" tab and then select \"Family Shield\" from the drop-down menu.",
+    "Once you're logged in, click on the \"Account\" tab, then select \"Parental Controls.\" From there, you'll see an option for \"Content Filtering.\" You can then choose the types of content you'd like to block, such as explicit websites or apps."
+   ],
+   [
+    "Select the line you you want to set up parental controls for, and then click \"Edit.\""
+   ],
+   [
+    "You can choose to block specific websites, apps, and categories of content, as well as set time limits for when the phone can be used.",
+    "Once you're logged in, click on the \"Account\" tab, then select \"Parental Controls.\" From there, you'll see an option for \"Content Filtering.\" You can then choose the types of content you'd like to block, such as explicit websites or apps.",
+    "We offer a pre-set list of categories that you can choose from, restrict access types of content, For example, you can block social media, gaming, or entertain platforms that may not be suitable for your child's age."
+   ],
+   [
+    "First, go to your phone's settings app, then select \"Content Filtering,\" and then \"Custom Filters.\" From there, you can add specific websites or apps that you want to block or allow.",
+    "You can also set up filters based on categories like adult content or violence.",
+    "We offer a pre-set list of categories that you can choose from, restrict access types of content, For example, you can block social media, gaming, or entertain platforms that may not be suitable for your child's age.",
+    "Additionally, you can manually our CustomCustomize List\" feature to specifically approve or block individual websites and apps."
+   ],
+   [
+    "This way, you can ensure that your child only has access to age-appropriate content."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "c7b103edd3174b20b745bc1eb46270cb",
+   "fa99c4c6518a485497614c62c2fd607f",
+   "152ce07e26e54944986480c1d27964a9",
+   "f4a0aaf82ff24808ab6ecdee0c370171"
+  ],
+  "n_dialogs": 23,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-031",
+  "intent": "account_security",
+  "sub_intent": "sim_number_lost_stolen",
+  "symptom": null,
+  "title": "Lost or Stolen SIM Card Replacement",
+  "symptoms": [
+   "Device lost or stolen",
+   "Need replacement SIM",
+   "Need new phone number",
+   "Unable to contact support"
+  ],
+  "steps": [
+   "Process the request for a new SIM card.",
+   "Cancel the current SIM card to prevent unauthorized usage.",
+   "Offer to reserve a SIM card for pickup or ship a new SIM card to the customer's address.",
+   "Inform the customer about the delivery timeframe for the new SIM card.",
+   "Offer to activate a temporary SIM card or provide a temporary phone number.",
+   "Inform the customer that they will receive an email with activation instructions."
+  ],
+  "step_evidence": [
+   [
+    "I'll go ahead and process the request for a new SIM card with a different phone number.",
+    "I'll go ahead and process the request for a new SIM card.",
+    "I'll go ahead and process your request for a new SIM card.",
+    "I'll go ahead and process the request for the replacement SIM card."
+   ],
+   [
+    "In the meantime, I'll go ahead and cancel your SIM card to prevent any further unauthorized usage."
+   ],
+   [
+    "Would you like me to reserve a SIM card for you, so you can pick it up at your convenience?",
+    "Okay, I've placed an order for a new SIM card to be sent to your address on file."
+   ],
+   [
+    "You should receive it within  next 3-5 business days.",
+    "You should receive the SIM card within the next 24 hours.",
+    "Just to summary, I've processed your request for a new SIM card and it will be shipped out to you within the next 24 hours.",
+    "You should receive the new SIM card within 3-5 business days.",
+    "You should receive it within the next 3-5 business days.",
+    "You should receive it within 3-5 business days."
+   ],
+   [
+    "In the meantime, would you like me to activate a temporary SIM card for you so you can continue using your service without interruption?",
+    "In the meantime, I can also provide you with a temporary phone number so you can stay connected."
+   ],
+   [
+    "You'll receive an email with the details of the new number once the pickup instructions.",
+    "You should receive an email with instructions on how to activate your new SIM card within the next 24 hours.",
+    "You should receive an email with further instructions on how to activate your new SIM card within the next 24 hours."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "da52a5de6c5d4107b8ea6ad559278ce8",
+   "1f22213fcd084624a1dabbc427688c0d",
+   "d93a797beb914e208c4ab19cd951e1e2",
+   "68a4a448691f44f2b33aa718b34b08f0",
+   "16a7ca7646674171b066964dbd05bbb4",
+   "c582816d2f314faaa07da948fe660dbc",
+   "cd73e59b2ccd40ca84ff77ceefa9bac7",
+   "8436f1a750124e9bacb182371dc86e18",
+   "528c4ba7f00c4aba967bf567ae60e20c",
+   "472bce2d33d9456e87fdb27c05c65771"
+  ],
+  "n_dialogs": 131,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-032",
+  "intent": "device_support",
+  "sub_intent": "hardware_malfunction",
+  "symptom": null,
+  "title": "Troubleshoot Device Overheating and Battery Drain",
+  "symptoms": [
+   "Battery draining fast",
+   "Device overheating",
+   "Camera not focusing",
+   "Poor camera quality"
+  ],
+  "steps": [
+   "Ask the customer to restart their phone in safe mode.",
+   "Advise the customer to close any apps running in the background.",
+   "Instruct the customer to turn off location services for apps that do not require them.",
+   "Guide the customer to check for and install any available software updates.",
+   "Suggest the customer try turning down the screen brightness.",
+   "Offer to process a replacement device or battery."
+  ],
+  "step_evidence": [
+   [
+    "First, let's try restarting your phone in safe mode."
+   ],
+   [
+    "To do this, go to Settings > Apps & Notifications > See All Apps, then swipe left on each app to close it.",
+    "You can check which apps are running by going to your Wearable's settings and looking under \"Background Apps\".",
+    "Have, make sure that you're not running too many apps in the background.",
+    "Go to your settings app, then select \"Background Apps\" and close any apps that you're not currently using."
+   ],
+   [
+    "From there, you can toggle off location services for any app that doesn't need them.",
+    "In thing you can try is turning off location services for apps that don't need them.",
+    "You can also try turning off location services and background app refresh for those apps to see if that makes a difference.",
+    "Additionally, you can turn off location services and Bluetooth when you're not using them, as they can also contribute to battery drain."
+   ],
+   [
+    "Go to Settings > About Phone > System Update.",
+    "First, go to Settings, then select Software Update, and finally, select Download and Install.",
+    "To check for updates, go to your device's settings menu, then select \"About Phone\" or \"Aboutftware Update.\" From there, you'll be able to see if there are any updates available.",
+    "First, go to Settings, then select Software Update, and then select Download and Install.",
+    "Go to Settings > General > Software Update, and see if there's an update waiting for you."
+   ],
+   [
+    "One more thing you can try is to turn down the screenness of your screen."
+   ],
+   [
+    "I'll go ahead and process the replacement device you.",
+    "I'll go ahead and process the order for the XYZ Phone.",
+    "I'll go ahead and process the request for a replacement phone.",
+    "Great, I'll go ahead and process the order for a replacement battery."
+   ]
+  ],
+  "escalate_if": "If the issue persists after trying the troubleshooting steps, arrange for a technician to visit the customer.",
+  "sources": [
+   "7544a71f6ce64227b947a953e99c09dc",
+   "45518492b87e4e42997f7f773f6bc256",
+   "9f2a4e1845184b79a9863abb0465588c",
+   "bd9829c74b0a43ec9545641bd9e9db93",
+   "a2445be57505462b836c3ccb82d2dcc5",
+   "1e93feb867a247b3bfc3aad1a1f90622",
+   "6df450155f4f41efb2977bd8d3ec3939",
+   "3b6b25ecc5dd45a6b9bfbaee0e7ed882",
+   "93e6aa61701a49e6bcfb0463934ae3a9",
+   "0bcf32e8c0c342308d419c3491a4abc1"
+  ],
+  "n_dialogs": 56,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-033",
+  "intent": "device_support",
+  "sub_intent": "software_setup",
+  "symptom": null,
+  "title": "Update Device Software",
+  "symptoms": [
+   "Device features and apps setup issues",
+   "Accessibility support setup issues",
+   "Software update notifications",
+   "Smartphone issues",
+   "Device tutorials issues",
+   "Mobile device memory or storage issues"
+  ],
+  "steps": [
+   "Ask the customer to ensure their device is connected to Wi-Fi and has sufficient battery life.",
+   "Guide the customer to Settings > Software Update > Download and Install.",
+   "Inform the customer that the device will restart automatically to install the update after download is complete."
+  ],
+  "step_evidence": [
+   [
+    "Make sure that your device is connected to Wi-Fi and that you have enough battery life before starting the update."
+   ],
+   [
+    "To start, make sure your device is connected to Wi-Fi and then go to Settings > Software Update > Download and Install.",
+    "To update your device, go to Settings > Software Update > Download and Install."
+   ],
+   [
+    "Once the download is complete, your device will automatically restart and install the update."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "2f380a1513f44d938bae8f55a2a36bad",
+   "e07f3d0528d64ef88204a8da67e4bd16"
+  ],
+  "n_dialogs": 87,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-034",
+  "intent": "device_protection",
+  "sub_intent": "damage_repair_claim",
+  "symptom": null,
+  "title": "Process Device Repair or Replacement",
+  "symptoms": [
+   "Physically damaged device",
+   "Cracked screen",
+   "Device not repaired on time",
+   "Inquire about warranty coverage"
+  ],
+  "steps": [
+   "Ask the customer if they are interested in a DIY repair kit and explain its limitations.",
+   "Offer to process a replacement phone or a mail-in repair service.",
+   "Process the replacement order and inform the customer about the shipping timeframe.",
+   "Inform the customer that they will receive an email with instructions or shipping details.",
+   "Offer to submit an insurance claim for review and advise on status updates."
+  ],
+  "step_evidence": [
+   [
+    "Unfortunately, our DIY repair kits only cover certain types of damage, such as cracked screens, for select models of phones."
+   ],
+   [
+    "I'll go ahead and process that request for a replacement phone.",
+    "I'll go ahead and process the request for a replacement phone.",
+    "We offer a mail-in repair service where you can send your phone to us and we'll take care of the repair for you."
+   ],
+   [
+    "I'll go ahead and process the order for the new SIM card and device.",
+    "I'll go ahead and process the replacement order for you.",
+    "I'll go ahead and order the order for the new device and have it shipped out to you along with your new SIM card.",
+    "I've processed the request and your new device will be shipped out within the next 3-5 business days.",
+    "I'll go ahead and process the replacement device for you."
+   ],
+   [
+    "You should receive an email with instructions on how to proceed within the next 24 hours.",
+    "You'll receive an email with instructions on how to proceed.",
+    "You'll receive an email with tracking information so you can keep an eye on the delivery status.",
+    "You'll receive an email with further instructions on how to activate your new phone.",
+    "You should receive an email with the shipping details shortly.",
+    "I've scheduled the repair and emailed you the shipping label and instructions.",
+    "You should receive an email with us shortly with all the details."
+   ],
+   [
+    "I'll go ahead and submit your claim for review.",
+    "You should receive a update within the next 24 hours regarding the status of your claim.",
+    "Additionally, you can check your status of your claim by logging into your account on our website or through our mobile app."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "bbc70a4887d34fa381559fdb48c665cd",
+   "9b6e63c1e57540ef843dcfbe379743b3",
+   "b279145c966b417cb53a90d53341851e",
+   "a277f24ad7af4be9ada520b161a15e5f",
+   "1eff147686f44a7a8aba53deb65650ff",
+   "ce60cb4bfc1d4c589d075284c9301382",
+   "521d9d5bbe7d4485812f214a539119de",
+   "bfdfbeae6a504362b0dfa89dc9a3f8cb",
+   "0045516100d5466b9e3fcf1226e5e858",
+   "b19568054afa4392a8823c148601f83f"
+  ],
+  "n_dialogs": 103,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-035",
+  "intent": "device_protection",
+  "sub_intent": "coverage_warranty",
+  "symptom": null,
+  "title": "Manage Device Protection and Warranty Plans",
+  "symptoms": [
+   "Inquire about cyber insurance coverage",
+   "Ask about extended warranty for multiple devices",
+   "Check warranty/protection plan for accessory",
+   "Need device insurance for SIM card",
+   "Questions about cyber insurance purchase",
+   "Inquire about wireless earbud warranty/repair"
+  ],
+  "steps": [
+   "Ask the customer if they want to sign up for cyber insurance or if they need to file a claim.",
+   "If the customer wants to sign up, offer to add the protection plan to their account or process the order.",
+   "If the customer needs to file a claim, explain how to do so online or over the phone.",
+   "Inform the customer about the typical resolution time for claims, which is usually 5-7 business days.",
+   "Offer to upgrade or remove the device protection plan as needed.",
+   "Advise the customer to follow email instructions to activate their device protection plan."
+  ],
+  "step_evidence": [
+   [
+    "You can visit our website and sign up for cyber insurance there.",
+    "For both plans, you can file a claim by or over the phone, and we'll take care of the rest."
+   ],
+   [
+    "I'll go ahead and add the protection plan to your account.",
+    "Absolutely, I'll go ahead and process the order for you."
+   ],
+   [
+    "You can file a claim by logging into your account on our website or by giving us a call.",
+    "Filing a claim is easy, You can either visit into your account on our website and submit a claim online, or you can give us a call and we can guide you through the process over the phone.",
+    "For both plans, you can file a claim by or over the phone, and we'll take care of the rest.",
+    "To file a claim, you can visit our website and fill out the claim form.",
+    "You can simply visit our website, click on the \"Claim\" tab, and follow the prompts to submit your claim.",
+    "If you need to file a claim, you can contact our 24/7 support team and they'll guide you through the process."
+   ],
+   [
+    "It depends on the complexity of the issue and the availability of parts, but generally speaking, it try to resolve claims as quickly as possible.",
+    "In most cases, you can expect a resolution within 5-7 business days."
+   ],
+   [
+    "I' need to confirm a few details and I can upgrade your plan.",
+    "I'll go ahead and add it to your policy.",
+    "I'll go ahead and remove Device Protection from your plan.",
+    "Alright, I've removed Device Protection from your plan.",
+    "Just to summary, I've removed Device Protection from your plan."
+   ],
+   [
+    "Please follow the instructions in the email to activate your device protection plan."
+   ]
+  ],
+  "escalate_if": "If the customer has issues with their device that require technical support, direct them to the technical support team.",
+  "sources": [
+   "752d5badd9d8422d9d556470a7c54577",
+   "6267c3392fcb4387995907a143cc8d37",
+   "6eae600b83f54f8c8ef506bde0d10b36",
+   "7775d2d01d554687a1709cc3bc71df25",
+   "fdb315e3bbf14c2487b73a8fcae515a1",
+   "b0f14d45150d4aea98cb930bcdf7b4f4",
+   "5cf75698de3042cda8aec0fea19ce859",
+   "dab39eec287d4d84bcc492335a5624a1",
+   "74fba6ce9b20435c92d7b6d60d429084",
+   "d84a1080c1fe4ea8bbe2c663931d7eee"
+  ],
+  "n_dialogs": 57,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-036",
+  "intent": "device_protection",
+  "sub_intent": "upgrade_trade_in",
+  "symptom": null,
+  "title": "Process Device Upgrade and Trade-in",
+  "symptoms": [
+   "Customer wants to upgrade phone",
+   "Customer interested in trade-in",
+   "Customer wants new device",
+   "Customer asks about upgrade programs"
+  ],
+  "steps": [
+   "Ask the customer for details about their old device, such as make, model, and condition, to process the trade-in and upgrade.",
+   "Inform the customer about current promotions, such as discounts on upgrade fees or specific phone models when trading in an old device.",
+   "Offer financing options for the new device, including payment terms and interest rates.",
+   "Process the order for the new device and confirm the upgrade and trade-in.",
+   "Inform the customer about the shipping timeline and that they will receive an email with tracking information.",
+   "Advise the customer that they will receive an email with instructions on how to activate and set up their new device, including data transfer."
+  ],
+  "step_evidence": [
+   [
+    "You'll need to provide some details about your old device, such as the make, model, and condition."
+   ],
+   [
+    "We're currently running a promotion where you can get a $50 discount on your upgrade fee when you trade in your old device.",
+    "We currently have a promotion where you can get $50 off the ABC phone when you trade in your old device.",
+    "However, we currently have a promotion where you can get $100 off when you upgrade to a new device.",
+    "With our current promotion, you can get $100 off the Samsung Galaxy S22 Ultra when you upgrade to a new device.",
+    "We currently have a promotion where you can trade in your old device and get a discount on a new one."
+   ],
+   [
+    "You can choose to pay for your device over 6, 12, or 24 months, with competitive interest rates.",
+    "Additionally, you can also use our Upgrade Now program in combination with financing to get the latest device every 12 months.",
+    "With our 0% interest option, you can finance your device over 6 or 12 months, and you won't be charged any interest."
+   ],
+   [
+    "Great, I'll go ahead and process the upgrade.",
+    "I'll go ahead and process the trade-in and upgrade for you.",
+    "I'll go ahead and process the order now.",
+    "After you select the device and plan you want, I'll take care of the rest and get everything set up for you."
+   ],
+   [
+    "Your new phone will be shipped out within the next 24 hours, and you'll receive an email with tracking information once it's on its way.",
+    "Your new phone will be shipped out within 24 hours and you'll receive an email with the tracking information.",
+    "You'll receive an email with the shipping details and tracking information.",
+    "You should receive your new phone within 3-5 business days.",
+    "You should receive an email with the shipping details shortly."
+   ],
+   [
+    "You'll receive an email with instructions on how to receiveate your new device.",
+    "You'll receive an email with instructions on how to activate your new device and transfer your data from your old device."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "baffb83f8e254e809452c15ce3bd7440",
+   "4d9b33edb35c40b483d1539506e454a0",
+   "ec0b331d583d4ab3b4df907f03a7381a",
+   "9a258314e3e14575b749a3506287a074",
+   "79658dc76f944a2aa318e5e13727c22b",
+   "408aa377929445f08cc2a7f3de7e9d83",
+   "1d4b364167794cc6b47fd92ad7788a86",
+   "0dba24956bda4d7290c101aeb45a10fb",
+   "175fae8978ae41cc8e7d0e94146220a3",
+   "7050fec336de41aca512e86236ead432"
+  ],
+  "n_dialogs": 54,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-037",
+  "intent": "accessories_wearables",
+  "sub_intent": "wearables_xr",
+  "symptom": null,
+  "title": "Troubleshoot Wearable Device Connection Issues",
+  "symptoms": [
+   "Cannot connect AR glasses to phone",
+   "VR headset issues",
+   "Wearable accessories issues",
+   "Fitness tracker setup problems"
+  ],
+  "steps": [
+   "Ask the customer to check if Bluetooth is turned on and if their phone is discoverable.",
+   "Suggest restarting both the wearable device and the phone, then attempt to connect them again.",
+   "Advise the customer to forget the device in their phone's Bluetooth settings and try connecting again.",
+   "Guide the customer to check for and install any available software updates for their device through the companion app or device settings.",
+   "If the issue persists, try connecting the wearable device to another phone to isolate the problem."
+  ],
+  "step_evidence": [
+   [
+    "Have you checked to make sure that Bluetooth is turned on and that your phone is discoverable?"
+   ],
+   [
+    "I recommend that you try restarting both devices and then attempt to connect them again."
+   ],
+   [
+    "To forget the device on your phone, go to your phone's Bluetooth settings and select the fitness tracker.",
+    "Then, select the option to forget the device."
+   ],
+   [
+    "You can update your Fitbit's software by going to the Fitbit app on your phone, selecting navig \"Settings\" and then \"Software Updates.\" Follow the prompts to download and install the latest update.",
+    "First, open the Fitbit app on your phone and navigate to the \"Settings\" tab.",
+    "And then, can you try to the settings menu and select \"Software Update\" to ensure that you're running the latest version of the software?",
+    "You can update your watch by going to the settings app on your watch, then selecting \"About\" and then \"Software Update\".",
+    "Follow the prompts to download and install the latest update."
+   ],
+   [
+    "Let's try connecting your AR glasses to another phone to see if that resolves the issue."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "90f62f9f81164e93a8d54fe788c024a1",
+   "a13af89c21f84dd08900115f145688eb",
+   "ebc611671e614a68b11192c5abd84133",
+   "d7c7d04294a14a9ba80281ee0dd87b4f",
+   "78fd920ac3d746c6af243256dd307dbf",
+   "65788278d0da4d29b93354c14df7a585"
+  ],
+  "n_dialogs": 66,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-038",
+  "intent": "accessories_wearables",
+  "sub_intent": "accessories",
+  "symptom": null,
+  "title": "Troubleshoot Accessory Connectivity Issues",
+  "symptoms": [
+   "Accessory not working",
+   "Phone mount issues",
+   "Phone case not received",
+   "Accessory compatibility"
+  ],
+  "steps": [
+   "Ask the customer to describe the exact issue they are experiencing with the accessory.",
+   "Check if the phone's Bluetooth is on and the accessory is in pairing mode.",
+   "Advise the customer to check if their phone has the latest software update installed.",
+   "Guide the customer to forget the device in Bluetooth settings and re-pair it.",
+   "Offer to process a replacement order for the accessory.",
+   "Inform the customer about the expected delivery timeframe for the replacement."
+  ],
+  "step_evidence": [
+   [
+    "Can you tell me exactly what happens when you try to pair your phone stand with your device?",
+    "Have you noticed any error messages or beeping patterns on your phone when you try to use the stand?"
+   ],
+   [
+    "First, make sure that your phone's Bluetooth is turned on and that your speakers are in pairing mode."
+   ],
+   [
+    "Next, check to see if your phone has the latest software update installed."
+   ],
+   [
+    "To do this, go to your phone's Bluetooth settings, find the JBL Flip 4 speakers, and select \"Forget Device.\" Then, turn off your speakers and wait for about 30 seconds before turning them back on and trying to pair them again.",
+    "Now, let's try resetting the accessory on your phone and then re-pairing it.",
+    "Select the \"i\" icon next to it and choose \"Forget Device\".",
+    "You can do this by going to your phone's Bluetooth settings and seeing if the accessory is listed."
+   ],
+   [
+    "I'll go ahead and process the replacement order for you.",
+    "Great, I'll go ahead and process the order for a replacement pair.",
+    "I'll go ahead and process that for you."
+   ],
+   [
+    "You should receive them within 3-5 business days.",
+    "You should receive it within the next 3-5 business days."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "5c1b7929fa95426ab97d1eaf37d9ffb9",
+   "a8d8667c4e3544a8a2e3efc33120c30c",
+   "ebb48885c5a045d9a3d706cc38b675fe",
+   "8f93b26b888a4609bb731fd75a0a2c71",
+   "078622dfcf9246ca9d419a6e5df5a37c",
+   "364dcc784fa542a8b73b5dfa63741751",
+   "7c5b376d125449e4af9c79adf24803f2",
+   "c4077eb9ae8a427abc54b12451c46743"
+  ],
+  "n_dialogs": 263,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-039",
+  "intent": "accessories_wearables",
+  "sub_intent": "accessories",
+  "symptom": "connect_sync",
+  "title": "Troubleshoot Bluetooth Headphone Connection Issues",
+  "symptoms": [
+   "Headphones not connecting to phone",
+   "Headphones not pairing",
+   "Headphones not syncing",
+   "Bluetooth connection problems"
+  ],
+  "steps": [
+   "Ensure both devices are close to each other and that Bluetooth is enabled on your phone.",
+   "Restart your headphones and then attempt to connect them to your phone again.",
+   "On your phone, go to Bluetooth settings, find the headphones in the list of paired devices, and select \"Forget Device.\"",
+   "Turn off your headphones, wait for about 30 seconds, then turn them back on and try to pair them again.",
+   "On your phone's Bluetooth settings, search for available devices and select your headphones. Enter the passcode 0000 if prompted.",
+   "Check for and install any available software updates for your phone."
+  ],
+  "step_evidence": [
+   [
+    "Make sure both devices are close to each other and that Bluetooth is enabled on your phone.",
+    "First, make sure that both devices are turned on and in close proximity to each other."
+   ],
+   [
+    "Now, try restarting your Bluetooth speakers and then attempt to connect them to your phone again.",
+    "Once the LEDphones have reset, try connecting them to your phone again."
+   ],
+   [
+    "To do this, go to your phone's Bluetooth settings, find the JBL Flip 4 speakers, and select \"Forget Device.\" Then, turn off your speakers and wait for about 30 seconds before turning them back on and trying to pair them again.",
+    "To forget the device on your phone, go to your phone's settings, select Bluetooth, find the JBL Flip 4's in the list of paired devices, and select \"Forget Device\".",
+    "Now, can you please try forgetting the headphones on your phone and then trying to pair them again?",
+    "Select the \"i\" icon next to it and choose \"Forget Device\".",
+    "You can do this by going to your phone's Bluetooth settings and seeing if the accessory is listed."
+   ],
+   [
+    "To do this, go to your phone's Bluetooth settings, find the JBL Flip 4 speakers, and select \"Forget Device.\" Then, turn off your speakers and wait for about 30 seconds before turning them back on and trying to pair them again."
+   ],
+   [
+    "To pair your headphones again, go to your phone's Bluetooth settings, search for available devices.",
+    "Select them and enter the passcode 0000 if prompted.",
+    "You can do this by going to your phone's settings menu, selecting Bluetooth, and looking for your headphones in the list of available devices."
+   ],
+   [
+    "Next, check to see if your phone has the latest software update installed.",
+    "To update your operating system, go to Settings > About Tablet > System Update.",
+    "Follow the prompts to download and install the latest version.",
+    "For your phone, you can go to Settings > About Phone > System Update.",
+    "To install the update, just follow the prompts on your phone.",
+    "I'll guide you through the process step First, go to your phone's settings app and select \"About Phone.\" From there, you should see an option for \"Software Update.\" Select that and follow the prompts to download and install the latest update.",
+    "Once the update is installed, try connecting your headset again and see if that resolves the issue."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "5c1b7929fa95426ab97d1eaf37d9ffb9",
+   "1aa670b586bb46cca8cdb5b6698fec39",
+   "c312098b76d84c8e9a4a8c13b266e410",
+   "a8d8667c4e3544a8a2e3efc33120c30c",
+   "3af4ecd3499a4327b12709582ddc64f0",
+   "9dbfc4475c2d416c93d6eb0043f0b665",
+   "1976951c24f1412cb9fb5dccb7f37de0",
+   "a408e28309f24a3b8073c9d13eef92ec",
+   "c5d88f1c4ba848ca87417ee06c558e3d",
+   "eba9d9f4d76243a99565b8c2357166f1"
+  ],
+  "n_dialogs": 68,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-040",
+  "intent": "accessories_wearables",
+  "sub_intent": "accessories",
+  "symptom": "damage_repair",
+  "title": "Replacement for Damaged or Ill-fitting Accessories",
+  "symptoms": [
+   "Accessory does not fit phone",
+   "Screen protector not adhering",
+   "Bubbles and wrinkles on screen protector",
+   "Item needs return or exchange"
+  ],
+  "steps": [
+   "Process a replacement order for the accessory.",
+   "Waive any shipping fees for the replacement.",
+   "Inform the customer they will receive an email with shipping details or instructions.",
+   "Advise the customer on the estimated delivery time for the replacement.",
+   "Offer guidance on proper installation for screen protectors."
+  ],
+  "step_evidence": [
+   [
+    "Of course, I'll arrange for a replacement case to be sent to your address right away.",
+    "I'll go ahead and process the order for a replacement car mount.",
+    "I'll go ahead and process the replacement order for you.",
+    "I'll go ahead and process the replacement case for you and waive the shipping fee.",
+    "I've placed an order for a replacement case and screen protector.",
+    "I'll go ahead and process a replacement screen protector for you.",
+    "Sure, I'll go ahead and process a replacement order for both items.",
+    "I'll go ahead and process the claim and You should receive an email with instructions on how to proceed within the next 24 hours."
+   ],
+   [
+    "I'll go ahead and process the replacement case for you and waive the shipping fee."
+   ],
+   [
+    "You should receive an email with the shipping details shortly.",
+    "I've processed the replacement and I'll email sending you an email with instructions on how to receive it.",
+    "You should receive an email with the tracking information once.",
+    "I'll go ahead and process the claim and You should receive an email with instructions on how to proceed within the next 24 hours."
+   ],
+   [
+    "You should receive it within the next 3-5 business days.",
+    "We'll send it out within the next 24 hours and you should receive it within 3-5 business days.",
+    "It'll ship out within the next 24 hours and you should receive it within 3-5 business days.",
+    "You should receive it within the next 24 hours.",
+    "You should receive an within the next 3 business5 business days.",
+    "You should receive them within the next 3-5 business days."
+   ],
+   [
+    "Based on what you've shared, it's possible that the issue may be related to the installation process or a defect with the screen protector itself.",
+    "Make sure to align it carefully and smooth out any bubbles or wrinkles as you go.",
+    "If that doesn't work, we can also try using a hairirdryer to heat up the screen protector and help it adhere better.",
+    "I can send you a new one if guide can install it yourself or bring it into one of our stores and we can do it for you."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "21370ff87305414689882b53562057bd",
+   "d999f8859b164bb8ba16df3975f761a6",
+   "421cb815978e4e4faa40a4ae6943b56f",
+   "7600cf878ab447b9bfe2c66f17d2094b",
+   "4a4c3d36248f440bb74fd312ed94961d",
+   "5713050b195741e6a66955d43c2f989c",
+   "d85c3425b7514a119d7b0c812fe7256d",
+   "45ab3082884544d287c04848342c4fb8",
+   "81e977a1687c4ae1bac4ac76bb62b7f5",
+   "7d8df4522c9a4b848bddde0d2f517f21"
+  ],
+  "n_dialogs": 25,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-041",
+  "intent": "accessories_wearables",
+  "sub_intent": "accessories",
+  "symptom": "not_working",
+  "title": "Troubleshoot Accessory Not Working",
+  "symptoms": [
+   "Accessory not working",
+   "Accessory stopped working",
+   "Accessory has errors",
+   "Accessory not functioning"
+  ],
+  "steps": [
+   "Check if the accessory is properly connected and if the charging cable is clean and undamaged. Try using a different charging cable or power source.",
+   "Clean the charging ports on the accessory and charging case for any debris.",
+   "Try resetting the accessory. This may involve pressing and holding buttons on the charging case or accessing a reset option in the settings menu.",
+   "Check for and install any available software or firmware updates for the accessory or the connected device.",
+   "Restart the accessory and the connected device.",
+   "If the issue persists, offer to process a replacement for the accessory."
+  ],
+  "step_evidence": [
+   [
+    "Next, let's check the charging cable to make sure it's clean and free of debris.",
+    "Make sure it's plugged in and the cord is't damaged.",
+    "In the meantime, you can try using a different charging cable to see if that resolves the issue.",
+    "First, can you try connecting a different power source for your device?"
+   ],
+   [
+    "Can you please check if see if the charging ports on the earbuds and charging case are clean and free of debris?",
+    "You can also use a small brush to remove any debris from the crevices."
+   ],
+   [
+    "Next, can you please try resetting the earbuds by pressing and holding both button on the charging case for 10 seconds?",
+    "If you're still having trouble, please try resetting your headphones to their factory settings.",
+    "You can do this by pressing to the settings menu and selecting \"Reset.\"",
+    "You can also try usingting the headphones by pressing and holding the power button for 15 seconds."
+   ],
+   [
+    "Just open the app, go to the \"Settings\" section, and select \"F for Updates.\" Follow the prompts from there, and it should update the firmware.",
+    "From there, you should be able to check for any available updates and follow the instructions to install them.",
+    "First, go to Settings > then select Software Update, and finally, select Download and Install.",
+    "Can you please check if phone's settings to see if there are any updates available?",
+    "You can download and install the update by following these steps..."
+   ],
+   [
+    "Next, try restarting your headphones by turning them off and back on.",
+    "Alright, next let's try restarting your device and see if that helps.",
+    "Great, now try connecting the accessory again and see if it's working properly."
+   ],
+   [
+    "Just to recap, I've processed a replacement pair of headphones for you and I've also gone over some troubleshooting steps for future reference.",
+    "I'll go ahead and process that for you.",
+    "I'll go ahead and process the request for replacementlacements.",
+    "I'm going to go ahead and send you a replacement power bank, and I'll wa provide you with a prepaid return label so you can send the old one back to us.",
+    "I've placed the order for a new charger, and it will be shipped out within the next 24 hours.",
+    "I'll go ahead and process the request for a replacement stand.",
+    "Great, I'll go ahead and process the request for a replacement stand.",
+    "Now, I'll go ahead and send you a replacement screen protector.",
+    "In the meantime, I'll process ahead and process the replacement order for you.",
+    "You should receive the new pad within the next three business days.",
+    "I'll go ahead and process that request.",
+    "Al, I'll go ahead and process a replacement order.",
+    "You should receive the replacement battery within 3-5 business days.",
+    "You should receive it within the next 3-5 business days.",
+    "I'll go ahead and process the replacement phone the phone case.",
+    "I'll go ahead and process an order for a new one.",
+    "I'll go ahead and process the request."
+   ]
+  ],
+  "escalate_if": "If the issue cannot be resolved with troubleshooting steps, offer to escalate the call to a supervisor or technical team.",
+  "sources": [
+   "765a3dd0208b46769f3523d822037b0b",
+   "7c5b376d125449e4af9c79adf24803f2",
+   "da841f6d096d412e9792e84d7c126beb",
+   "7e9c085b3d7c4da49f6aed3b30e3fcd7",
+   "61acb69bf7d14c8a91d909fb5da8a25e",
+   "e2e8ee875cf2445e9220e242d76fc5b9",
+   "67dfeee9a54644b884e203b677e203c9",
+   "ac4d6e2c74fb4e8f86fb113a31ed3767",
+   "f2ec056874ab451f8cd445737dde9294",
+   "6ca338393b244f9aa2de420f1a527b68"
+  ],
+  "n_dialogs": 66,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-042",
+  "intent": "accessories_wearables",
+  "sub_intent": "accessories",
+  "symptom": "performance",
+  "title": "Troubleshoot Wireless Earbuds Sound Quality",
+  "symptoms": [
+   "Poor sound quality",
+   "Sound issues"
+  ],
+  "steps": [
+   "Ask the customer to check for firmware updates for their earbuds in the settings app on their phone, under the earbuds section for \"Check for updates\" or \"Software Update.\"",
+   "Guide the customer to their phone's settings, then to \"Sounds & Vibration,\" and adjust the volume settings for their earbuds.",
+   "Instruct the customer to restart their earbuds and then try connecting them to their phone again to see if the sound quality has improved."
+  ],
+  "step_evidence": [
+   [
+    "You can check for updates in the settings app on your phone.",
+    "Just go to the section for your earbuds and look for the option that says \"Check for updatesdates\" or \"Software Update.\""
+   ],
+   [
+    "Go to your phone's settings, then select \"Sounds\" Vibration,\" and finally adjust the volume settings for your earbuds."
+   ],
+   [
+    "Once they've restarted, try connecting them to your phone again and see if the sound quality has improved."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "75c277c2e70749f39a0de835587f2377",
+   "07ce92dc8de5402386933a6fcd5c77b9"
+  ],
+  "n_dialogs": 24,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-043",
+  "intent": "iot_business",
+  "sub_intent": "iot_devices_connectivity",
+  "symptom": null,
+  "title": "Troubleshoot IoT Device Connectivity Issues",
+  "symptoms": [
+   "Device not connecting to phone",
+   "Device losing connection",
+   "Slow data speeds",
+   "Poor coverage"
+  ],
+  "steps": [
+   "Ask the customer to restart their device.",
+   "Ask the customer to restart their router.",
+   "Ask the customer to check the router for blinking lights.",
+   "Ask the customer to reset their network settings.",
+   "Ask the customer to check for and install firmware or software updates for their device.",
+   "Ask the customer to reset their router to factory settings."
+  ],
+  "step_evidence": [
+   [
+    "First, let's try restarting your device to see if that helpsts.",
+    "Can you please try restarting the device and see if that helps?",
+    "First, let's try restarting your device to see if that helps."
+   ],
+   [
+    "Now, let's try to restart your router.",
+    "If you still experience issues, try restarting your router and devices once more."
+   ],
+   [
+    "Can you please check the see if any of are blinking on the router?"
+   ],
+   [
+    "Alright, next let's try resetting your network settings.",
+    "To do this, go to your device's settings, select \"Network & Internet\", then \"Mobile Networks\", and finally \"Network Operators\".",
+    "To do this, go to the settings and look for the option that says \"Network\" or \"Wi-Fi.\" Then select \"Forget network\" and reconnect to your Wi-Fi network."
+   ],
+   [
+    "Once you have the app installed, follow these steps: 1) Open the Nest app, 2) Tap on the \"Settings\" icon in the top right corner, 3) Select \"Thermostat,\" 4) Choose your thermostat from the list, 5) Tap on \"Software Update,\" and 6) Follow the prompts to complete the update.",
+    "To check for firmware updates, go to the settings section on your camera and select \"Check for Updates.\" If an update is available, it will prompt you to download and install it.",
+    "Now, once you're logged in, you should see an option for \"Firmware Update\" or \"Software Update.\" Can you navigate that for me?",
+    "Click on the \"Download\" button next to the update and follow the prompts to download it.",
+    "You can check for firm updates by going to the settingsurer's website and searching for your device.",
+    "Go ahead and install the update.",
+    "Can you please check the manufacturer's website for any available and install them if they're available?",
+    "Can you go to the \"About\" section of your device's settings and check if any updates?"
+   ],
+   [
+    "Now, let's try to reset the router to its factory settings."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "e2b4e8396da44ef5980c63d43db8a869",
+   "99fba5fa04eb401aa6b0e23c6e6204ab",
+   "aa92541d5d5f446eb5ec1ce20dea5fea",
+   "3e77b263a577402ab8cb7c3538d13e9a",
+   "5d599dcdea314be184c58acd52b20dd8",
+   "2568b212ecec471fa745df851c6d7f77",
+   "f7f564a63167478d9b78cc9c613e7245",
+   "f740895a91504d93a7e18f6b7385400a",
+   "a1f635a6301247f48357c7db6691d28e",
+   "a17ff3f5abae46b193c3e7df89785f33"
+  ],
+  "n_dialogs": 151,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-044",
+  "intent": "iot_business",
+  "sub_intent": "iot_platforms_plans",
+  "symptom": null,
+  "title": "Troubleshoot IoT Platform Issues",
+  "symptoms": [
+   "IoT platform issues",
+   "Inaccurate IoT data",
+   "Incorrect IoT plan",
+   "Developer tools and API issues"
+  ],
+  "steps": [
+   "Ask the customer to restart their device and resync their accounts.",
+   "Check the integration settings in the customer's account to ensure they are set up correctly.",
+   "If the issue persists, guide the customer to reset their API key through their account.",
+   "Inform the customer that the technical team has resolved an issue with their account and they should now be able to configure policies successfully.",
+   "Advise the customer to log in to their account and check for any software updates for the IoT platform, then follow the installation instructions.",
+   "If the customer is experiencing download failures, inform them that the issue has been resolved and they should now be able to download and use their apps."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try restarting your device and then try resyncing your accounts again?"
+   ],
+   [
+    "Have you checked the integration settings in your Union Mobile account to make sure they're set up correctly?",
+    "Have you checked the compatibility settings between the two apps? make sure they're compatible?"
+   ],
+   [
+    "First, log in to your HubSpot account and go to the Integrations tab.",
+    "From there, you should see an option to reset the API key."
+   ],
+   [
+    "Our technical team has resolved the issue now, and you should be able to configure the policy successfully.",
+    "Let configure the policy, simply log in to your Union Mobile account, go to the MAM section, select the \"Policy\" tab, and click on \"Add Policy\".",
+    "Then there, you can choose the type of policy you want to apply, such as a blacklist or whitelist, and specify the apps you want to restrict or allow."
+   ],
+   [
+    "First, you'll need to go to our website and download the latest software update for your IoT platform.",
+    "Once you've downloaded the update, you the instructions to install it.",
+    "After the installation is complete, try connecting your devices again to see if the issue has been resolved."
+   ],
+   [
+    "It looks like there was an issue with your account that caused the download fail to fail.",
+    "I've resolved the issue, and you should now be able to download and use your apps without any problems."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "4ae8c06689aa439e993050ba78401cb1",
+   "e5926b6b504c43d1b292a83f45027dc1",
+   "6b3f06e4d5be46aabfadf9b3121d06d5",
+   "c6058a7e24c04009bada73c5ec5c1d05",
+   "001f0664a6644b0cb399f3a58b932e73",
+   "62c0f75adc6c421293114bb8ec3c3c78"
+  ],
+  "n_dialogs": 112,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-045",
+  "intent": "iot_business",
+  "sub_intent": "iot_platforms_plans",
+  "symptom": "access_login",
+  "title": "Resolve IoT Platform Login and Access Issues",
+  "symptoms": [
+   "Cannot log in to IoT platform",
+   "Authorization errors",
+   "Account or feature locked",
+   "Developer tools and API issues"
+  ],
+  "steps": [
+   "Ask the customer to try resetting their password by going to the website, clicking \"Forgot Password,\" entering their email, and following the prompts.",
+   "Inform the customer that their developer account has been resolved and they should now be able to log in.",
+   "Inform the customer that their account has been corrected and they should now have access to their data analytics tool.",
+   "Inform the customer that their billing information has been updated and they should now be able to upgrade their plan.",
+   "Inform the customer that their password has been reset and they should now be able to access their IoT devices using the platform.",
+   "Inform the customer that their account has been reset and they should now be able to log in."
+  ],
+  "step_evidence": [
+   [
+    "First, go to our website and click on \"Forgot Password.\" Then, enter your email address and follow the prompts to reset your password."
+   ],
+   [
+    "I've gone ahead and resolved your developer account, and you should now be able to log in successfully."
+   ],
+   [
+    "I've gone ahead and corrected your account, so you should now have access to your data analytics tool."
+   ],
+   [
+    "I've updated your billing information and you should now be able to upgrade your plan."
+   ],
+   [
+    "I've reset them password, and you should now be able to access your IoT devices using the platform."
+   ],
+   [
+    "I've reset it for you and you should be able to log in now."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "cf27fdfede0a49859e8d420a378acc26",
+   "9ebefd7aeba3437fbef008a28e22e471",
+   "24ec83364d64445fa2da45cc49721c6b",
+   "29d005e0fb344259b809bb4a6c8f50ef",
+   "f24b8055c450444d8a63fb52f78e90e6",
+   "e97428c2be8248f0967994a43a8b8563"
+  ],
+  "n_dialogs": 21,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-046",
+  "intent": "digital_services",
+  "sub_intent": "streaming_gaming",
+  "symptom": null,
+  "title": "Troubleshoot Streaming and Gaming Issues",
+  "symptoms": [
+   "Lag and glitches in AR streaming",
+   "Streaming service issues",
+   "Cloud gaming access problems",
+   "TV channel interruptions and blackouts",
+   "Mobile TV not working",
+   "Cloud DVR recording failures"
+  ],
+  "steps": [
+   "Ask the customer to restart their device.",
+   "Ask the customer to clear the cache and data for the relevant app (AR software, game app, or productivity app).",
+   "If the issue persists, offer to reset the AR software to its default settings.",
+   "Check if the customer is subscribed to the correct plan that includes the channels they are missing.",
+   "Offer to add missing channels back to the customer's package and provide a credit for the inconvenience.",
+   "Ask the customer to check their internet speed to ensure it is sufficient for streaming."
+  ],
+  "step_evidence": [
+   [
+    "First, let's try restarting your device and see if that cle.",
+    "Can you please try restarting the device and see if it's working now?",
+    "Now, let's try restarting your TV box to see if that resolves the issue.",
+    "Next, can you please try restarting your device and then re to access your music again?",
+    "Try restarting your router and see if that resolves the issue.",
+    "First, you'll need to restart your router. then open the streaming app on your device.",
+    "Can you please try restarting your router and see if that resolves the issue?"
+   ],
+   [
+    "To do this, go to your device's settings app, select \"Apps,\" find the AR software, and select \"Clear Data\" and \"Clear Cache.\"",
+    "Sure, here's how you can do it: Go to your phone's settings, select \"Apps,\" find the game app, and select \"Clear Cache\" and \"Clear Data.\" Then, try relaunching the game and see if your saves are still there.",
+    "Another thing you can try is clearing the cache and data for the game app.",
+    "To do this, go to your phone's settings, select \"Apps,\" find your productivity app, and select \"Uninstall.\" Then, visit the Google Play Store and download the app again."
+   ],
+   [
+    "If that doesn't work, we can try resetting your AR software to its default settings."
+   ],
+   [
+    "Can you please check your account status make sure that you're subscribed to the correct plan that includes those channels?"
+   ],
+   [
+    "I'll go ahead and add the channels back to your package and also give you a one-time credit for the inconvenience."
+   ],
+   [
+    "You can check that by using an internet speed test app.",
+    "Aside from restarting your router, you might also want to try checking your internet speed to make sure it's fast enough to support video streaming."
+   ]
+  ],
+  "escalate_if": "If the issue cannot be resolved with the above steps, transfer the customer to the network operations team.",
+  "sources": [
+   "f7dc2f5e9e6049a4ab4cf71a4842640d",
+   "744f29d496a8475ca7c0e6c2e52af967",
+   "2b80737adf894e82900bc1afe98e1690",
+   "668a63ebc4e4417c9d2341102dac656f",
+   "c52920ed876245cbbd93ce196f5c2856",
+   "6ba0a9ae41734ab3895b163547d20c25",
+   "4d86a6e911bb4896b0300f2607f21b53",
+   "4b85e9e4aec6499fa76106dd585d117b",
+   "f6916b0261ea46fdb39bf91510fab545",
+   "de119f938e5240ab8ae46a55dd3468c5"
+  ],
+  "n_dialogs": 113,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-047",
+  "intent": "digital_services",
+  "sub_intent": "streaming_gaming",
+  "symptom": "not_working",
+  "title": "Reset Network Settings for Streaming Issues",
+  "symptoms": [
+   "Error messages",
+   "App crashing",
+   "Picture freezing",
+   "Unable to access content"
+  ],
+  "steps": [
+   "Ask the customer to try resetting their network settings. Explain that this will erase personal data and advise them to back up important files and contacts first.",
+   "Guide the customer to reset network settings by navigating to device settings, selecting 'Network & Internet,' then 'Mobile Network,' and finally 'Reset network settings.'",
+   "Ask the customer to try accessing the websites and apps again to check if the issue is resolved.",
+   "If the issue persists, offer to reset the network settings.",
+   "Ask the customer to try accessing the websites and apps again."
+  ],
+  "step_evidence": [
+   [
+    "First, let's try resetting your network settings.",
+    "This will erase all of your personal data, so please make sure to back up your important files and contacts before doing so."
+   ],
+   [
+    "To do this, go to your device's settings menu, select \"Network & Internet,\" then choose \"Mobile Network,\" and finally, select \"Reset network settings.\""
+   ],
+   [
+    "Please try accessing those websites and apps again and let me know if you're still experiencing any issues."
+   ],
+   [
+    "In the meantime, I'll go ahead and reset your network settings to see if that resolves the issue."
+   ],
+   [
+    "Please try accessing those websites and apps again and let me know if you're still experiencing any issues."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "611f1c26ab5c4fbaa9c6b88638cb9ca8",
+   "a476d3916d9b42718ff731310d20ecfc"
+  ],
+  "n_dialogs": 39,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-048",
+  "intent": "digital_services",
+  "sub_intent": "streaming_gaming",
+  "symptom": "performance",
+  "title": "Troubleshoot Poor Streaming Performance",
+  "symptoms": [
+   "Buffering and cutting out",
+   "Poor video quality",
+   "Slow and glitchy",
+   "Unable to stream on multiple devices"
+  ],
+  "steps": [
+   "Ask the customer to check if they have enough data available on their plan.",
+   "Offer to apply a data add-on to their account.",
+   "Suggest restarting the router.",
+   "Advise checking internet speed using a speed test app.",
+   "Guide the customer to reset network settings.",
+   "Ask the customer to restart their device."
+  ],
+  "step_evidence": [
+   [
+    "First, let you please check if you have enough data available on your plan?"
+   ],
+   [
+    "I've applied the data add-on to your account, and it should take effect immediately."
+   ],
+   [
+    "Can you please try restarting your router and see if that resolves the issue?",
+    "Try restarting your router and see if that resolves the issue."
+   ],
+   [
+    "Aside from restarting your router, you might also want to try checking your internet speed to make sure it's fast enough to support video streaming.",
+    "You can check that by using an internet speed test app."
+   ],
+   [
+    "To reset your network settings, go to your device's settings menu, select \"Connections,\" then \" \"Mobile Networks,\" and finally, select \"Network Operators.\" From there, select \"Reset Network Settings\" and follow the prompts.",
+    "You can try moving to a different location to see if the signal is better, or you can try resetting your network settings."
+   ],
+   [
+    "Next, can you please try restarting your device and then re to access your music again?",
+    "First, let's try restarting your phone in safe mode.",
+    "Can you please try restarting your device and see if that helps?",
+    "First, let's try restarting your device and see if that cle."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "4b85e9e4aec6499fa76106dd585d117b",
+   "c52920ed876245cbbd93ce196f5c2856",
+   "2b80737adf894e82900bc1afe98e1690",
+   "3138b224dbe143bd9a174e1fc0f24f50",
+   "565273bb53344bb990f2ade9b776d36f",
+   "f6916b0261ea46fdb39bf91510fab545",
+   "3a76557cf4b54a118a494c4c22842459",
+   "f7dc2f5e9e6049a4ab4cf71a4842640d"
+  ],
+  "n_dialogs": 47,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-049",
+  "intent": "digital_services",
+  "sub_intent": "cloud_storage_sync",
+  "symptom": null,
+  "title": "Troubleshoot Cloud Storage and Sync Issues",
+  "symptoms": [
+   "Data backup and restore problems",
+   "Cloud Photo Storage issues",
+   "Secure File Sharing problems",
+   "Email and calendar sync errors"
+  ],
+  "steps": [
+   "Ask the customer to restart the app they are using.",
+   "Ask the customer to check if there are any software updates available for their device.",
+   "Guide the customer to check their device settings for backup and reset options and ensure 'Back up my data' is enabled.",
+   "Instruct the customer to navigate to their phone's settings, then to 'Accounts' or 'Sync', and to toggle off automatic sync for specific apps.",
+   "Ask the customer to check the permissions on their Cloud Storage account to ensure colleagues have appropriate access.",
+   "Offer to upgrade the customer's storage plan if they are running low on space."
+  ],
+  "step_evidence": [
+   [
+    "Try restarting the app again and see if that resolves the issue."
+   ],
+   [
+    "Can you please check if there are any software updates available for your device?"
+   ],
+   [
+    "You can do this by going to your device's settings, selecting \"Backup and reset,\" and making sure that the \"Back up my data\" option is enabled."
+   ],
+   [
+    "First, go to your phone's home screen and find the 'Settings' app.",
+    "Next, select 'Accounts' or 'Sync' from the menu of options.",
+    "To disable Automatic Sync for certain apps, you'll need to go to your phone's settings, then select 'Accounts' or 'Sync', and finally toggle off the switch for the apps you don't want to sync automatically."
+   ],
+   [
+    "Have you checked the permissions on your Cloud Storage account to make sure that your colleagues have the appropriate access?"
+   ],
+   [
+    "You can either delete some record from your DVR or upgrade your storage plan.",
+    "I can upgrade your storage plan for you.",
+    "Great, I'll go ahead and apply the upgrade to your account."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "a65104297f0c46b6814417d6f5977e3f",
+   "3e03adaf4d054a2c842cc25e66388ebb",
+   "b1e4bdbcfa45491a9d5d3f7349e2ccd3",
+   "d96215494cf7445fa37ebdd93ac9618f",
+   "8bddfe7cf9c448dca9bd059148c9922d",
+   "d3587f4312774ba99626e5375f398b2c",
+   "10feb4e588164aa2a7eb233dc447dc06"
+  ],
+  "n_dialogs": 132,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-050",
+  "intent": "digital_services",
+  "sub_intent": "vpn_privacy",
+  "symptom": null,
+  "title": "Troubleshoot VPN and Public Wi-Fi Protection",
+  "symptoms": [
+   "VPN connection errors",
+   "Public Wi-Fi issues",
+   "Privacy concerns",
+   "Feature inquiries"
+  ],
+  "steps": [
+   "Ask the customer to restart their device.",
+   "Check if the device software is up to date.",
+   "Ask the customer to try turning off their Wi-Fi and then attempt to connect to the VPN again.",
+   "Guide the customer to reset their VPN settings.",
+   "Offer to reset the customer's VPN login or password.",
+   "Ask the customer to try connecting to the VPN again after the reset."
+  ],
+  "step_evidence": [
+   [
+    "First, have's try restarting your device.",
+    "Alright, please go ahead and restart your device and let me know when you're back online."
+   ],
+   [
+    "Firstly, make sure that your device is updated with the latest software and security patches.",
+    "You can check for updates in your device's settings menu."
+   ],
+   [
+    "Okay, first let's try turning off your Wi-Fi and then attempting to connect to the VPN again."
+   ],
+   [
+    "Go to your phone's settings, select \"More,\" then \"Network & Internet,\" and finally \"VPN.\" From there, select the option to reset your VPN settings."
+   ],
+   [
+    "I'd like to try resetting your VPN login.",
+    "I've reset your password and you should be able to connect to the VPN now.",
+    "I've reset your password, you should be able to connect now."
+   ],
+   [
+    "Once it's finished, please try connectingconnecting to the VPN, and let me know if the issue persists.",
+    "Once we've completed the reinstallation, please try connecting to the VPN again and let me know if the issue persists.",
+    "Can you try connecting again and let me know if you're still having issues?",
+    "Can you try connecting again and see if it's working properly?"
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "5712c435c20a439289917b212706c31b",
+   "55a0cc1dcb284cb6b174ca5e3840cf6c",
+   "e5e504bda355427bb4131fc35078450a",
+   "6d52dc62500d493aa1b12ce52d2a1bd4",
+   "0428a5d963fa4244a96e24b7bcc48912",
+   "fa423b50ec26483cb93442905decf399",
+   "32d8071479d94ed7ba135469eb3a826e",
+   "e9891d4b627f4f7d9735308c92cd9fa8"
+  ],
+  "n_dialogs": 54,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-051",
+  "intent": "digital_services",
+  "sub_intent": "apps_messaging_location",
+  "symptom": null,
+  "title": "Troubleshoot Location-Based Alerts",
+  "symptoms": [
+   "Not receiving location-based alerts",
+   "Location services disabled",
+   "GPS not enabled",
+   "Geofencing restrictions"
+  ],
+  "steps": [
+   "Check if location services are enabled on the device.",
+   "If location services are not enabled, guide the customer to enable GPS.",
+   "Advise the customer on how to disable location services for specific apps if they do not want to receive alerts from them.",
+   "Confirm that the customer can still receive alerts from chosen stores or businesses.",
+   "Offer to disable location-based alerts on the customer's account."
+  ],
+  "step_evidence": [
+   [
+    "Can you check your settings and make sure that location services are enabled?"
+   ],
+   [
+    "You can do that by going to your device's settings, then location, and making sure that GPS is enabled.",
+    "To enable GPS on your Samsung Galaxy S21, go to Settings > Connections > Location > Location Services > GPS, and toggle the switch to the right to turn it on."
+   ],
+   [
+    "To of turning off location services completely, you can just disable it for certain apps that you don't want to receive alerts from.",
+    "First, you to your phone's settings app, then select \"Notifications,\" and then \"Location Services.\" From there, you should see a list of all the apps that are using location services."
+   ],
+   [
+    "You can definitely still receive alerts from specific stores or businesses that you choose."
+   ],
+   [
+    "Alright, I've disabled location-based alerts on your account.",
+    "Can you please try again?"
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "786e63217bad40668c6769742be688aa",
+   "80e208a7b8c64693971783f43ca41c82",
+   "d4ede0b08e564055a4c219bb528faa7c",
+   "6872f6848e6e4e1082d86a79829df4f4"
+  ],
+  "n_dialogs": 181,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-052",
+  "intent": "digital_services",
+  "sub_intent": "apps_messaging_location",
+  "symptom": "access_login",
+  "title": "Resetting Credentials for App Access",
+  "symptoms": [
+   "Cannot log in to app",
+   "Account suspended",
+   "Authorization error",
+   "Feature access denied"
+  ],
+  "steps": [
+   "Ask the customer to try logging in again.",
+   "Offer to reset the customer's login credentials.",
+   "If resetting credentials, ask the customer to confirm their email address to send a new password.",
+   "Inform the customer that an email with the new password has been sent and advise them to check their spam folder if it's not in their inbox.",
+   "Advise the customer to use the new password to log in to the secure app.",
+   "Ask the customer to try logging in again with the new password and confirm if everything is working properly."
+  ],
+  "step_evidence": [
+   [
+    "Can you please try logging in again and let me know if everything is working properly?"
+   ],
+   [
+    "Let me try to reset your login credentials."
+   ],
+   [
+    "I'm going to reset your password for you, Can you please confirm your email address so I can send you the new password?"
+   ],
+   [
+    "Perfect, I've sent you an email with your new password.",
+    "Please check your spam folder if you don't see it in your inbox."
+   ],
+   [
+    "You should now use your new password to log in to your secure messaging app."
+   ],
+   [
+    "Can you please try logging in again and let me know if everything is working properly?"
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "3d67359a0ef64c73af0bfa2675671575",
+   "e728682936dd42138d7a2efe8a733a16",
+   "c33495bb458842b7940bc4749cbab204",
+   "573df5baee9842caa06a0dbdc2a848b3"
+  ],
+  "n_dialogs": 27,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-053",
+  "intent": "digital_services",
+  "sub_intent": "apps_messaging_location",
+  "symptom": "not_working",
+  "title": "Troubleshoot Messaging App Issues",
+  "symptoms": [
+   "Messaging app not working",
+   "Cannot send or receive messages",
+   "App not downloading properly",
+   "Error messages"
+  ],
+  "steps": [
+   "Ask the customer to check if they have the latest software update installed on their device.",
+   "Guide the customer to their phone's settings, then to 'Apps', find the messaging app, and select 'Clear Cache' and 'Clear Data'.",
+   "Instruct the customer to uninstall updates for the messaging app, restart their phone, and try sending a message again.",
+   "Offer to send the customer a link to download the latest software update for the app.",
+   "Ask the customer to try restarting their phone to see if it resolves the issue.",
+   "Ask the customer to try accessing the app again on their mobile device."
+  ],
+  "step_evidence": [
+   [
+    "Can you please check if you have the latest software update installed on your device?"
+   ],
+   [
+    "Go to your phone's settings, then select 'Apps', find the messaging app, and select 'Clear Cache' and 'Clear Data'.",
+    "To do this, go to Settings > Apps & Notifications > See all apps > Messages > Storage > Clear Data & Cache.",
+    "Can you go to your settings app and select \"Messages\"?"
+   ],
+   [
+    "First, go to your phone's settings and select \"Apps.\" Then, find the messaging app and select \"Uninstall updates.\" Once that's done, restart your phone and try sending a message again."
+   ],
+   [
+    "I'm going to send you a link to download the latest software update.",
+    "I'm going to send you a link to download a software update that should fix the issue."
+   ],
+   [
+    "Can you please try restarting your phone and see if that resolves the issue?",
+    "Now, try restarting your phone and see if that helps."
+   ],
+   [
+    "Can you please try accessing them again on your mobile device?"
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "a22a6ba92421482a8124a0ce4274e1a2",
+   "3a2717f93c2f4704a945968fc2954cbd",
+   "9890588f3095481a916be0960c3df0f0",
+   "369912a4e4e744d2bc1a4076a5013dee",
+   "aac0163a1e0a4d09aad9482213f43f27",
+   "c13a3e3171a045f9a11dd87414fad514",
+   "3672487d368e40ae80bafa9174226745",
+   "3d7b33b651064c5ca1feb02a4e7c210c",
+   "90e7d73cbd7247a986dd964b716b230c"
+  ],
+  "n_dialogs": 65,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-054",
+  "intent": "digital_services",
+  "sub_intent": "apps_messaging_location",
+  "symptom": "setup_howto",
+  "title": "Manage App Location Services",
+  "symptoms": [
+   "Customize app settings",
+   "Control location sharing",
+   "Track steps and calories",
+   "Integrate healthcare providers",
+   "Set up parental controls",
+   "Add audio/video to notes"
+  ],
+  "steps": [
+   "Check if device services are enabled.",
+   "Navigate to your phone's settings app, then select 'Privacy,' and then 'Location Services.'",
+   "View the list of apps using location services.",
+   "To disable location sharing for specific apps, tap on an app and toggle off the switch next to 'Location.'",
+   "Alternatively, for apps that require location services, adjust the setting to 'While Using the App.'",
+   "To turn off location sharing entirely, toggle the switch to the 'Off' position in Location Services."
+  ],
+  "step_evidence": [
+   [
+    "First, you'll need to ensure that your device services are enabled on your device."
+   ],
+   [
+    "First, you to your phone's settings app, then select \"Notifications,\" and then \"Location Services.\" From there, you should see a list of all the apps that are using location services.",
+    "First, go to your phone's settings app, then select 'Privacy,' and then 'Location Services.' From there, you can toggle off location services for any app that you don't want to have access to your location.",
+    "On your device, go to Settings > Privacy > Location Services.",
+    "To turn off location sharing, go to your phone's settings app, then scroll down and tap on \"Privacy.\" From there, select on \"Location Services,\" and toggle the switch to the \"Off\" position.",
+    "Good question, You can check which apps have access to your location by going back to your \"Settings\" app, then scrolling down and tapping on \"Privacy\" again.",
+    "This time, select \"Location Services\" and look for the list of apps that have access to your location.",
+    "On your phone, go to settings, then Privacy, and select Location Services."
+   ],
+   [
+    "First, you to your phone's settings app, then select \"Notifications,\" and then \"Location Services.\" From there, you should see a list of all the apps that are using location services.",
+    "On can find that list by tapping on \"Location Services\" and then \"App Services.\" From there, you can toggle off the switch next to any app that you don't want to have access to your location.",
+    "Good question, You can check which apps have access to your location by going back to your \"Settings\" app, then scrolling down and tapping on \"Privacy\" again.",
+    "This time, select \"Location Services\" and look for the list of apps that have access to your location."
+   ],
+   [
+    "To disable location sharing for specific apps, tap on an app and toggle off the switch next to \"Location.\"",
+    "On can find that list by tapping on \"Location Services\" and then \"App Services.\" From there, you can toggle off the switch next to any app that you don't want to have access to your location.",
+    "For apps that require location services, you can disable location sharing for individual apps by going to the app's settings within your phone' However, keep in mind that some apps may not function properly or at all if location services are disabled."
+   ],
+   [
+    "In that case, you can adjust the location setting for that app to 'While Using the App.' This way, the app will only have access to your location when you're actively using it."
+   ],
+   [
+    "To turn off location sharing, go to your phone's settings app, then scroll down and tap on \"Privacy.\" From there, select on \"Location Services,\" and toggle the switch to the \"Off\" position."
+   ]
+  ],
+  "escalate_if": "",
+  "sources": [
+   "a5205ccb93f14431917bf155af3c2319",
+   "69a1534eb97a497ca96b14c723436c02",
+   "786e63217bad40668c6769742be688aa",
+   "f6942d83687b477891853926d346a87d",
+   "d1c96b73809d47dca03c72ca739757e2",
+   "7a40136d5d9d4b86afa791f15d170c53"
+  ],
+  "n_dialogs": 44,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ },
+ {
+  "id": "KB-055",
+  "intent": "other",
+  "sub_intent": "other",
+  "symptom": null,
+  "title": "Environmental and Health Inquiries",
+  "symptoms": [
+   "Environmental impact of devices",
+   "Health and wellness concerns",
+   "Mental health crisis support",
+   "Diagnostic test requirements"
+  ],
+  "steps": [
+   "Offer to have an account manager reach out to discuss details further.",
+   "Advise the customer to drop off old charging cables and chargers at retail locations for proper disposal.",
+   "Suggest contacting a healthcare provider or medical facility for health assistance.",
+   "Provide the National Health Hotline number for mental health support.",
+   "Inform the customer about a program to track and monitor data usage via the Union Mobile app, including setting limits and alerts.",
+   "Suggest spreading awareness about responsible electronics recycling and purchasing refurbished devices."
+  ],
+  "step_evidence": [
+   [
+    "In the meantime, I justll also make sure to have one of our account managers reach out to you to discuss the details further."
+   ],
+   [
+    "You can drop off your old charging cable and charger at any of our retail locations, and we'll take care of properly disposing of them."
+   ],
+   [
+    "You can try contacting your healthcare provider or a medical medical facility for assistance."
+   ],
+   [
+    "Yes, you can try calling the National health hotline at 1-800-222-1222."
+   ],
+   [
+    "Additionally, we offer a program that allows you to track and monitor your data usage, so you can stay informed about your impact.",
+    "You can use our Union Mobile app to monitor your data usage.",
+    "From there, you can set a usage limit and receive alerts when you approach your limit."
+   ],
+   [
+    "You can also spread the word about the importance of responsible electronics recycling and the positive impact it can have on the environment.",
+    "And of course, you can always choose to purchase refurbished devices instead of new ones when possible."
+   ]
+  ],
+  "escalate_if": "The customer is experiencing a mental health crisis and needs immediate support.",
+  "sources": [
+   "1a7bd5102bd74107bae0aab3a8e16f82",
+   "b43bba22433d44d69e16575b0097732b",
+   "338d08a5fbfa4c9aa1e1399e0936de26",
+   "b8290405691146738517a0363a006524",
+   "6cc1847b53514319a2e0d5cffbe798db"
+  ],
+  "n_dialogs": 15,
+  "synthetic": false,
+  "model": "google/gemini-2.5-flash-lite"
+ }
+]

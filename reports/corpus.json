@@ -1,0 +1,71 @@
+{
+ "raw": {
+  "dialogs": 228414,
+  "turns": 3726699,
+  "turns_per_dialog_median": 15.0,
+  "turns_per_dialog_max": 185.0,
+  "client_words_median": 11.0,
+  "agent_words_median": 28.0
+ },
+ "cleaning": {
+  "in_dialogs": 228414,
+  "in_turns": 3726699,
+  "empty_turns_dropped": 43,
+  "empty_only_dialogs_dropped": 2,
+  "trailing_long_trimmed": 66,
+  "trim_only_dialogs_dropped": 0,
+  "glued_dialogs_dropped": 6985,
+  "no_client_dialogs_dropped": 1831,
+  "out_dialogs": 219596,
+  "out_turns": 3514598,
+  "dropped_dialogs_share": 0.0386
+ },
+ "quality_keys": {
+  "oov_types": 45828,
+  "oov_token_share": 0.0033,
+  "oov_hapax_share": 0.673,
+  "dialogs_with_placeholder_share": 0.0556
+ },
+ "problem_in_first_client_turn": 0.9376,
+ "clusters": {
+  "n": 98,
+  "noise_share": 0.1881
+ },
+ "outcome_rules_last3": {
+  "unresolved": 0.0246,
+  "ambiguous": 0.0092,
+  "escalated": 0.1056,
+  "resolved": 0.8606
+ },
+ "outcome_rules_last6": {
+  "resolved": 0.6728,
+  "escalated": 0.2465,
+  "unresolved": 0.08,
+  "ambiguous": 0.0006
+ },
+ "agent_steps": {
+  "dialog_share_any_step": 0.3503,
+  "by_step": {
+   "restart_power_cycle": 0.2199,
+   "software_update": 0.1015,
+   "settings_toggle": 0.0878,
+   "check_coverage_wifi": 0.0205,
+   "bluetooth_pairing": 0.0183,
+   "password_reset": 0.0174,
+   "cache_reinstall": 0.0159,
+   "factory_reset": 0.009,
+   "reset_network": 0.0085,
+   "sim_actions": 0.0072,
+   "apn_settings": 0.0025,
+   "battery_saver": 0.0018,
+   "airplane_mode": 0.0012
+  },
+  "dialog_kind": {
+   "neither": 0.2693,
+   "escalation_only": 0.2451,
+   "steps_only": 0.2022,
+   "steps_then_escalation": 0.1481,
+   "compensation_only": 0.1353
+  }
+ }
+}

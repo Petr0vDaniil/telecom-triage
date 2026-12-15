@@ -1,0 +1,127 @@
+# Параметры системы. Всё, что меняет поведение, — здесь; код читает только этот файл.
+seed: 42
+
+data:
+  train: data/train.csv
+  val: data/val.csv
+  reference: data/reference.csv              # эталон 300: входы + метки (большинство трёх LLM)
+  human_check: data/human_check.csv          # слепая ручная разметка 49 диалогов эталона (только метки)
+  ner_reference: data/ner_reference.jsonl    # эталон NER: 150 текстов, сущности совпали у двух LLM
+  articles: kb/articles.json
+  schema: label_schema.yaml
+models_dir: models                           # обученные TF-IDF-классификаторы (make train, не в git)
+
+# TF-IDF слов (1–2) + символов (3–5) → LogisticRegression; intent — сумма вероятностей sub_intent по иерархии
+classifier:
+  inputs: {sub_intent: request_pre_agent, urgency: request_pre_agent, sentiment: client_all}
+  tfidf_word: {ngram_range: [1, 2], min_df: 2, sublinear_tf: true, max_features: 100000}
+  tfidf_char: {analyzer: char_wb, ngram_range: [3, 5], min_df: 2, sublinear_tf: true, max_features: 200000}
+  logreg: {C: 4.0, class_weight: balanced, max_iter: 3000}
+  topk: 3
+  # «в обращении нет сути»: после вырезания фраз-приветствий (в т. ч. агента, попавшего в реплику клиента)
+  # осталось < min_words слов -> sub_intent = other
+  no_substance:
+    greeting_rx: '(?i)thank you for (calling|reaching( out to)?|contacting) [A-Z][\w'']*( [A-Z][\w'']*)*|welcome to [A-Z][\w'']*( [A-Z][\w'']*)*|(my name is|this is) \[name\]|how (can|may) i (assist|help) you( today)?|\b(hello|hi|hey|good (morning|afternoon|evening|day))\b|\[name\]'
+    min_words: 3
+
+# поиск: dense BGE-M3 (CLS, косинус) по статьям top-3 sub_intent классификатора
+retrieval:
+  model: BAAI/bge-m3
+  query_max_len: 192
+  article_max_len: 512
+  batch_size: 32
+
+ner:
+  model: hybrid                              # hybrid | gliner | rules — в демо и analyze()
+  types: [DEVICE, SERVICE, PLAN, LOCATION, TIME_PERIOD]   # AMOUNT в эталоне 11 сущностей — в оценку не входит
+  hybrid: {rules_types: [LOCATION]}          # гибрид: эти типы — словари (выбор по tune-части val), остальные — GLiNER
+  priority: {PLAN: 0, AMOUNT: 1, TIME_PERIOD: 2, LOCATION: 3, DEVICE: 4, SERVICE: 5}   # снятие перекрытий при равной длине
+  gliner:
+    model: urchade/gliner_small-v2.1
+    labels: {DEVICE: device, SERVICE: telecom service, PLAN: plan, LOCATION: location, TIME_PERIOD: time period, AMOUNT: amount}
+    threshold: 0.25                          # подобран на 50 текстах val (F1 0.520), не на эталоне
+    chunk_words: 200
+  rules:                                     # словари и регулярки: [тип, регулярка]
+    - [DEVICE, "(?i)\\b(iphone( ?\\d{1,2})?( pro| max| mini| plus)*|samsung|galaxy( [szan]\\d+| note ?\\d*| fold| flip)?|pixel( \\d+a?)?|motorola|moto [geg]\\d*|oneplus|huawei|xiaomi|nokia|sony|\\blg\\b|ipad( pro| air| mini)?|apple watch|airpods|fitbit|garmin|macbook|chromebook|surface)\\b"]
+    - [DEVICE, "(?i)\\b(phone|smartphone|cell ?phone|tablet|smartwatch|watch|laptop|router|modem|hotspot device|headphones|earbuds|speaker|headset|charger|thermostat|camera|wearable|sim card|device)s?\\b"]
+    - [SERVICE, "(?i)\\b(mobile data|data|voicemail|roaming|hotspot|wi-?fi calling|streaming|internet|texting|text messages|sms|5g|4g|lte|calls|vpn|cloud storage)\\b"]
+    - [PLAN, "(?i)\\b(unlimited|family|business|student|prepaid|postpaid|data-only|international|basic|premium|senior|shared data|pay-as-you-go|pay-per-use|tiered|iot|hotspot|roaming|data rollover)( data| talk| voice)? plan\\b"]
+    - [LOCATION, "(?i)\\b(abroad|overseas|europe|asia|africa|south america|mexico|canada|uk|united kingdom|england|france|germany|spain|italy|portugal|greece|turkey|japan|china|india|thailand|australia|brazil|argentina|costa rica|caribbean|dubai|israel|egypt|ireland|netherlands|switzerland|korea|vietnam|philippines|new york|california|texas|florida|chicago|los angeles|london|paris|tokyo)\\b"]
+    - [LOCATION, "(?i)\\b(my area|my neighborhood|at home|my house|my office|at work|downtown|rural area|in my building|basement)\\b"]
+    - [TIME_PERIOD, "(?i)\\bsince (yesterday|last|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\\w+ (morning|night))|for the (past|last) (few |couple of |\\d+ |two |three |several )?(days?|weeks?|hours?|months?)|\\b\\d+ (days?|weeks?|hours?|months?) ago|\\byesterday\\b|last (night|week|month|weekend)|this (morning|afternoon|week)|a (few|couple of) (days|weeks|hours|months)|for (a few|several|two|three|\\d+) (days|weeks|hours|months)|\\b(recently|lately)\\b"]
+    - [AMOUNT, "\\$\\s?\\d+(?:[.,]\\d{2})?|\\b\\d+ dollars\\b"]
+    - [AMOUNT, "(?i)\\b\\d+(\\.\\d+)? ?(gb|mb|gigs?|gigabytes?|megabytes?)\\b"]
+    - [TIME_PERIOD, "(?i)\\bsince (last|this) (night|week|month|weekend|year|morning|time)\\b|\\b(for|in) the (past|last) (few |couple of |\\d+ |two |three |several )?(days?|weeks?|hours?|months?|years?)\\b|\\b(last|this|next) (night|week|month|weekend|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(today|tonight|tomorrow|yesterday)\\b|\\bfor (a|one|two|three|several|\\d+) (days?|weeks?|hours?|months?|years?)\\b|\\b(a|one|two|three|\\d+) (days?|weeks?|months?|hours?|years?) ago\\b|\\b(every|each) (day|week|month)\\b|\\b(monthly|daily|weekly)\\b"]
+    - [AMOUNT, "\\$\\s?\\d[\\d,]*(?:\\.\\d{2})?|\\b\\d+(?:\\.\\d+)? ?(?:dollars|bucks|usd)\\b|\\b\\d+(?:\\.\\d+)? ?(?:gb|mb|tb|gigs?|gigabytes?|megabytes?)\\b"]
+
+# отказ: other; вероятность класса найденной статьи < tau1; косинус статьи < tau2; статьи нет или она вне top-3.
+# tau1 — максимум сбалансированной точности «ответить / отказать» на val при ложных отказах ≤ 0.2 (5 симуляций
+# «статьи нет»: из БЗ убраны статьи 5 случайных sub_intent); tau2 на val не связывает (край сетки)
+refusal:
+  tau1: 0.14
+  tau2: 0.30
+  text: "Подтверждённой инструкции нет. Эскалировать в {queue}."
+  test_removed: 5                            # тест на эталоне: убрать статьи 5 случайных sub_intent
+  test_seed: 42
+  tau1_grid: [0.0, 0.9, 0.02]
+
+routing:
+  queues:
+    network_issue: tech_network
+    roaming: roaming
+    billing: billing
+    plan_change: sales_plans
+    cancellation: retention
+    account_security: account_support
+    device_support: device_tech
+    device_protection: device_care
+    accessories_wearables: device_tech
+    iot_business: iot_business
+    digital_services: digital_services
+    other: general
+  priority: {high: P1, medium: P2, low: P3}
+  rules:                                     # по порядку, первое совпавшее побеждает
+    - {name: security_high, when: {sub_intent: [sim_number_lost_stolen, security_privacy], urgency: [high]}, queue: security}
+
+# analyze(turns): входы из реплик диалога. pre_agent — первая содержательная реплика клиента (из первых 4) и его реплики
+# до первой реплики агента с действием или диагнозом; client_all — все реплики клиента. Маскирование — как при разметке.
+inputs:
+  max_client_turns: 4
+  problem_rx: "\\b(?:issue|issues|problem|problems|trouble|error|failed|cannot|can't|unable|broken|cracked|lost|stolen|cancel|refund|charge|charged|billing|connection|connect|want|need|doesn't|won't|not working)\\b"
+  auth_rx: "\\b(?:pin|password|passcode|account number|account information|phone number|imei|serial number|date of birth)\\b"
+  ack_rx: "(?:yes|no|sure|okay|ok|alright|thanks|thank you|great|fine|yes please|no thanks|of course|that's all)[\\s.,!?]*"
+  agent_action_rx: "(?i)\\b(i'?ve (checked|processed|escalated|reset|activated|updated|applied|submitted|cancell?ed|refunded|sent|added|removed|scheduled|confirmed|looked into)|it looks like|i see that|unfortunately|you('ll| will) need to|go to (your )?(settings|account)|try (restarting|resetting|turning|updating)|have you tried|the issue (is|was)|here'?s what|i recommend|i suggest|we (can|could) offer|i can offer)"
+  mask_turn:
+    - ["[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}", "[REDACTED]"]
+    - ["\\b\\d{3}[- ]\\d{4}\\b", "[REDACTED]"]
+    - ["\\b\\d{4,}\\b", "[REDACTED]"]
+  mask_request:
+    - ["[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}", "[EMAIL]"]
+    - ["(?i)\\b(?:pin|password|passcode)\\s*(?:is|:|=)?\\s*#?\\d{3,}\\b", "[CREDENTIAL]"]
+    - ["(?i)\\b(?:account|phone|card|serial|imei)\\s+(?:number|no\\.?|id)\\s*(?:is|:|=)?\\s*#?[\\w.-]+", "[IDENTIFIER]"]
+    - ["\\b\\d{3}[-. ]\\d{3}[-. ]\\d{4}\\b", "[PHONE]"]
+    - ["\\b\\d{7,}\\b", "[NUMBER]"]
+    - ["\\b\\d{1,5}\\s+(?:[A-Za-z]+\\s+){0,3}(?:Street|St|Road|Rd|Avenue|Ave|Boulevard|Blvd|Lane)\\b", "[ADDRESS]"]
+    - ["(?i:\\b(?:hi|hello|hey|dear)\\b)\\s*,?\\s+[A-Z][a-z]{2,}\\b", "Hello [NAME]"]
+    - ["(?i:\\bmy name is)\\s+[A-Z][a-z]{2,}\\b", "my name is [NAME]"]
+
+evaluate:
+  n_boot: 1000                               # bootstrap 95% CI, seed
+  ks: [1, 3, 5]
+  latency_n: 50
+  out: reports/evaluation.json
+  predictions: reports/predictions_reference.csv
+
+# ансамбль TF-IDF + DeBERTa по вероятностям из notebooks/colab_deberta.ipynb (make ensemble)
+ensemble:
+  tasks: [sub_intent, urgency]
+  deberta: reports/deberta_{task}_{split}.csv
+  w_step: 0.05                 # сетка веса DeBERTa, подбор по macro-F1 на val
+  out: reports/ensemble.json
+
+demo:
+  host: 127.0.0.1
+  port: 7860
+  n_examples: 15                             # примеры эталона в списке: по одному на sub_intent
+  examples_min_words: 10
+  source_link: "https://huggingface.co/datasets/talkmap/telecom-conversation-corpus/viewer/default/train?q={cid}"
